@@ -340,7 +340,7 @@
             <span>🎵</span>
             <span id="drillMusicLabel">Music: On</span>
           </button>
-          <button id="drillVoiceToggle" class="px-3 py-1.5 rounded-xl bg-studio-800 hover:bg-studio-700 border border-slate-700 text-xs font-semibold text-slate-300 transition flex items-center gap-1.5" title="Speak string and note aloud using your saved male studio voice pack">
+          <button id="drillVoiceToggle" class="px-3 py-1.5 rounded-xl bg-studio-800 hover:bg-studio-700 border border-slate-700 text-xs font-semibold text-slate-300 transition flex items-center gap-1.5" title="Speak string and note aloud using your saved studio voice pack">
             <span>🗣️</span>
             <span id="drillVoiceLabel">AI Voice: Off</span>
           </button>
@@ -355,7 +355,7 @@
         </div>
       </div>
 
-      <!-- String Selector & Options Row (Positioned above the note prompt) -->
+      <!-- String Selector & Options Row -->
       <div id="drillOptionsBar" class="pb-4 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1">Practice Strings:</span>
@@ -379,7 +379,7 @@
         </div>
       </div>
 
-      <!-- Main Prompt & Stats Row (Directly above fretboard) -->
+      <!-- Main Prompt & Stats Row -->
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-4 sm:gap-6">
           <div id="drillPromptBox">
@@ -479,16 +479,34 @@
       </div>
     </section>
 
-    <!-- Ear Training (Number System 1-7) Card (Ear Tab) -->
+    <!-- Ear Training (Number System 1-7 & Melody Recall) Card (Ear Tab) -->
     <section id="earTrainingSection" class="hidden bg-studio-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl space-y-5">
+      <!-- Ear Mode Switcher Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800/80">
+        <div class="flex items-center gap-1 bg-studio-950 border border-slate-800 p-1 rounded-xl">
+          <button type="button" data-ear-mode="single" class="ear-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-amber-500 text-studio-950">
+            🎯 Single Note (1–7)
+          </button>
+          <button type="button" data-ear-mode="melody" class="ear-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">
+            🎶 Melody Recall
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs">
+          <span id="earMicMuteBadge" class="hidden px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 font-mono font-bold">
+            🔇 Mic Muted (Playback)
+          </span>
+        </div>
+      </div>
+
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <div class="flex items-center gap-2 mb-1">
             <span class="text-xs font-semibold uppercase tracking-wider text-amber-400/90">Nashville Number System</span>
             <span id="earKeyBadge" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/35 text-amber-300">Key of G Major</span>
           </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Identify the Scale Degree</h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">Hear the tonic (<span class="font-mono text-amber-300">1</span>) followed by the mystery note. Click a number, press <kbd class="px-1.5 py-0.5 rounded bg-studio-950 border border-slate-800 font-mono text-slate-300">1</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-studio-950 border border-slate-800 font-mono text-slate-300">7</kbd>, or play it on guitar.</p>
+          <h2 id="earHeading" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Identify the Scale Degree</h2>
+          <p id="earSubtitle" class="text-xs sm:text-sm text-slate-400 mt-1">Hear the tonic (<span class="font-mono text-amber-300">1</span>) followed by the mystery note. Click a number, press <kbd class="px-1.5 py-0.5 rounded bg-studio-950 border border-slate-800 font-mono text-slate-300">1</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-studio-950 border border-slate-800 font-mono text-slate-300">7</kbd>, or play it on guitar.</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -508,6 +526,25 @@
         </div>
       </div>
 
+      <!-- Melody Recall Sequence Progress Panel -->
+      <div id="earMelodyPanel" class="hidden bg-studio-950/70 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-semibold uppercase tracking-wider text-slate-400">Melody Sequence (Beat &amp; Timing Irrelevant)</span>
+          <span id="earMelodyStatusText" class="font-mono text-amber-300">Note 1 of 4</span>
+        </div>
+        <div id="earMelodySlots" class="flex flex-wrap items-center gap-2"></div>
+        <!-- Inactivity Reset Timer Bar -->
+        <div id="earMelodyTimerWrap" class="hidden space-y-1 pt-1">
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span>Play next note before reset...</span>
+            <span id="earMelodyTimerText" class="font-mono text-cyan-300">3.5s</span>
+          </div>
+          <div class="w-full h-1.5 bg-studio-900 rounded-full overflow-hidden border border-slate-800">
+            <div id="earMelodyTimerBar" class="h-full bg-gradient-to-r from-cyan-400 to-amber-400 transition-all duration-75" style="width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+
       <!-- Number Degree Buttons (1-7) -->
       <div id="earNumberButtons" class="grid grid-cols-4 sm:grid-cols-7 gap-2.5"></div>
 
@@ -517,6 +554,7 @@
           <div class="flex items-center gap-1.5 bg-studio-950/70 border border-slate-800 rounded-xl px-3 py-1.5">
             <span class="text-slate-400">Key:</span>
             <select id="earKeySelect" class="bg-transparent text-amber-400 font-semibold focus:outline-none cursor-pointer">
+              <option value="random" class="bg-studio-900 text-amber-300">🎲 Random Key</option>
               <option value="0" class="bg-studio-900 text-slate-200">C</option>
               <option value="1" class="bg-studio-900 text-slate-200">C#</option>
               <option value="2" class="bg-studio-900 text-slate-200">D</option>
@@ -548,6 +586,16 @@
               <option value="triad" class="bg-studio-900 text-slate-200">Triad (1,3,5)</option>
             </select>
           </div>
+
+          <div id="earMelodyLengthWrap" class="hidden flex items-center gap-1.5 bg-studio-950/70 border border-slate-800 rounded-xl px-3 py-1.5">
+            <label for="earMelodyLengthInput" class="text-slate-400">Notes:</label>
+            <input id="earMelodyLengthInput" type="number" min="2" max="12" value="4" class="w-12 bg-transparent text-amber-400 font-mono font-bold text-center focus:outline-none" />
+          </div>
+
+          <label id="earMultiOctaveWrap" class="hidden flex items-center gap-2 bg-studio-950/70 border border-slate-800 rounded-xl px-3 py-1.5 cursor-pointer" title="Allow melody notes to drop into the lower octave or climb into the upper octave">
+            <input id="earMultiOctaveToggle" type="checkbox" class="w-3.5 h-3.5 accent-amber-500 rounded cursor-pointer" />
+            <span class="text-slate-300 font-medium">Multi-Octave</span>
+          </label>
         </div>
 
         <div class="flex items-center gap-3 bg-studio-950/70 border border-slate-800 rounded-xl px-3.5 py-1.5">
@@ -676,6 +724,10 @@
         <div class="flex items-center gap-2">
           <span class="text-base">🏆</span>
           <h3 id="leaderboardTitle" class="text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-400">1-Min Blitz Leaderboard</h3>
+          <span id="leaderboardCloudBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-studio-950 border border-slate-800 text-slate-400">Local</span>
+          <button id="blitzSyncBtn" class="hidden px-2 py-0.5 rounded-md bg-studio-950 hover:bg-studio-800 border border-slate-800 text-[10px] font-semibold text-cyan-300 transition" title="Refresh online leaderboard">
+            ↻ Sync
+          </button>
         </div>
         <div class="flex items-center gap-2 text-xs">
           <label for="blitzPlayerNameInput" class="text-slate-400">Player:</label>
@@ -688,6 +740,9 @@
       <div id="leaderboardList" class="space-y-1.5"></div>
     </section>
   </main>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Settings Slide-Over Drawer -->
   <div id="settingsBackdrop" class="hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-sm transition-opacity"></div>
@@ -854,17 +909,17 @@
     const NUM_FRETS = 15;
     // Standard tuning from String 0 (high e) to String 5 (low E)
     const STRING_LABELS = ['e', 'B', 'G', 'D', 'A', 'E'];
+    const STRING_ORDINAL = ['1st String (e)', '2nd String (B)', '3rd String (G)', '4th String (D)', '5th String (A)', '6th String (E)'];
     const STRING_MIDI_OPEN = [64, 59, 55, 50, 45, 40];
-    const NOTE_NAMES_SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
     const NOTE_NAMES_DISPLAY = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
     const NATURAL_ROOTS = [0, 2, 4, 5, 7, 9, 11]; // C D E F G A B
 
     const CHORD_TYPES = {
-      major: { id: 'major', name: 'Major', short: '', intervals: [0, 4, 7], labels: { 0: 'R', 4: '3', 7: '5' } },
-      minor: { id: 'minor', name: 'Minor', short: 'm', intervals: [0, 3, 7], labels: { 0: 'R', 3: 'b3', 7: '5' } },
-      dom7:  { id: 'dom7',  name: '7',     short: '7', intervals: [0, 4, 7, 10], labels: { 0: 'R', 4: '3', 7: '5', 10: 'b7' } },
+      major: { id: 'major', name: 'Major', short: '',     intervals: [0, 4, 7],     labels: { 0: 'R', 4: '3', 7: '5' } },
+      minor: { id: 'minor', name: 'Minor', short: 'm',    intervals: [0, 3, 7],     labels: { 0: 'R', 3: 'b3', 7: '5' } },
+      dom7:  { id: 'dom7',  name: '7',     short: '7',    intervals: [0, 4, 7, 10], labels: { 0: 'R', 4: '3', 7: '5', 10: 'b7' } },
       maj7:  { id: 'maj7',  name: 'Maj7',  short: 'maj7', intervals: [0, 4, 7, 11], labels: { 0: 'R', 4: '3', 7: '5', 11: '7' } },
-      min7:  { id: 'min7',  name: 'm7',    short: 'm7', intervals: [0, 3, 7, 10], labels: { 0: 'R', 3: 'b3', 7: '5', 10: 'b7' } }
+      min7:  { id: 'min7',  name: 'm7',    short: 'm7',   intervals: [0, 3, 7, 10], labels: { 0: 'R', 3: 'b3', 7: '5', 10: 'b7' } }
     };
 
     const PRACTICE_MODES = [
@@ -930,6 +985,25 @@
     function getIntervalLabel(pc, rootPc, typeId) {
       const iv = ((pc - rootPc) % 12 + 12) % 12;
       return CHORD_TYPES[typeId].labels[iv] || null;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const el = document.createElement('div');
+      const palette = type === 'success'
+        ? 'bg-emerald-950/95 border-emerald-500/60 text-emerald-200'
+        : type === 'error'
+          ? 'bg-rose-950/95 border-rose-500/60 text-rose-200'
+          : 'bg-studio-900/95 border-slate-700 text-slate-200';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-xl text-xs font-semibold max-w-xs note-pop ${palette}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 250ms ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
     }
 
     /**
@@ -1038,6 +1112,7 @@
         }
       },
       playCadence(rootPc, scaleType = 'major') {
+        if (typeof MicEngine !== 'undefined') MicEngine.muteFor(2450);
         const baseMidi = 48 + rootPc;
         const chords = scaleType === 'minor'
           ? [[0, 3, 7, 12], [5, 8, 12, 17], [7, 10, 14, 19], [0, 3, 7, 12]]
@@ -1141,7 +1216,6 @@
         const now = ctx.currentTime;
         const idx = this.step % 8;
 
-        // 1. Pulsing Low-Pass Bass Synth
         const bassOsc = ctx.createOscillator();
         const bassFilter = ctx.createBiquadFilter();
         const bassGain = ctx.createGain();
@@ -1165,7 +1239,6 @@
         bassOsc.start(now);
         bassOsc.stop(now + 0.28);
 
-        // 2. Crisp Percussion / Clock Tick
         if (this.step % 2 === 0 || tension > 0.45) {
           const tickOsc = ctx.createOscillator();
           const tickGain = ctx.createGain();
@@ -1180,7 +1253,6 @@
           tickOsc.stop(now + 0.032);
         }
 
-        // 3. High Tension Arpeggio Pulse
         if (tension > 0.4 && (this.step % 2 === 1 || isFinalTen)) {
           const arpOsc = ctx.createOscillator();
           const arpGain = ctx.createGain();
@@ -1215,9 +1287,9 @@
       storeName: 'clips',
       voiceStorageKey: 'fretzone_voice_model_v1',
       db: null,
-      cache: new Map(),       // key -> AudioBuffer
-      rawStore: new Map(),    // key -> { data: base64, sampleRate: number }
-      inFlight: new Map(),    // key -> Promise<AudioBuffer|null>
+      cache: new Map(),
+      rawStore: new Map(),
+      inFlight: new Map(),
       activeSources: [],
       building: false,
       buildDone: 0,
@@ -1238,7 +1310,6 @@
         { id: 'Enceladus',  label: 'Enceladus — Breathy & Calm',    style: 'calm, smooth American English voice' }
       ],
 
-      // Unambiguous American English phonetic prompts (no "Note" prefix)
       notePrompts: [
         { label: 'C',  ttsText: 'See',     dirPrefix: 'Say the English musical letter name C clearly and briskly' },
         { label: 'C#', ttsText: 'C sharp', dirPrefix: 'Say clearly and briskly' },
@@ -1293,7 +1364,6 @@
           }
         } catch (_) {}
 
-        // 1. Load any hardcoded/baked-in voice pack first as the built-in default
         if (EMBEDDED_VOICE_PACK && EMBEDDED_VOICE_PACK.clips && typeof EMBEDDED_VOICE_PACK.clips === 'object') {
           if (!savedVoice && EMBEDDED_VOICE_PACK.voice && this.voiceOptions.some(v => v.id === EMBEDDED_VOICE_PACK.voice)) {
             this.voiceName = EMBEDDED_VOICE_PACK.voice;
@@ -1305,7 +1375,6 @@
           });
         }
 
-        // 2. Load any custom clips saved in IndexedDB (overrides embedded defaults)
         await this.openDB();
         await this.loadAllFromDB();
         this.populateVoiceSelect();
@@ -1434,7 +1503,6 @@
         for (let i = 0; i < numSamples; i++) {
           floatData[i] = view.getInt16(i * 2, true) / 32768;
         }
-        // Trim leading and trailing silence for snappy speed-drill callouts
         const thresh = 0.015;
         let start = 0;
         let end = numSamples - 1;
@@ -1611,11 +1679,8 @@
           this.rawStore.forEach((val, key) => { clips[key] = val; });
           const packJson = JSON.stringify({ version: 1, voice: this.voiceName, clips });
 
-          // Clone document so the exported file opens in a clean default state
           const clone = document.documentElement.cloneNode(true);
-          // Strip any host/preview-injected scripts (such as getUserMedia/fetch interceptors)
           clone.querySelectorAll('[data-bard-client-injected], script[ws-interception-config]').forEach(el => el.remove());
-          // Remove dynamically generated Tailwind CDN stylesheet so it regenerates cleanly
           clone.querySelectorAll('head style').forEach(styleEl => {
             if (styleEl.textContent && styleEl.textContent.includes('--tw-border-spacing-x')) {
               styleEl.remove();
@@ -1693,9 +1758,7 @@
         const progBar = document.getElementById('voicePackProgressBar');
         const buildBtn = document.getElementById('buildVoicePackBtn');
 
-        if (lbl) {
-          lbl.textContent = state.noteDrill.voiceEnabled ? 'AI Voice: On' : 'AI Voice: Off';
-        }
+        if (lbl) lbl.textContent = state.noteDrill.voiceEnabled ? 'AI Voice: On' : 'AI Voice: Off';
         if (badge) {
           badge.textContent = this.building
             ? `Saving (${saved}/18)`
@@ -1822,7 +1885,6 @@
           src2.start(start2);
           this.activeSources = [src1, src2];
         } else {
-          // Only uses local fallback if user hasn't built the Voice Pack yet (never calls API mid-drill)
           this.speakFallback(pc, stringIndex);
         }
       }
@@ -1873,7 +1935,7 @@
         active: false,
         mode: 'arpeggio', // 'arpeggio' | 'strum'
         sensitivity: 4,
-        capturedPlucks: [], // { midi, pc, stringIndex, fret, name }
+        capturedPlucks: [],
         autoCheckTimer: null,
         autoAdvanceTimer: null
       },
@@ -1890,9 +1952,8 @@
         timerInterval: null,
         timesMs: [],
         bestMs: null,
-        lastHitCell: null, // { stringIndex, fret, status }
+        lastHitCell: null,
         locked: false,
-        // Timed Blitz State
         blitzStatus: 'idle', // 'idle' | 'countdown' | 'playing' | 'finished'
         blitzDuration: 60,
         blitzTimeLeft: 60,
@@ -1908,7 +1969,9 @@
         confirmClearLb: false
       },
       ear: {
-        keyPc: 7, // G
+        mode: 'single',       // 'single' | 'melody'
+        keySetting: '7',      // 'random' | '0'..'11'
+        keyPc: 7,             // Active key for current round (G)
         scaleType: 'major',
         pool: 'diatonic',
         targetDegree: 5,
@@ -1917,44 +1980,148 @@
         answered: false,
         streak: 0,
         attempts: 0,
-        correct: 0
+        correct: 0,
+        melodyLength: 4,
+        multiOctave: false,
+        melody: [],           // Array of { deg, pc, midi, octOffset }
+        melodyProgress: 0,
+        melodyOctaveShift: 0,
+        melodyTimeoutMs: 3500,
+        melodyResetDeadline: 0,
+        melodyResetTimer: null,
+        melodyResetTick: null
       }
     };
 
     /**
      * ============================================================
-     * 4. Real-Time Microphone Engine (YIN + Onset + FFT Strum)
+     * 4. Live Microphone Pitch & Strum Detection Engine
      * ============================================================
      */
     const MicEngine = {
-      ctx: null,
       stream: null,
-      source: null,
+      audioCtx: null,
       analyser: null,
       timeBuf: null,
       freqBuf: null,
       rafId: null,
       wakeLock: null,
 
-      // Onset & pitch stability tracking
+      // Onset & stability tracking
       prevRms: 0,
-      emaRms: 0,
-      lastPluckTime: 0,
       candidateMidi: null,
-      candidateStart: 0,
-      lastLockedMidi: null,
-      lastLockedTime: 0,
-      onsetPending: false,
-      onsetTimestamp: 0,
+      candidateFrames: 0,
+      lastEmittedMidi: null,
+      lastEmitTime: 0,
 
-      // Strum FFT stability tracking
-      strumCandidateKey: null,
-      strumCandidateStart: 0,
-      lastStrumSuccessTime: 0,
+      // Playback auto-mute tracking
+      mutedUntil: 0,
+      muteBadgeTimer: null,
 
-      getRmsThreshold() {
-        // Sensitivity 1 (most sensitive) -> 0.008, 10 (strictest) -> 0.062
-        return 0.006 + (state.mic.sensitivity - 1) * 0.006;
+      // Strum FFT chord debounce
+      strumMatchFrames: 0,
+
+      muteFor(durationMs) {
+        const until = performance.now() + durationMs;
+        if (until > this.mutedUntil) this.mutedUntil = until;
+        this.candidateMidi = null;
+        this.candidateFrames = 0;
+
+        const badge = document.getElementById('earMicMuteBadge');
+        if (badge && state.mic.active && state.appTab === 'ear') {
+          badge.classList.remove('hidden');
+        }
+        if (this.muteBadgeTimer) clearTimeout(this.muteBadgeTimer);
+        this.muteBadgeTimer = setTimeout(() => {
+          if (performance.now() >= this.mutedUntil) {
+            if (badge) badge.classList.add('hidden');
+          }
+        }, Math.max(50, this.mutedUntil - performance.now() + 20));
+      },
+
+      isMuted() {
+        return performance.now() < this.mutedUntil;
+      },
+
+      async toggle() {
+        if (state.mic.active) {
+          this.stop();
+        } else {
+          await this.start();
+        }
+      },
+
+      async start() {
+        if (state.mic.active) return;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          const hint = location.protocol === 'file:'
+            ? 'Your browser blocks microphone access on file:// URLs. Serve via localhost or HTTPS.'
+            : 'Microphone API is unavailable in this browser.';
+          showToast(hint, 'error');
+          return;
+        }
+        try {
+          this.stream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: false,
+              noiseSuppression: false,
+              autoGainControl: false
+            }
+          });
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.audioCtx = new AudioCtx();
+          if (this.audioCtx.state === 'suspended') await this.audioCtx.resume();
+
+          const source = this.audioCtx.createMediaStreamSource(this.stream);
+          this.analyser = this.audioCtx.createAnalyser();
+          this.analyser.fftSize = 4096;
+          this.analyser.smoothingTimeConstant = 0.25;
+          source.connect(this.analyser);
+
+          this.timeBuf = new Float32Array(this.analyser.fftSize);
+          this.freqBuf = new Float32Array(this.analyser.frequencyBinCount);
+
+          state.mic.active = true;
+          this.prevRms = 0;
+          this.candidateMidi = null;
+          this.candidateFrames = 0;
+          this.lastEmittedMidi = null;
+          this.lastEmitTime = 0;
+          this.strumMatchFrames = 0;
+
+          this.requestWakeLock();
+          this.updateMicUI();
+          this.buildChromaBars();
+          this.loop();
+        } catch (err) {
+          console.error('Mic error:', err);
+          const msg = location.protocol === 'file:'
+            ? 'Microphone blocked on local file:// URL. Open via a local server (localhost) to allow mic access.'
+            : 'Could not access microphone. Please check browser permissions.';
+          showToast(msg, 'error');
+          this.stop();
+        }
+      },
+
+      stop() {
+        state.mic.active = false;
+        if (this.rafId) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+        if (this.stream) {
+          this.stream.getTracks().forEach(t => t.stop());
+          this.stream = null;
+        }
+        if (this.audioCtx) {
+          this.audioCtx.close().catch(() => {});
+          this.audioCtx = null;
+        }
+        this.analyser = null;
+        this.releaseWakeLock();
+        const badge = document.getElementById('earMicMuteBadge');
+        if (badge) badge.classList.add('hidden');
+        this.updateMicUI();
       },
 
       async requestWakeLock() {
@@ -1963,9 +2130,6 @@
             this.wakeLock = await navigator.wakeLock.request('screen');
             const badge = document.getElementById('wakeLockBadge');
             if (badge) badge.classList.remove('hidden');
-            this.wakeLock.addEventListener('release', () => {
-              if (badge) badge.classList.add('hidden');
-            });
           }
         } catch (_) {}
       },
@@ -1979,96 +2143,17 @@
         if (badge) badge.classList.add('hidden');
       },
 
-      async toggle() {
-        if (state.mic.active) {
-          this.stop();
-        } else {
-          await this.start();
-        }
-      },
-
-      async start() {
-        try {
-          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            const hint = window.location.protocol === 'file:'
-              ? 'Your browser blocks mic access on file:// URLs. Open via localhost or HTTPS.'
-              : 'Microphone requires a secure HTTPS connection.';
-            showToast(hint, 'error');
-            return;
-          }
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          this.ctx = new AudioCtx();
-          if (this.ctx.state === 'suspended') {
-            await this.ctx.resume();
-          }
-
-          this.stream = await navigator.mediaDevices.getUserMedia({
-            audio: {
-              echoCancellation: false,
-              noiseSuppression: false,
-              autoGainControl: false
-            }
-          });
-
-          this.source = this.ctx.createMediaStreamSource(this.stream);
-          this.analyser = this.ctx.createAnalyser();
-          this.analyser.fftSize = 4096;
-          this.analyser.smoothingTimeConstant = 0.25;
-          this.source.connect(this.analyser);
-
-          this.timeBuf = new Float32Array(this.analyser.fftSize);
-          this.freqBuf = new Float32Array(this.analyser.frequencyBinCount);
-
-          state.mic.active = true;
-          this.prevRms = 0;
-          this.emaRms = 0;
-          this.resetCandidate();
-          this.requestWakeLock();
-          this.updateMicUI();
-          this.loop();
-        } catch (err) {
-          console.error('Mic start error:', err);
-          showToast('Could not access microphone. Please allow mic permission.', 'error');
-          this.stop();
-        }
-      },
-
-      stop() {
-        state.mic.active = false;
-        if (this.rafId) cancelAnimationFrame(this.rafId);
-        this.rafId = null;
-        if (this.stream) {
-          this.stream.getTracks().forEach(t => t.stop());
-          this.stream = null;
-        }
-        if (this.ctx) {
-          this.ctx.close().catch(() => {});
-          this.ctx = null;
-        }
-        clearTimeout(state.mic.autoCheckTimer);
-        clearTimeout(state.mic.autoAdvanceTimer);
-        this.releaseWakeLock();
-        this.updateMicUI();
-      },
-
       setMode(mode) {
         state.mic.mode = mode;
-        this.clearPlucks();
+        this.strumMatchFrames = 0;
         this.updateMicUI();
-      },
-
-      resetCandidate() {
-        this.candidateMidi = null;
-        this.candidateStart = 0;
-        this.onsetPending = false;
       },
 
       clearPlucks() {
         state.mic.capturedPlucks = [];
-        this.lastLockedMidi = null;
-        this.lastLockedTime = 0;
-        this.resetCandidate();
-        clearTimeout(state.mic.autoCheckTimer);
+        this.lastEmittedMidi = null;
+        this.candidateMidi = null;
+        this.candidateFrames = 0;
         if (state.appTab === 'chords') {
           state.placedNotes.clear();
           state.checkedStatus = null;
@@ -2081,28 +2166,31 @@
       updateMicUI() {
         const active = state.mic.active;
         const hud = document.getElementById('micHudSection');
-        const toggleBtn = document.getElementById('micToggleBtn');
-        const toggleLbl = document.getElementById('micToggleLabel');
-        const drillLbl = document.getElementById('drillMicLabel');
-        const earLbl = document.getElementById('earMicLabel');
+        if (hud) hud.classList.toggle('hidden', !active);
 
-        hud.classList.toggle('hidden', !active);
-        if (active) {
-          toggleBtn.className = 'px-3 sm:px-3.5 py-2 rounded-xl bg-cyan-500 text-studio-950 text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 sm:gap-2 shadow-lg shadow-cyan-500/25 active:scale-95';
-          toggleLbl.textContent = 'Mic On';
-          if (drillLbl) drillLbl.textContent = 'Mic Active';
-          if (earLbl) earLbl.textContent = 'Mic On';
-        } else {
-          toggleBtn.className = 'px-3 sm:px-3.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-xs sm:text-sm font-bold transition flex items-center gap-1.5 sm:gap-2 active:scale-95';
-          toggleLbl.textContent = 'Mic';
-          if (drillLbl) drillLbl.textContent = 'Mic Listen';
-          if (earLbl) earLbl.textContent = 'Mic';
+        const toggleBtn = document.getElementById('micToggleBtn');
+        const toggleLabel = document.getElementById('micToggleLabel');
+        if (toggleBtn && toggleLabel) {
+          toggleBtn.className = active
+            ? 'px-3 sm:px-3.5 py-2 rounded-xl bg-cyan-500 text-studio-950 text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 sm:gap-2 active:scale-95 shadow-lg shadow-cyan-500/25'
+            : 'px-3 sm:px-3.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-xs sm:text-sm font-bold transition flex items-center gap-1.5 sm:gap-2 active:scale-95';
+          toggleLabel.textContent = active ? 'Mic On' : 'Mic';
         }
 
-        // Show Strum mode switcher only on Chords tab
+        const drillLbl = document.getElementById('drillMicLabel');
+        if (drillLbl) drillLbl.textContent = active ? 'Mic Active' : 'Mic Listen';
+
+        const earLbl = document.getElementById('earMicLabel');
+        if (earLbl) earLbl.textContent = active ? 'Mic On' : 'Mic';
+
+        const modeGroup = document.getElementById('micModeSwitchGroup');
+        const arpeggioRow = document.getElementById('arpeggioPillsRow');
+        const strumRow = document.getElementById('strumChromaRow');
+        const titleEl = document.getElementById('micModeTitle');
+        const helperEl = document.getElementById('micHelperText');
+
         const isChords = state.appTab === 'chords';
-        document.getElementById('micModeSwitchGroup').classList.toggle('hidden', !isChords);
-        const effectiveMode = isChords ? state.mic.mode : 'arpeggio';
+        if (modeGroup) modeGroup.classList.toggle('hidden', !isChords);
 
         document.querySelectorAll('.mic-mode-btn').forEach(btn => {
           const isSel = btn.dataset.micMode === state.mic.mode;
@@ -2111,109 +2199,115 @@
             : 'mic-mode-btn px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white';
         });
 
-        const titleEl = document.getElementById('micModeTitle');
-        const helperEl = document.getElementById('micHelperText');
-        document.getElementById('arpeggioPillsRow').classList.toggle('hidden', !isChords || effectiveMode !== 'arpeggio');
-        document.getElementById('strumChromaRow').classList.toggle('hidden', !isChords || effectiveMode !== 'strum');
-        document.getElementById('clearPlucksBtn').classList.toggle('hidden', !isChords || effectiveMode !== 'arpeggio');
-
-        if (!isChords) {
-          titleEl.textContent = state.appTab === 'notes' ? 'Mic Listening (Single Note Speed)' : 'Mic Listening (Play Scale Degree)';
-          helperEl.textContent = 'Pluck the note cleanly on your guitar';
-        } else if (effectiveMode === 'strum') {
-          titleEl.textContent = 'Mic Listening (Strum • FFT Chromagram)';
-          helperEl.textContent = 'Strum the chord naturally across the strings';
-          this.initChromaBars();
+        if (isChords && state.mic.mode === 'strum') {
+          if (arpeggioRow) arpeggioRow.classList.add('hidden');
+          if (strumRow) strumRow.classList.remove('hidden');
+          if (titleEl) titleEl.textContent = 'Mic Listening (Strum • FFT Chromagram)';
+          if (helperEl) helperEl.textContent = 'Strum the full chord cleanly; chromagram matches chord tones';
         } else {
-          titleEl.textContent = 'Mic Listening (Arpeggio • Onset Aware)';
-          helperEl.textContent = 'Pluck strings low → high; attack detection handles ringing tails';
+          if (arpeggioRow) arpeggioRow.classList.toggle('hidden', !isChords);
+          if (strumRow) strumRow.classList.add('hidden');
+          if (titleEl) {
+            titleEl.textContent = isChords
+              ? 'Mic Listening (Arpeggio • Onset Aware)'
+              : state.appTab === 'notes'
+                ? 'Mic Listening (Single Note Speed Detection)'
+                : 'Mic Listening (Ear Training Pitch Detection)';
+          }
+          if (helperEl) {
+            helperEl.textContent = isChords
+              ? 'Pluck strings low → high; attack detection handles ringing tails'
+              : 'Play a clean single note on your guitar';
+          }
         }
       },
 
-      initChromaBars() {
+      buildChromaBars() {
         const container = document.getElementById('chromaBarsContainer');
-        if (container.children.length === 12) return;
-        container.innerHTML = NOTE_NAMES_DISPLAY.map((name, i) => `
+        if (!container || container.children.length === 12) return;
+        container.innerHTML = NOTE_NAMES_DISPLAY.map((name, idx) => `
           <div class="flex flex-col items-center gap-0.5 w-5">
             <div class="w-3.5 h-7 bg-studio-950 border border-slate-800 rounded-sm overflow-hidden flex items-end">
-              <div id="chromaBar_${i}" class="w-full bg-cyan-400 transition-all duration-75" style="height: 4%;"></div>
+              <div id="chromaBar_${idx}" class="w-full bg-cyan-400 transition-all duration-75" style="height: 0%;"></div>
             </div>
-            <span class="text-[9px] font-mono text-slate-500">${name}</span>
+            <span class="text-[9px] font-mono text-slate-400">${name}</span>
           </div>
         `).join('');
       },
 
-      /**
-       * YIN Pitch Detection with fixed sub-harmonic guard
-       * (prevents 5th-string fret 6+ notes from dropping an octave)
-       */
+      renderCapturedPills() {
+        const container = document.getElementById('capturedPillsContainer');
+        if (!container) return;
+        if (state.mic.capturedPlucks.length === 0) {
+          container.innerHTML = '<span class="text-xs text-slate-500 italic">Waiting for first pluck...</span>';
+          return;
+        }
+        container.innerHTML = state.mic.capturedPlucks.map(p => `
+          <span class="px-2 py-0.5 rounded-lg bg-cyan-500/15 border border-cyan-500/40 font-mono text-xs font-bold text-cyan-200">
+            ${p.name} <span class="text-[10px] text-cyan-400/80">(${STRING_LABELS[p.stringIndex]}:${p.fret})</span>
+          </span>
+        `).join('');
+      },
+
       detectPitchYIN(buf, sampleRate) {
-        const minFreq = 72;   // Slightly below low E2 (82.4 Hz)
-        const maxFreq = 1200; // Above 15th fret high e (1174.7 Hz)
-        const minTau = Math.max(2, Math.floor(sampleRate / maxFreq));
-        const maxTau = Math.min(Math.floor(buf.length / 2), Math.ceil(sampleRate / minFreq));
+        const size = buf.length;
+        const half = Math.floor(size / 2);
+        let rms = 0;
+        for (let i = 0; i < size; i++) rms += buf[i] * buf[i];
+        rms = Math.sqrt(rms / size);
 
-        const yinLen = maxTau + 1;
-        const diff = new Float32Array(yinLen);
+        // Sensitivity gate: 1 (very sensitive) to 10 (strict)
+        const gateThresh = 0.004 + (state.mic.sensitivity - 1) * 0.0032;
+        if (rms < gateThresh) return { freq: -1, rms, confidence: 0 };
 
-        for (let tau = 1; tau < yinLen; tau++) {
+        // Guitar range ~72 Hz (D2) to ~1100 Hz (C#6)
+        const minLag = Math.floor(sampleRate / 1100);
+        const maxLag = Math.min(half - 1, Math.floor(sampleRate / 72));
+        const diff = new Float32Array(maxLag + 1);
+
+        for (let tau = minLag; tau <= maxLag; tau++) {
           let sum = 0;
-          for (let i = 0; i < yinLen; i++) {
-            const d = buf[i] - buf[i + tau];
-            sum += d * d;
+          for (let i = 0; i < half; i += 2) {
+            const delta = buf[i] - buf[i + tau];
+            sum += delta * delta;
           }
           diff[tau] = sum;
         }
 
-        const cmnd = new Float32Array(yinLen);
+        // Cumulative mean normalized difference
+        const cmnd = new Float32Array(maxLag + 1);
         cmnd[0] = 1;
         let runningSum = 0;
-        for (let tau = 1; tau < yinLen; tau++) {
+        for (let tau = 1; tau <= maxLag; tau++) {
           runningSum += diff[tau];
           cmnd[tau] = runningSum > 0 ? (diff[tau] * tau) / runningSum : 1;
         }
 
-        const threshold = 0.16;
+        const threshold = 0.14;
         let bestTau = -1;
-        for (let tau = minTau; tau < maxTau; tau++) {
+        for (let tau = minLag; tau <= maxLag; tau++) {
           if (cmnd[tau] < threshold) {
-            while (tau + 1 < maxTau && cmnd[tau + 1] < cmnd[tau]) {
-              tau++;
-            }
+            while (tau + 1 <= maxLag && cmnd[tau + 1] < cmnd[tau]) tau++;
             bestTau = tau;
             break;
           }
         }
+        if (bestTau === -1) return { freq: -1, rms, confidence: 0 };
 
-        if (bestTau === -1) return null;
-
-        // Strict sub-harmonic check: only drop an octave if 2*tau is a MUCH deeper minimum
-        const doubleTau = bestTau * 2;
-        if (doubleTau < maxTau - 2) {
-          let localMin = doubleTau;
-          for (let t = doubleTau - 2; t <= doubleTau + 2; t++) {
-            if (cmnd[t] < cmnd[localMin]) localMin = t;
-          }
-          if (cmnd[localMin] < cmnd[bestTau] * 0.65 && cmnd[localMin] < 0.08) {
-            bestTau = localMin;
-          }
-        }
-
-        // Parabolic interpolation for sub-sample accuracy
-        let betterTau = bestTau;
-        if (bestTau > 1 && bestTau < maxTau - 1) {
+        // Parabolic interpolation around bestTau
+        let refinedTau = bestTau;
+        if (bestTau > minLag && bestTau < maxLag) {
           const s0 = cmnd[bestTau - 1];
           const s1 = cmnd[bestTau];
           const s2 = cmnd[bestTau + 1];
-          const denom = 2 * s1 - s2 - s0;
+          const denom = (2 * s1 - s2 - s0);
           if (Math.abs(denom) > 1e-6) {
-            betterTau = bestTau + (s2 - s0) / (2 * denom);
+            refinedTau = bestTau + (s2 - s0) / (2 * denom);
           }
         }
 
-        const freq = sampleRate / betterTau;
-        const confidence = 1 - cmnd[bestTau];
-        return { freq, confidence };
+        const freq = sampleRate / refinedTau;
+        return { freq, rms, confidence: 1 - cmnd[bestTau] };
       },
 
       loop() {
@@ -2222,78 +2316,71 @@
 
         this.analyser.getFloatTimeDomainData(this.timeBuf);
 
-        // Compute RMS volume
+        // Compute RMS for level meter
         let sumSq = 0;
-        for (let i = 0; i < this.timeBuf.length; i++) {
-          sumSq += this.timeBuf[i] * this.timeBuf[i];
-        }
+        for (let i = 0; i < this.timeBuf.length; i++) sumSq += this.timeBuf[i] * this.timeBuf[i];
         const rms = Math.sqrt(sumSq / this.timeBuf.length);
-        const rmsThresh = this.getRmsThreshold();
-
-        // Update level bar
-        const pct = Math.min(100, Math.round((rms / 0.14) * 100));
+        const levelPct = Math.min(100, Math.round(rms * 550));
         const bar = document.getElementById('micLevelBar');
-        if (bar) bar.style.width = `${pct}%`;
+        if (bar) bar.style.width = `${levelPct}%`;
 
-        // Pluck-attack onset detection
-        const now = performance.now();
-        const isTransient = rms > rmsThresh && (rms > this.emaRms * 1.42 || rms - this.prevRms > rmsThresh * 0.55);
-        if (isTransient && now - this.lastPluckTime > 120) {
-          this.onsetPending = true;
-          this.onsetTimestamp = now;
-        }
-        this.prevRms = rms;
-        this.emaRms = this.emaRms * 0.85 + rms * 0.15;
-
-        const isChordsStrum = state.appTab === 'chords' && state.mic.mode === 'strum';
-        if (isChordsStrum) {
-          this.processStrumFFT(rms, rmsThresh, now);
+        // Skip pitch/strum detection while playback auto-mute is active
+        if (this.isMuted()) {
+          this.prevRms = rms;
           return;
         }
 
-        if (rms < rmsThresh) {
-          document.getElementById('livePitchNote').textContent = '—';
-          document.getElementById('livePitchFreq').textContent = '0 Hz';
-          document.getElementById('livePitchCents').textContent = '±0¢';
-          this.resetCandidate();
+        if (state.appTab === 'chords' && state.mic.mode === 'strum') {
+          this.processStrumFFT(rms);
+          this.prevRms = rms;
           return;
         }
 
-        const res = this.detectPitchYIN(this.timeBuf, this.ctx.sampleRate);
-        if (!res || res.confidence < 0.78) return;
-
-        const midiFloat = 69 + 12 * Math.log2(res.freq / 440);
-        const midi = Math.round(midiFloat);
-        const cents = Math.round((midiFloat - midi) * 100);
-        const pc = ((midi % 12) + 12) % 12;
-        const octave = Math.floor(midi / 12) - 1;
-        const noteStr = `${getNoteName(pc)}${octave}`;
-
-        document.getElementById('livePitchNote').textContent = noteStr;
-        document.getElementById('livePitchFreq').textContent = `${Math.round(res.freq)} Hz`;
+        const res = this.detectPitchYIN(this.timeBuf, this.audioCtx.sampleRate);
+        const noteEl = document.getElementById('livePitchNote');
+        const freqEl = document.getElementById('livePitchFreq');
         const centsEl = document.getElementById('livePitchCents');
-        centsEl.textContent = `${cents >= 0 ? '+' : ''}${cents}¢`;
-        centsEl.className = Math.abs(cents) <= 18 ? 'text-emerald-400 min-w-[34px]' : 'text-amber-400 min-w-[34px]';
 
-        if (Math.abs(cents) > 38) return;
+        if (res.freq > 0 && res.confidence > 0.78) {
+          const midiFloat = 69 + 12 * Math.log2(res.freq / 440);
+          const midi = Math.round(midiFloat);
+          const cents = Math.round((midiFloat - midi) * 100);
+          const pc = ((midi % 12) + 12) % 12;
+          const octave = Math.floor(midi / 12) - 1;
+          const noteStr = `${getNoteName(pc)}${octave}`;
 
-        // Stability lock (~70ms)
-        if (this.candidateMidi === midi) {
-          if (now - this.candidateStart >= 70) {
-            const isSameAsLast = midi === this.lastLockedMidi;
-            const allowReTrigger = !isSameAsLast || (this.onsetPending && now - this.lastLockedTime > 260) || (now - this.lastLockedTime > 1200);
-            if (allowReTrigger) {
-              this.lastLockedMidi = midi;
-              this.lastLockedTime = now;
-              this.lastPluckTime = now;
-              this.onsetPending = false;
-              this.handleDetectedNote(midi, pc, noteStr);
-            }
+          if (noteEl) noteEl.textContent = noteStr;
+          if (freqEl) freqEl.textContent = `${Math.round(res.freq)} Hz`;
+          if (centsEl) centsEl.textContent = `${cents >= 0 ? '+' : ''}${cents}¢`;
+
+          const isOnset = res.rms > this.prevRms * 1.45 + 0.005;
+          if (midi === this.candidateMidi) {
+            this.candidateFrames++;
+          } else {
+            this.candidateMidi = midi;
+            this.candidateFrames = 1;
+          }
+
+          const now = performance.now();
+          const requiredFrames = state.appTab === 'notes' ? 2 : 3;
+          const cooldownMs = (midi === this.lastEmittedMidi && !isOnset) ? 650 : 210;
+
+          if (this.candidateFrames >= requiredFrames && (now - this.lastEmitTime) > cooldownMs) {
+            this.lastEmittedMidi = midi;
+            this.lastEmitTime = now;
+            this.candidateFrames = 0;
+            this.handleDetectedNote(midi, pc, noteStr);
           }
         } else {
-          this.candidateMidi = midi;
-          this.candidateStart = now;
+          this.candidateFrames = 0;
+          if (res.rms < 0.004) {
+            if (noteEl) noteEl.textContent = '—';
+            if (freqEl) freqEl.textContent = '0 Hz';
+            if (centsEl) centsEl.textContent = '±0¢';
+          }
         }
+
+        this.prevRms = rms;
       },
 
       handleDetectedNote(midi, pc, noteStr) {
@@ -2302,230 +2389,168 @@
           return;
         }
         if (state.appTab === 'ear') {
-          EarTrainer.handleMicNote(pc);
+          EarTrainer.handleMicNote(pc, midi);
           return;
         }
 
-        // Chord Arpeggio Disambiguation
-        const candidates = [];
+        // Chord Arpeggio Disambiguation: find best string/fret inside target zone
+        const { zoneMin, zoneMax } = state.challenge;
+        let bestPos = null;
+        let bestScore = -Infinity;
+
         for (let s = 0; s < 6; s++) {
           const fret = midi - STRING_MIDI_OPEN[s];
-          if (fret >= 0 && fret <= NUM_FRETS) {
-            candidates.push({ stringIndex: s, fret });
-          }
-        }
-        if (!candidates.length) return;
-
-        const { zoneMin, zoneMax } = state.challenge;
-        const prevPlucks = state.mic.capturedPlucks;
-        const lastPluck = prevPlucks.length ? prevPlucks[prevPlucks.length - 1] : null;
-        const usedStrings = new Set(prevPlucks.map(p => p.stringIndex));
-
-        // Score each (string, fret) candidate
-        let best = null;
-        let bestScore = -1e9;
-        for (const c of candidates) {
+          if (fret < 0 || fret > NUM_FRETS) continue;
           let score = 0;
-          // Prefer inside Target Fret Zone
-          if (c.fret >= zoneMin && c.fret <= zoneMax) score += 60;
-          else score -= Math.min(Math.abs(c.fret - zoneMin), Math.abs(c.fret - zoneMax)) * 12;
-
-          // Prefer unused string
-          if (!usedStrings.has(c.stringIndex)) score += 35;
-
-          // Prefer ascending string order (lower pitch -> higher string index to lower string index)
-          if (lastPluck) {
-            if (c.stringIndex < lastPluck.stringIndex) score += 28;
-            // Hand-span proximity to previously plucked frets
-            const fretDist = Math.abs(c.fret - lastPluck.fret);
-            score -= fretDist * 5;
-          } else {
-            // First pluck likely on lower strings
-            score += c.stringIndex * 3;
-          }
-
+          if (fret >= zoneMin && fret <= zoneMax) score += 100;
+          else score -= Math.min(Math.abs(fret - zoneMin), Math.abs(fret - zoneMax)) * 12;
+          if (!state.placedNotes.has(s)) score += 25;
           if (score > bestScore) {
             bestScore = score;
-            best = c;
+            bestPos = { stringIndex: s, fret };
           }
         }
 
-        if (!best) return;
+        if (!bestPos) return;
 
-        // Replace if same string already captured, else push
-        const existingIdx = state.mic.capturedPlucks.findIndex(p => p.stringIndex === best.stringIndex);
-        const entry = { midi, pc, stringIndex: best.stringIndex, fret: best.fret, name: noteStr };
-        if (existingIdx >= 0) {
-          state.mic.capturedPlucks[existingIdx] = entry;
-        } else {
-          state.mic.capturedPlucks.push(entry);
-        }
-
-        state.placedNotes.set(best.stringIndex, best.fret);
-        state.checkedStatus = null;
-        renderFretboard();
+        state.placedNotes.set(bestPos.stringIndex, bestPos.fret);
+        state.mic.capturedPlucks = state.mic.capturedPlucks.filter(p => p.stringIndex !== bestPos.stringIndex);
+        state.mic.capturedPlucks.push({
+          midi,
+          pc,
+          stringIndex: bestPos.stringIndex,
+          fret: bestPos.fret,
+          name: noteStr
+        });
         this.renderCapturedPills();
+        renderFretboard();
 
-        // Schedule auto-check after ~1.5s pause
-        clearTimeout(state.mic.autoCheckTimer);
-        if (state.settings.autoCheckMic && state.placedNotes.size >= 3) {
+        if (state.settings.autoCheckMic) {
+          if (state.mic.autoCheckTimer) clearTimeout(state.mic.autoCheckTimer);
           state.mic.autoCheckTimer = setTimeout(() => {
-            if (state.appTab === 'chords' && state.mic.active && state.placedNotes.size >= 3) {
+            if (state.appTab === 'chords' && state.placedNotes.size >= 3 && state.checkedStatus !== 'correct') {
               checkUserChord(true);
             }
-          }, 1500);
+          }, 550);
         }
       },
 
-      renderCapturedPills() {
-        const container = document.getElementById('capturedPillsContainer');
-        if (!container) return;
-        const plucks = state.mic.capturedPlucks;
-        if (!plucks.length) {
-          container.innerHTML = '<span class="text-xs text-slate-500 italic">Waiting for first pluck...</span>';
-          return;
-        }
-        container.innerHTML = plucks.map(p => `
-          <span class="px-2 py-0.5 rounded-lg bg-cyan-500/15 border border-cyan-500/40 text-cyan-200 font-mono text-xs font-bold">
-            ${p.name} <span class="text-cyan-400/75 text-[10px]">S${p.stringIndex + 1}·F${p.fret}</span>
-          </span>
-        `).join('');
-      },
-
-      processStrumFFT(rms, rmsThresh, now) {
-        this.initChromaBars();
-        const chordOut = document.getElementById('strumDetectedChord');
-        if (rms < rmsThresh * 1.1) {
-          this.strumCandidateKey = null;
-          for (let i = 0; i < 12; i++) {
-            const b = document.getElementById(`chromaBar_${i}`);
-            if (b) b.style.height = '4%';
-          }
+      processStrumFFT(rms) {
+        const gateThresh = 0.008 + (state.mic.sensitivity - 1) * 0.004;
+        if (rms < gateThresh) {
+          this.strumMatchFrames = 0;
           return;
         }
 
         this.analyser.getFloatFrequencyData(this.freqBuf);
+        const sampleRate = this.audioCtx.sampleRate;
+        const binHz = sampleRate / this.analyser.fftSize;
         const chroma = new Float32Array(12);
-        const binHz = this.ctx.sampleRate / this.analyser.fftSize;
 
-        for (let i = 0; i < this.freqBuf.length; i++) {
-          const freq = i * binHz;
+        for (let bin = 4; bin < this.freqBuf.length; bin++) {
+          const freq = bin * binHz;
           if (freq < 75 || freq > 1400) continue;
-          const db = this.freqBuf[i];
-          if (db < -78) continue;
-          const mag = Math.pow(10, (db + 80) / 30);
+          const db = this.freqBuf[bin];
+          if (db < -68) continue;
+          const mag = Math.pow(10, (db + 70) / 25);
           const midi = Math.round(69 + 12 * Math.log2(freq / 440));
           const pc = ((midi % 12) + 12) % 12;
           chroma[pc] += mag;
         }
 
-        let maxVal = 0.001;
-        for (let i = 0; i < 12; i++) if (chroma[i] > maxVal) maxVal = chroma[i];
-        const targetTones = new Set(getChordTones(state.challenge.rootPc, state.challenge.typeId));
+        const maxVal = Math.max(...chroma, 0.001);
         for (let i = 0; i < 12; i++) {
-          chroma[i] /= maxVal;
-          const bar = document.getElementById(`chromaBar_${i}`);
-          if (bar) {
-            bar.style.height = `${Math.max(5, Math.round(chroma[i] * 100))}%`;
-            bar.className = targetTones.has(i) ? 'w-full bg-amber-400 transition-all duration-75' : 'w-full bg-cyan-400/70 transition-all duration-75';
+          const pct = Math.min(100, Math.round((chroma[i] / maxVal) * 100));
+          const el = document.getElementById(`chromaBar_${i}`);
+          if (el) el.style.height = `${pct}%`;
+        }
+
+        // Compare against target chord tones
+        const targetTones = getChordTones(state.challenge.rootPc, state.challenge.typeId);
+        let inSum = 0;
+        let outSum = 0;
+        let allPresent = true;
+        for (let pc = 0; pc < 12; pc++) {
+          const norm = chroma[pc] / maxVal;
+          if (targetTones.includes(pc)) {
+            inSum += norm;
+            if (norm < 0.24) allPresent = false;
+          } else {
+            outSum += norm;
           }
         }
 
-        // Match against major/minor/7th templates
-        let bestMatch = null;
-        let bestScore = -1e9;
-        const evalTypes = ['major', 'minor', 'dom7', 'maj7', 'min7'];
-        for (let root = 0; root < 12; root++) {
-          for (const tId of evalTypes) {
-            const tones = getChordTones(root, tId);
-            const toneSet = new Set(tones);
-            let inSum = 0;
-            let outSum = 0;
-            for (let pc = 0; pc < 12; pc++) {
-              if (toneSet.has(pc)) inSum += chroma[pc] * (pc === root ? 1.25 : 1.0);
-              else outSum += chroma[pc];
-            }
-            const score = (inSum / tones.length) - (outSum / (12 - tones.length)) * 0.9;
-            if (score > bestScore) {
-              bestScore = score;
-              bestMatch = { root, typeId: tId, score };
-            }
+        const ratio = inSum / Math.max(0.15, outSum);
+        const labelEl = document.getElementById('strumDetectedChord');
+        if (allPresent && ratio > 1.35) {
+          this.strumMatchFrames++;
+          if (labelEl) {
+            labelEl.textContent = `${getNoteName(state.challenge.rootPc)} ${CHORD_TYPES[state.challenge.typeId].name} (Matched!)`;
           }
-        }
-
-        if (!bestMatch || bestMatch.score < 0.28) {
-          chordOut.textContent = 'Listening...';
-          return;
-        }
-
-        const label = `${getNoteName(bestMatch.root)} ${CHORD_TYPES[bestMatch.typeId].name}`;
-        chordOut.textContent = label;
-        const key = `${bestMatch.root}_${bestMatch.typeId}`;
-
-        if (this.strumCandidateKey === key) {
-          if (now - this.strumCandidateStart >= 240 && now - this.lastStrumSuccessTime > 1800) {
-            const isTargetMatch =
-              bestMatch.root === state.challenge.rootPc &&
-              (bestMatch.typeId === state.challenge.typeId ||
-                (state.challenge.typeId === 'dom7' && bestMatch.typeId === 'major') ||
-                (state.challenge.typeId === 'min7' && bestMatch.typeId === 'minor'));
-            if (isTargetMatch) {
-              this.lastStrumSuccessTime = now;
-              markChallengeSolved(`Strum recognized: ${label}!`, 'FFT Chromagram match', true);
+          if (this.strumMatchFrames >= 6 && state.checkedStatus !== 'correct') {
+            this.strumMatchFrames = 0;
+            // Highlight best solution voicing as confirmed
+            if (state.challenge.solutions.length > 0) {
+              const sol = state.challenge.solutions[0];
+              state.placedNotes.clear();
+              sol.frets.forEach((f, s) => { if (f !== null) state.placedNotes.set(s, f); });
             }
+            checkUserChord(true);
           }
         } else {
-          this.strumCandidateKey = key;
-          this.strumCandidateStart = now;
+          this.strumMatchFrames = Math.max(0, this.strumMatchFrames - 1);
+          if (labelEl) {
+            const topPcs = [...Array(12).keys()]
+              .filter(pc => chroma[pc] / maxVal > 0.4)
+              .map(pc => getNoteName(pc))
+              .join(' ');
+            labelEl.textContent = topPcs || 'Listening...';
+          }
         }
       }
     };
 
     /**
      * ============================================================
-     * 5. Chord Challenge Generator & Theory Validator
+     * 5. Chord Challenge Generator & Validator
      * ============================================================
      */
-    function getFilteredTemplates(typeId) {
-      const mode = state.settings.practiceMode;
-      return VOICING_TEMPLATES.filter(t => {
-        if (!t.types.includes(typeId)) return false;
-        if (mode === 'ead') return ['E', 'A', 'D'].includes(t.group);
-        if (mode === 'd_only') return t.group === 'D';
-        if (mode === 'ea') return ['E', 'A'].includes(t.group);
-        if (mode === 'caged') return ['C', 'A', 'G', 'E', 'D'].includes(t.group);
-        if (mode === 'upper') return t.frets[4] === null && t.frets[5] === null;
-        if (mode === 'triads') return t.group === 'Triad';
-        return true;
-      });
+    function getAllowedTemplateGroups(modeId) {
+      switch (modeId) {
+        case 'ead':    return ['E', 'A', 'D'];
+        case 'd_only': return ['D'];
+        case 'ea':     return ['E', 'A'];
+        case 'caged':  return ['C', 'A', 'G', 'E', 'D'];
+        case 'upper':  return ['D', 'G', 'Triad'];
+        case 'triads': return ['Triad'];
+        default:       return ['E', 'A', 'D'];
+      }
     }
 
-    function computeSolutions(rootPc, typeId, zoneMin, zoneMax) {
-      const templates = getFilteredTemplates(typeId);
+    function computeVoicingsForChallenge(rootPc, typeId, zoneMin, zoneMax, modeId) {
+      const allowedGroups = getAllowedTemplateGroups(modeId);
       const solutions = [];
 
-      for (const tpl of templates) {
-        const openRootPc = STRING_MIDI_OPEN[tpl.rootString] % 12;
-        const baseOffset = ((rootPc - openRootPc) % 12 + 12) % 12;
+      for (const tpl of VOICING_TEMPLATES) {
+        if (!allowedGroups.includes(tpl.group)) continue;
+        if (!tpl.types.includes(typeId)) continue;
 
-        for (const shift of [0, 12]) {
-          const anchor = baseOffset + shift;
-          const absFrets = tpl.frets.map(f => (f === null ? null : anchor + f));
-          const playedFrets = absFrets.filter(f => f !== null);
-          if (!playedFrets.length) continue;
+        const baseRootPc = getPitchClass(tpl.rootString, tpl.frets[tpl.rootString]);
+        const baseShift = ((rootPc - baseRootPc) % 12 + 12) % 12;
 
-          const minF = Math.min(...playedFrets);
-          const maxF = Math.max(...playedFrets);
+        for (const octShift of [0, 12]) {
+          const shift = baseShift + octShift;
+          const shiftedFrets = tpl.frets.map(f => (f === null ? null : f + shift));
+          const usedFrets = shiftedFrets.filter(f => f !== null);
+          const minF = Math.min(...usedFrets);
+          const maxF = Math.max(...usedFrets);
+
           if (minF < 0 || maxF > NUM_FRETS) continue;
-
-          // Must sit cleanly within the target fret zone
           if (minF >= zoneMin && maxF <= zoneMax) {
             solutions.push({
               name: tpl.name,
               group: tpl.group,
-              frets: absFrets,
-              minFret: minF,
-              maxFret: maxF
+              frets: shiftedFrets
             });
           }
         }
@@ -2542,56 +2567,57 @@
       state.showingSolution = false;
       state.checkedStatus = null;
       hideFeedback();
+      MicEngine.renderCapturedPills();
 
-      const allowedTypes = state.settings.chordTypes.length ? state.settings.chordTypes : ['major'];
-      let chosen = null;
+      const activeTypes = state.settings.chordTypes.length ? state.settings.chordTypes : ['major'];
+      const modeId = state.settings.practiceMode;
+      const candidates = [];
 
-      for (let attempt = 0; attempt < 90; attempt++) {
-        const typeId = allowedTypes[Math.floor(Math.random() * allowedTypes.length)];
+      for (let attempt = 0; attempt < 80; attempt++) {
         const rootPc = Math.floor(Math.random() * 12);
-
+        const typeId = activeTypes[Math.floor(Math.random() * activeTypes.length)];
         let zoneMin, zoneMax;
+
         if (state.settings.lockZone) {
           zoneMin = Math.max(0, Math.min(11, state.settings.customMinFret));
           zoneMax = Math.max(zoneMin + 3, Math.min(NUM_FRETS, state.settings.customMaxFret));
         } else {
-          zoneMin = Math.floor(Math.random() * 10) + 1; // 1..10
-          zoneMax = Math.min(NUM_FRETS, zoneMin + 3 + (Math.random() < 0.35 ? 1 : 0));
+          zoneMin = Math.floor(Math.random() * 11); // 0..10
+          zoneMax = Math.min(NUM_FRETS, zoneMin + 4);
         }
 
-        const sols = computeSolutions(rootPc, typeId, zoneMin, zoneMax);
-        if (sols.length > 0) {
-          // Avoid repeating exact same chord back-to-back
-          if (rootPc === state.challenge.rootPc && typeId === state.challenge.typeId && attempt < 40) {
-            continue;
-          }
-          chosen = { rootPc, typeId, zoneMin, zoneMax, solutions: sols, activeSolutionIdx: -1 };
-          break;
+        const solutions = computeVoicingsForChallenge(rootPc, typeId, zoneMin, zoneMax, modeId);
+        if (solutions.length > 0) {
+          candidates.push({ rootPc, typeId, zoneMin, zoneMax, solutions });
+          if (rootPc !== state.challenge.rootPc || zoneMin !== state.challenge.zoneMin) break;
         }
       }
 
-      if (!chosen) {
-        // Guaranteed fallback
-        const sols = computeSolutions(7, 'major', 2, 5);
-        chosen = { rootPc: 7, typeId: 'major', zoneMin: 2, zoneMax: 5, solutions: sols, activeSolutionIdx: -1 };
-      }
+      const pick = candidates[candidates.length - 1] || {
+        rootPc: 7,
+        typeId: 'major',
+        zoneMin: 2,
+        zoneMax: 5,
+        solutions: computeVoicingsForChallenge(7, 'major', 2, 5, 'caged')
+      };
 
-      state.challenge = chosen;
-      updateChallengeUI();
+      state.challenge = {
+        ...pick,
+        activeSolutionIdx: -1
+      };
+
+      updateChallengeHeader();
       renderFretboard();
-      scrollFretboardToZone(chosen.zoneMin, chosen.zoneMax);
-      MicEngine.renderCapturedPills();
       resetHandsFreeTimer();
     }
 
-    function updateChallengeUI() {
+    function updateChallengeHeader() {
       const { rootPc, typeId, zoneMin, zoneMax } = state.challenge;
       const chordObj = CHORD_TYPES[typeId];
-      const tones = getChordTones(rootPc, typeId).map(getNoteName).join(' – ');
       const modeObj = PRACTICE_MODES.find(m => m.id === state.settings.practiceMode) || PRACTICE_MODES[0];
 
       document.getElementById('targetChordTitle').textContent = `${getNoteName(rootPc)} ${chordObj.name}`;
-      document.getElementById('targetChordTones').textContent = tones;
+      document.getElementById('targetChordTones').textContent = getChordTones(rootPc, typeId).map(getNoteName).join(' – ');
       document.getElementById('targetZoneLabel').textContent = `Frets ${zoneMin} – ${zoneMax}`;
       document.getElementById('shapeBadge').textContent = modeObj.label;
 
@@ -2604,941 +2630,27 @@
       }
     }
 
-    function checkUserChord(fromMic = false) {
-      if (state.placedNotes.size === 0) {
-        showFeedback('info', 'Place at least 3 notes on the fretboard first (or pluck strings with Mic).', '');
-        return;
-      }
-
-      const { rootPc, typeId, zoneMin, zoneMax } = state.challenge;
-      const requiredTones = getChordTones(rootPc, typeId);
-      const requiredSet = new Set(requiredTones);
-
-      const placedPcs = new Set();
-      const wrongNotes = [];
-      const outOfZone = [];
-
-      state.placedNotes.forEach((fret, sIdx) => {
-        const pc = getPitchClass(sIdx, fret);
-        placedPcs.add(pc);
-        if (!requiredSet.has(pc)) wrongNotes.push(`${getNoteName(pc)} (S${sIdx + 1}·F${fret})`);
-        if (fret < zoneMin || fret > zoneMax) outOfZone.push(`Fret ${fret}`);
-      });
-
-      const missingTones = requiredTones.filter(pc => !placedPcs.has(pc));
-      // Allow omitted 5th on 7th chords
-      const essentialMissing = missingTones.filter(pc => {
-        const iv = ((pc - rootPc) % 12 + 12) % 12;
-        return !(requiredTones.length === 4 && iv === 7);
-      });
-
-      state.session.attempts++;
-
-      if (wrongNotes.length === 0 && outOfZone.length === 0 && essentialMissing.length === 0) {
-        const matchedSol = state.challenge.solutions.find(sol =>
-          sol.frets.every((f, s) => f === null || state.placedNotes.get(s) === f)
-        );
-        const shapeInfo = matchedSol ? matchedSol.name : 'Valid Custom Voicing';
-        markChallengeSolved(
-          `Spot on! ${getNoteName(rootPc)} ${CHORD_TYPES[typeId].name} inside Frets ${zoneMin}–${zoneMax}.`,
-          shapeInfo,
-          fromMic
-        );
-      } else {
-        state.checkedStatus = 'wrong';
-        state.session.streak = 0;
-        updateStatsUI();
-
-        const reasons = [];
-        if (outOfZone.length) reasons.push(`Outside zone (${outOfZone.join(', ')})`);
-        if (wrongNotes.length) reasons.push(`Non-chord tones: ${wrongNotes.join(', ')}`);
-        if (essentialMissing.length) reasons.push(`Missing: ${essentialMissing.map(getNoteName).join(', ')}`);
-
-        showFeedback('error', 'Not quite there yet.', reasons.join(' • '));
-        renderFretboard();
-      }
-    }
-
-    function markChallengeSolved(message, subtext, fromMic = false) {
-      if (state.checkedStatus !== 'correct') {
-        state.session.score++;
-        state.session.streak++;
-        state.session.correctAttempts++;
-      }
-      state.checkedStatus = 'correct';
-      updateStatsUI();
-      showFeedback('success', message, subtext);
-      AudioEngine.playSuccessChime();
-      renderFretboard();
-
-      if (fromMic && state.settings.autoAdvanceMic) {
-        clearTimeout(state.mic.autoAdvanceTimer);
-        state.mic.autoAdvanceTimer = setTimeout(() => {
-          if (state.appTab === 'chords') generateNewChallenge();
-        }, 1700);
-      }
-    }
-
-    function showFeedback(type, msg, subtext) {
+    function showFeedback(type, icon, message, subtext = '') {
       const banner = document.getElementById('feedbackBanner');
-      const icon = document.getElementById('feedbackIcon');
-      const text = document.getElementById('feedbackMessage');
-      const sub = document.getElementById('feedbackSubtext');
-
-      banner.classList.remove('hidden', 'bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-200', 'bg-rose-500/15', 'border-rose-500/40', 'text-rose-200', 'bg-amber-500/15', 'border-amber-500/40', 'text-amber-200');
-      if (type === 'success') {
-        banner.classList.add('bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-200');
-        icon.textContent = '✓';
-      } else if (type === 'error') {
-        banner.classList.add('bg-rose-500/15', 'border-rose-500/40', 'text-rose-200');
-        icon.textContent = '✕';
-      } else {
-        banner.classList.add('bg-amber-500/15', 'border-amber-500/40', 'text-amber-200');
-        icon.textContent = '💡';
-      }
-      text.textContent = msg;
-      sub.textContent = subtext || '';
+      banner.classList.remove('hidden');
+      banner.className = 'mt-4 rounded-xl px-4 py-3 text-sm font-medium flex flex-col sm:flex-row sm:items-center justify-between gap-2 border ' + (
+        type === 'success'
+          ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200'
+          : type === 'error'
+            ? 'bg-rose-500/15 border-rose-500/40 text-rose-200'
+            : 'bg-amber-500/15 border-amber-500/40 text-amber-200'
+      );
+      document.getElementById('feedbackIcon').textContent = icon;
+      document.getElementById('feedbackMessage').textContent = message;
+      document.getElementById('feedbackSubtext').textContent = subtext;
     }
 
     function hideFeedback() {
-      document.getElementById('feedbackBanner').classList.add('hidden');
+      const banner = document.getElementById('feedbackBanner');
+      if (banner) banner.classList.add('hidden');
     }
 
-    function showToast(msg, type = 'info') {
-      if (state.appTab === 'chords') {
-        showFeedback(type, msg, '');
-      } else if (state.appTab === 'notes') {
-        NoteDrill.showFeedback(type, msg, '');
-      } else {
-        EarTrainer.showFeedback(type, msg, '');
-      }
-    }
-
-    function resetHandsFreeTimer() {
-      if (state.handsFreeInterval) clearInterval(state.handsFreeInterval);
-      const badge = document.getElementById('handsFreeTimerBadge');
-      const valEl = document.getElementById('handsFreeTimerVal');
-
-      if (state.settings.handsFreeSec <= 0 || state.appTab !== 'chords') {
-        badge.classList.add('hidden');
-        return;
-      }
-
-      state.handsFreeRemaining = state.settings.handsFreeSec;
-      badge.classList.remove('hidden');
-      valEl.textContent = `${state.handsFreeRemaining}s`;
-
-      state.handsFreeInterval = setInterval(() => {
-        if (state.appTab !== 'chords') return;
-        state.handsFreeRemaining--;
-        if (state.handsFreeRemaining <= 0) {
-          generateNewChallenge();
-        } else {
-          valEl.textContent = `${state.handsFreeRemaining}s`;
-        }
-      }, 1000);
-    }
-
-    /**
-     * ============================================================
-     * 6. Note Speed Drill & Timed Blitz Engine
-     * ============================================================
-     */
-    const NoteDrill = {
-      stringNames: ['1st String (e)', '2nd String (B)', '3rd String (G)', '4th String (D)', '5th String (A)', '6th String (E)'],
-      lbStorageKey: 'fretzone_blitz_leaderboards_v1',
-      nameStorageKey: 'fretzone_blitz_player_v1',
-
-      init() {
-        this.loadLeaderboards();
-        this.renderStringPills();
-        this.updateModeUI();
-        this.renderLeaderboard();
-      },
-
-      loadLeaderboards() {
-        try {
-          const raw = localStorage.getItem(this.lbStorageKey);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed.blitz60) state.noteDrill.leaderboards.blitz60 = parsed.blitz60;
-            if (parsed.blitz120) state.noteDrill.leaderboards.blitz120 = parsed.blitz120;
-          }
-          const savedName = localStorage.getItem(this.nameStorageKey);
-          if (savedName) {
-            state.noteDrill.playerName = savedName;
-            const inp = document.getElementById('blitzPlayerNameInput');
-            if (inp) inp.value = savedName;
-          }
-        } catch (_) {}
-      },
-
-      saveLeaderboards() {
-        try {
-          localStorage.setItem(this.lbStorageKey, JSON.stringify(state.noteDrill.leaderboards));
-          localStorage.setItem(this.nameStorageKey, state.noteDrill.playerName);
-        } catch (_) {}
-      },
-
-      setMode(mode) {
-        this.abortBlitz(false);
-        state.noteDrill.mode = mode;
-        state.noteDrill.blitzDuration = mode === 'blitz120' ? 120 : 60;
-        state.noteDrill.blitzTimeLeft = state.noteDrill.blitzDuration;
-        state.noteDrill.blitzStatus = 'idle';
-        state.noteDrill.confirmClearLb = false;
-        this.updateModeUI();
-        this.renderLeaderboard();
-        if (mode === 'endless' && state.appTab === 'notes') {
-          this.startNewPrompt();
-        } else {
-          renderFretboard();
-        }
-      },
-
-      updateModeUI() {
-        const nd = state.noteDrill;
-        const isBlitz = nd.mode !== 'endless';
-        const isPlaying = nd.blitzStatus === 'playing';
-        const isFinished = nd.blitzStatus === 'finished';
-
-        document.querySelectorAll('.drill-mode-btn').forEach(btn => {
-          const active = btn.dataset.drillMode === nd.mode;
-          btn.className = active
-            ? 'drill-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-amber-500 text-studio-950'
-            : 'drill-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white';
-        });
-
-        document.getElementById('endlessStatsGroup').classList.toggle('hidden', isBlitz);
-        document.getElementById('blitzStatsGroup').classList.toggle('hidden', !isBlitz);
-        document.getElementById('blitzLeaderboardPanel').classList.toggle('hidden', !isBlitz || state.appTab !== 'notes');
-        document.getElementById('blitzSummaryCard').classList.toggle('hidden', !isBlitz || !isFinished);
-
-        const startBtn = document.getElementById('blitzStartBtn');
-        const stopBtn = document.getElementById('blitzStopBtn');
-        const skipBtn = document.getElementById('drillSkipBtn');
-
-        if (!isBlitz) {
-          startBtn.classList.add('hidden');
-          stopBtn.classList.add('hidden');
-          skipBtn.classList.remove('hidden');
-        } else {
-          startBtn.textContent = nd.mode === 'blitz120' ? '▶ Start 2-Min Blitz' : '▶ Start 1-Min Blitz';
-          startBtn.classList.toggle('hidden', isPlaying || nd.blitzStatus === 'countdown');
-          stopBtn.classList.toggle('hidden', !isPlaying);
-          skipBtn.classList.toggle('hidden', !isPlaying);
-        }
-
-        this.updateBlitzUI();
-      },
-
-      updateBlitzUI() {
-        const nd = state.noteDrill;
-        const mins = Math.floor(nd.blitzTimeLeft / 60);
-        const secs = Math.floor(nd.blitzTimeLeft % 60);
-        const timeStr = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
-        const timeEl = document.getElementById('blitzTimeDisplay');
-        const timeCard = document.getElementById('blitzTimeCard');
-
-        timeEl.textContent = timeStr;
-        document.getElementById('blitzScoreDisplay').textContent = nd.blitzScore;
-        const mult = Math.min(4, 1 + Math.floor(nd.blitzCombo / 3));
-        document.getElementById('blitzComboDisplay').textContent = `x${mult}`;
-
-        if (nd.blitzStatus === 'playing' && nd.blitzTimeLeft <= 10) {
-          timeEl.className = 'font-mono font-extrabold text-lg text-rose-400';
-          timeCard.classList.add('border-rose-500/60', 'urgent-pulse');
-        } else {
-          timeEl.className = 'font-mono font-extrabold text-lg text-cyan-300';
-          timeCard.classList.remove('border-rose-500/60', 'urgent-pulse');
-        }
-      },
-
-      setFocusMode(enabled) {
-        document.body.classList.toggle('blitz-focus-active', enabled);
-        if (enabled) {
-          window.scrollTo({ top: 0, behavior: 'instant' });
-        }
-      },
-
-      startBlitzCountdown() {
-        this.abortBlitz(false);
-        this.setFocusMode(true);
-        const nd = state.noteDrill;
-        nd.blitzStatus = 'countdown';
-        nd.blitzTimeLeft = nd.blitzDuration;
-        nd.blitzScore = 0;
-        nd.blitzHits = 0;
-        nd.blitzCombo = 0;
-        nd.blitzMaxCombo = 0;
-        nd.blitzTimesMs = [];
-        document.getElementById('drillFeedbackBanner').classList.add('hidden');
-        this.updateModeUI();
-
-        const overlay = document.getElementById('blitzCountdownOverlay');
-        const numEl = document.getElementById('blitzCountdownNumber');
-        overlay.classList.remove('hidden');
-
-        const steps = ['3', '2', '1', 'GO!'];
-        let stepIdx = 0;
-
-        const runStep = () => {
-          if (nd.blitzStatus !== 'countdown') return;
-          const label = steps[stepIdx];
-          numEl.textContent = label;
-          numEl.classList.remove('countdown-pop');
-          void numEl.offsetWidth;
-          numEl.classList.add('countdown-pop');
-          numEl.className = label === 'GO!'
-            ? 'text-7xl sm:text-8xl font-mono font-extrabold text-emerald-400 drop-shadow-lg countdown-pop'
-            : 'text-7xl sm:text-8xl font-mono font-extrabold text-white drop-shadow-lg countdown-pop';
-
-          AudioEngine.playCountdownBeep(label === 'GO!');
-          stepIdx++;
-
-          if (stepIdx < steps.length) {
-            nd.countdownTimeout = setTimeout(runStep, 850);
-          } else {
-            nd.countdownTimeout = setTimeout(() => {
-              overlay.classList.add('hidden');
-              this.beginBlitzRound();
-            }, 420);
-          }
-        };
-        runStep();
-      },
-
-      beginBlitzRound() {
-        const nd = state.noteDrill;
-        nd.blitzStatus = 'playing';
-        nd.blitzTimeLeft = nd.blitzDuration;
-        this.updateModeUI();
-        TensionMusicEngine.start();
-        this.startNewPrompt();
-
-        nd.blitzTickInterval = setInterval(() => {
-          if (nd.blitzStatus !== 'playing') return;
-          nd.blitzTimeLeft = Math.max(0, nd.blitzTimeLeft - 0.1);
-          this.updateBlitzUI();
-          if (nd.blitzTimeLeft <= 0) {
-            this.endBlitzRound();
-          }
-        }, 100);
-      },
-
-      endBlitzRound() {
-        const nd = state.noteDrill;
-        nd.blitzStatus = 'finished';
-        nd.blitzTimeLeft = 0;
-        if (nd.blitzTickInterval) clearInterval(nd.blitzTickInterval);
-        TensionMusicEngine.stop();
-        VoiceEngine.stop();
-        this.setFocusMode(false);
-        AudioEngine.playFinishFanfare();
-
-        const avgMs = nd.blitzTimesMs.length
-          ? nd.blitzTimesMs.reduce((a, b) => a + b, 0) / nd.blitzTimesMs.length
-          : null;
-
-        // Save to leaderboard
-        const boardKey = nd.mode === 'blitz120' ? 'blitz120' : 'blitz60';
-        const board = nd.leaderboards[boardKey];
-        const prevBest = board.length ? board[0].score : -1;
-        const isRecord = nd.blitzScore > 0 && nd.blitzScore > prevBest;
-
-        if (nd.blitzScore > 0) {
-          board.push({
-            name: (nd.playerName || 'Guitarist').trim(),
-            score: nd.blitzScore,
-            hits: nd.blitzHits,
-            avg: avgMs ? `${(avgMs / 1000).toFixed(2)}s` : '—',
-            date: new Date().toLocaleDateString()
-          });
-          board.sort((a, b) => b.score - a.score);
-          nd.leaderboards[boardKey] = board.slice(0, 5);
-          this.saveLeaderboards();
-        }
-
-        document.getElementById('blitzFinalScore').textContent = nd.blitzScore;
-        document.getElementById('blitzFinalHits').textContent = nd.blitzHits;
-        document.getElementById('blitzFinalCombo').textContent = nd.blitzMaxCombo;
-        document.getElementById('blitzFinalAvg').textContent = avgMs ? `${(avgMs / 1000).toFixed(2)}s` : '—';
-        document.getElementById('blitzNewRecordBadge').classList.toggle('hidden', !isRecord);
-
-        this.updateModeUI();
-        this.renderLeaderboard();
-      },
-
-      abortBlitz(updateUI = true) {
-        const nd = state.noteDrill;
-        if (nd.countdownTimeout) clearTimeout(nd.countdownTimeout);
-        if (nd.blitzTickInterval) clearInterval(nd.blitzTickInterval);
-        TensionMusicEngine.stop();
-        VoiceEngine.stop();
-        this.setFocusMode(false);
-        const overlay = document.getElementById('blitzCountdownOverlay');
-        if (overlay) overlay.classList.add('hidden');
-        if (nd.blitzStatus === 'playing' || nd.blitzStatus === 'countdown') {
-          nd.blitzStatus = 'idle';
-          nd.blitzTimeLeft = nd.blitzDuration;
-        }
-        if (updateUI) this.updateModeUI();
-      },
-
-      renderLeaderboard() {
-        const nd = state.noteDrill;
-        const boardKey = nd.mode === 'blitz120' ? 'blitz120' : 'blitz60';
-        const titleEl = document.getElementById('leaderboardTitle');
-        const listEl = document.getElementById('leaderboardList');
-        if (!titleEl || !listEl) return;
-
-        titleEl.textContent = boardKey === 'blitz120' ? '2-Min Blitz Leaderboard' : '1-Min Blitz Leaderboard';
-        const entries = nd.leaderboards[boardKey] || [];
-
-        if (!entries.length) {
-          listEl.innerHTML = '<div class="text-xs text-slate-500 italic py-2">No scores yet — start a Timed Blitz round to set the first record!</div>';
-          return;
-        }
-
-        const medals = ['🥇', '🥈', '🥉', '4.', '5.'];
-        listEl.innerHTML = entries.map((e, i) => `
-          <div class="flex items-center justify-between bg-studio-950/70 border border-slate-800/80 rounded-xl px-3.5 py-2 text-xs">
-            <div class="flex items-center gap-2.5">
-              <span class="font-mono font-bold text-amber-400 w-5">${medals[i] || `${i + 1}.`}</span>
-              <span class="font-bold text-white">${e.name}</span>
-              <span class="text-slate-500 hidden sm:inline">(${e.hits} hits • avg ${e.avg})</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <span class="text-[11px] text-slate-500">${e.date}</span>
-              <span class="font-mono font-extrabold text-emerald-400 text-sm">${e.score}</span>
-            </div>
-          </div>
-        `).join('');
-      },
-
-      renderStringPills() {
-        const container = document.getElementById('drillStringPills');
-        if (!container) return;
-        // Render 6th (E) down to 1st (e)
-        const order = [5, 4, 3, 2, 1, 0];
-        container.innerHTML = order.map(sIdx => {
-          const active = state.noteDrill.selectedStrings.includes(sIdx);
-          const num = sIdx + 1;
-          return `
-            <button type="button" data-drill-string="${sIdx}" class="px-2.5 py-1.5 rounded-xl text-xs font-mono font-bold transition border active:scale-95 ${
-              active
-                ? 'bg-amber-500 text-studio-950 border-amber-400 shadow-sm shadow-amber-500/20'
-                : 'bg-studio-950 text-slate-400 border-slate-800 hover:border-slate-600 hover:text-slate-200'
-            }">
-              ${num} (${STRING_LABELS[sIdx]})
-            </button>
-          `;
-        }).join('');
-
-        container.querySelectorAll('[data-drill-string]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const sIdx = parseInt(btn.dataset.drillString, 10);
-            const arr = state.noteDrill.selectedStrings;
-            if (arr.includes(sIdx)) {
-              if (arr.length > 1) state.noteDrill.selectedStrings = arr.filter(x => x !== sIdx);
-            } else {
-              state.noteDrill.selectedStrings = [...arr, sIdx];
-            }
-            this.renderStringPills();
-            if (state.noteDrill.mode === 'endless' || state.noteDrill.blitzStatus === 'playing') {
-              this.startNewPrompt();
-            }
-          });
-        });
-      },
-
-      startNewPrompt() {
-        const nd = state.noteDrill;
-        nd.locked = false;
-        nd.lastHitCell = null;
-        if (nd.timerInterval) clearInterval(nd.timerInterval);
-
-        const pool = nd.includeSharps ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] : NATURAL_ROOTS;
-        const strings = nd.selectedStrings.length ? nd.selectedStrings : [2, 3];
-
-        let chosenPc = nd.targetPc;
-        let chosenString = nd.targetString;
-
-        for (let tries = 0; tries < 25; tries++) {
-          const s = strings[Math.floor(Math.random() * strings.length)];
-          const pc = pool[Math.floor(Math.random() * pool.length)];
-          // Verify at least one fret exists within fretCap
-          const openPc = STRING_MIDI_OPEN[s] % 12;
-          const minFret = ((pc - openPc) % 12 + 12) % 12;
-          if (minFret <= nd.fretCap && (s !== nd.targetString || pc !== nd.targetPc || tries > 15)) {
-            chosenString = s;
-            chosenPc = pc;
-            break;
-          }
-        }
-
-        nd.targetPc = chosenPc;
-        nd.targetString = chosenString;
-        nd.promptStartTime = performance.now();
-
-        document.getElementById('drillTargetNote').textContent = getNoteName(chosenPc);
-        document.getElementById('drillTargetString').textContent = this.stringNames[chosenString];
-        document.getElementById('drillFeedbackBanner').classList.add('hidden');
-
-        if (nd.mode === 'endless') {
-          document.getElementById('drillTimerDisplay').textContent = '0.0s';
-          nd.timerInterval = setInterval(() => {
-            if (state.appTab !== 'notes' || nd.locked || nd.mode !== 'endless') return;
-            const elapsed = (performance.now() - nd.promptStartTime) / 1000;
-            document.getElementById('drillTimerDisplay').textContent = `${elapsed.toFixed(1)}s`;
-          }, 100);
-        }
-
-        VoiceEngine.speakNoteAndString(chosenPc, chosenString);
-        renderFretboard();
-      },
-
-      handleFretClick(stringIndex, fret) {
-        const nd = state.noteDrill;
-        if (nd.locked) return;
-        if (nd.mode !== 'endless' && nd.blitzStatus !== 'playing') return;
-
-        AudioEngine.pluck(stringIndex, fret);
-        const pc = getPitchClass(stringIndex, fret);
-        const isCorrect = stringIndex === nd.targetString && pc === nd.targetPc && fret <= nd.fretCap;
-
-        if (isCorrect) {
-          this.registerCorrect(stringIndex, fret);
-        } else {
-          nd.lastHitCell = { stringIndex, fret, status: 'wrong' };
-          if (nd.mode !== 'endless') {
-            nd.blitzCombo = 0;
-            this.updateBlitzUI();
-          }
-          const playedName = getNoteName(pc);
-          this.showFeedback('error', `You clicked ${playedName} on ${this.stringNames[stringIndex]}.`, `Target: ${getNoteName(nd.targetPc)} on ${this.stringNames[nd.targetString]}`);
-          renderFretboard();
-        }
-      },
-
-      handleMicNote(midi, pc, noteStr) {
-        const nd = state.noteDrill;
-        if (nd.locked) return;
-        if (nd.mode !== 'endless' && nd.blitzStatus !== 'playing') return;
-
-        // Check if this exact MIDI pitch exists on the target string within fretCap
-        const fretOnTarget = midi - STRING_MIDI_OPEN[nd.targetString];
-        if (fretOnTarget >= 0 && fretOnTarget <= nd.fretCap && pc === nd.targetPc) {
-          this.registerCorrect(nd.targetString, fretOnTarget);
-        } else if (pc === nd.targetPc) {
-          // Right note name, wrong octave/string
-          this.showFeedback('info', `Heard ${noteStr} — right note, check octave/string!`, `Target: ${this.stringNames[nd.targetString]}`);
-        }
-      },
-
-      registerCorrect(stringIndex, fret) {
-        const nd = state.noteDrill;
-        nd.locked = true;
-        const elapsedMs = performance.now() - nd.promptStartTime;
-        nd.lastHitCell = { stringIndex, fret, status: 'correct' };
-
-        state.session.score++;
-        state.session.streak++;
-        state.session.attempts++;
-        state.session.correctAttempts++;
-        updateStatsUI();
-
-        if (nd.mode === 'endless') {
-          nd.timesMs.push(elapsedMs);
-          if (nd.bestMs === null || elapsedMs < nd.bestMs) nd.bestMs = elapsedMs;
-          const avgMs = nd.timesMs.reduce((a, b) => a + b, 0) / nd.timesMs.length;
-          document.getElementById('drillTimerDisplay').textContent = `${(elapsedMs / 1000).toFixed(2)}s`;
-          document.getElementById('drillAvgDisplay').textContent = `${(avgMs / 1000).toFixed(2)}s`;
-          document.getElementById('drillBestDisplay').textContent = `${(nd.bestMs / 1000).toFixed(2)}s`;
-          this.showFeedback('success', `✓ ${getNoteName(nd.targetPc)} on Fret ${fret}!`, `${(elapsedMs / 1000).toFixed(2)}s`);
-        } else {
-          nd.blitzHits++;
-          nd.blitzCombo++;
-          if (nd.blitzCombo > nd.blitzMaxCombo) nd.blitzMaxCombo = nd.blitzCombo;
-          nd.blitzTimesMs.push(elapsedMs);
-          const mult = Math.min(4, 1 + Math.floor(nd.blitzCombo / 3));
-          const speedBonus = Math.max(0, Math.round((3000 - elapsedMs) / 30));
-          const pts = (100 + speedBonus) * mult;
-          nd.blitzScore += pts;
-          this.updateBlitzUI();
-          this.showFeedback('success', `✓ +${pts} pts (x${mult}) — Fret ${fret}`, `${(elapsedMs / 1000).toFixed(2)}s`);
-        }
-
-        AudioEngine.playSuccessChime();
-        renderFretboard();
-
-        const nextDelay = nd.mode === 'endless' ? 680 : 340;
-        setTimeout(() => {
-          if (state.appTab === 'notes' && (nd.mode === 'endless' || nd.blitzStatus === 'playing')) {
-            this.startNewPrompt();
-          }
-        }, nextDelay);
-      },
-
-      showFeedback(type, text, sub) {
-        const banner = document.getElementById('drillFeedbackBanner');
-        banner.classList.remove('hidden', 'bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-200', 'bg-rose-500/15', 'border-rose-500/40', 'text-rose-200', 'bg-amber-500/15', 'border-amber-500/40', 'text-amber-200');
-        if (type === 'success') banner.classList.add('bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-200');
-        else if (type === 'error') banner.classList.add('bg-rose-500/15', 'border-rose-500/40', 'text-rose-200');
-        else banner.classList.add('bg-amber-500/15', 'border-amber-500/40', 'text-amber-200');
-        document.getElementById('drillFeedbackText').textContent = text;
-        document.getElementById('drillFeedbackSub').textContent = sub || '';
-      }
-    };
-
-    /**
-     * ============================================================
-     * 7. Ear Training (Nashville Number System 1–7)
-     * ============================================================
-     */
-    const EarTrainer = {
-      scales: {
-        major: [0, 2, 4, 5, 7, 9, 11],
-        minor: [0, 2, 3, 5, 7, 8, 10]
-      },
-      degreeMeta: {
-        major: [
-          { num: 1, name: 'Tonic' },
-          { num: 2, name: 'Maj 2nd' },
-          { num: 3, name: 'Maj 3rd' },
-          { num: 4, name: 'Perf 4th' },
-          { num: 5, name: 'Perf 5th' },
-          { num: 6, name: 'Maj 6th' },
-          { num: 7, name: 'Maj 7th' }
-        ],
-        minor: [
-          { num: 1, name: 'Tonic' },
-          { num: 2, name: 'Maj 2nd' },
-          { num: 3, name: 'Min 3rd' },
-          { num: 4, name: 'Perf 4th' },
-          { num: 5, name: 'Perf 5th' },
-          { num: 6, name: 'Min 6th' },
-          { num: 7, name: 'Min 7th' }
-        ]
-      },
-
-      getActiveDegrees() {
-        const pool = state.ear.pool;
-        if (pool === 'triad') return [1, 3, 5];
-        if (pool === 'pentatonic') return [1, 2, 3, 5, 6];
-        return [1, 2, 3, 4, 5, 6, 7];
-      },
-
-      renderButtons() {
-        const container = document.getElementById('earNumberButtons');
-        const active = new Set(this.getActiveDegrees());
-        const meta = this.degreeMeta[state.ear.scaleType];
-        const intervals = this.scales[state.ear.scaleType];
-
-        container.innerHTML = meta.map((m, idx) => {
-          const enabled = active.has(m.num);
-          const pc = (state.ear.keyPc + intervals[idx]) % 12;
-          return `
-            <button type="button" data-ear-deg="${m.num}" ${enabled ? '' : 'disabled'} class="rounded-2xl py-3 px-2 border transition flex flex-col items-center justify-center gap-0.5 active:scale-95 ${
-              enabled
-                ? 'bg-studio-950/90 hover:bg-studio-800 border-slate-700 hover:border-amber-500/60 text-white cursor-pointer'
-                : 'bg-studio-950/30 border-slate-800/40 text-slate-600 cursor-not-allowed opacity-45'
-            }">
-              <span class="text-2xl font-mono font-extrabold text-amber-400">${m.num}</span>
-              <span class="text-[11px] font-semibold text-slate-300">${m.name}</span>
-              <span class="text-[10px] font-mono text-slate-500">${getNoteName(pc)}</span>
-            </button>
-          `;
-        }).join('');
-
-        container.querySelectorAll('[data-ear-deg]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const deg = parseInt(btn.dataset.earDeg, 10);
-            this.submitGuess(deg);
-          });
-        });
-
-        document.getElementById('earKeyBadge').textContent = `Key of ${getNoteName(state.ear.keyPc)} ${state.ear.scaleType === 'minor' ? 'Minor' : 'Major'}`;
-      },
-
-      startNewRound(playAudio = true) {
-        const active = this.getActiveDegrees();
-        let deg = active[Math.floor(Math.random() * active.length)];
-        if (deg === state.ear.targetDegree && active.length > 1) {
-          deg = active[(active.indexOf(deg) + 1 + Math.floor(Math.random() * (active.length - 1))) % active.length];
-        }
-
-        const intervals = this.scales[state.ear.scaleType];
-        const semitones = intervals[deg - 1];
-        const tonicMidi = 52 + ((state.ear.keyPc - 4 + 12) % 12); // Comfortable mid-guitar register
-
-        state.ear.targetDegree = deg;
-        state.ear.targetPc = (state.ear.keyPc + semitones) % 12;
-        state.ear.targetMidi = tonicMidi + semitones;
-        state.ear.answered = false;
-
-        document.getElementById('earFeedbackBanner').classList.add('hidden');
-        this.renderButtons();
-        renderFretboard();
-
-        if (playAudio) this.playPrompt();
-      },
-
-      playPrompt() {
-        const tonicMidi = state.ear.targetMidi - this.scales[state.ear.scaleType][state.ear.targetDegree - 1];
-        AudioEngine.playMidiNote(tonicMidi, 0.02, 0.65, 0.18);
-        AudioEngine.playMidiNote(state.ear.targetMidi, 0.62, 1.15, 0.24);
-      },
-
-      submitGuess(deg) {
-        if (state.ear.answered) return;
-        state.ear.attempts++;
-        const isCorrect = deg === state.ear.targetDegree;
-        const noteName = getNoteName(state.ear.targetPc);
-
-        if (isCorrect) {
-          state.ear.answered = true;
-          state.ear.correct++;
-          state.ear.streak++;
-          AudioEngine.playSuccessChime();
-          this.showFeedback('success', `✓ Correct! Degree ${deg} (${noteName}) in ${getNoteName(state.ear.keyPc)} ${state.ear.scaleType}.`, 'Tonic (1) & Target lit on fretboard');
-          renderFretboard();
-          setTimeout(() => {
-            if (state.appTab === 'ear' && state.ear.answered) this.startNewRound(true);
-          }, 1700);
-        } else {
-          state.ear.streak = 0;
-          this.showFeedback('error', `Not degree ${deg} — listen again!`, 'Press R to replay or play the note on guitar');
-        }
-        this.updateStats();
-      },
-
-      handleMicNote(pc) {
-        if (state.ear.answered) return;
-        const intervals = this.scales[state.ear.scaleType];
-        const rel = ((pc - state.ear.keyPc) % 12 + 12) % 12;
-        const degIdx = intervals.indexOf(rel);
-        if (degIdx !== -1) {
-          this.submitGuess(degIdx + 1);
-        }
-      },
-
-      handleFretClick(stringIndex, fret) {
-        AudioEngine.pluck(stringIndex, fret);
-        if (state.ear.answered) return;
-        const pc = getPitchClass(stringIndex, fret);
-        this.handleMicNote(pc);
-      },
-
-      updateStats() {
-        document.getElementById('earStreakVal').textContent = state.ear.streak;
-        const acc = state.ear.attempts ? Math.round((state.ear.correct / state.ear.attempts) * 100) + '%' : '—';
-        document.getElementById('earAccVal').textContent = acc;
-      },
-
-      showFeedback(type, text, sub) {
-        const banner = document.getElementById('earFeedbackBanner');
-        banner.classList.remove('hidden', 'bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-200', 'bg-rose-500/15', 'border-rose-500/40', 'text-rose-200', 'bg-amber-500/15', 'border-amber-500/40', 'text-amber-200');
-        if (type === 'success') banner.classList.add('bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-200');
-        else if (type === 'error') banner.classList.add('bg-rose-500/15', 'border-rose-500/40', 'text-rose-200');
-        else banner.classList.add('bg-amber-500/15', 'border-amber-500/40', 'text-amber-200');
-        document.getElementById('earFeedbackText').textContent = text;
-        document.getElementById('earFeedbackSub').textContent = sub || '';
-      }
-    };
-
-    /**
-     * ============================================================
-     * 8. Rosewood Fretboard Renderer & UI Helpers
-     * ============================================================
-     */
-    const INLAY_FRETS = new Set([3, 5, 7, 9, 12, 15]);
-
-    function renderFretboard() {
-      const grid = document.getElementById('fretboardGrid');
-      const numbersRow = document.getElementById('fretNumbersRow');
-      const bracketRow = document.getElementById('zoneBracketRow');
-
-      const leftHanded = state.settings.leftHanded;
-      const fretOrder = [];
-      for (let f = 0; f <= NUM_FRETS; f++) fretOrder.push(f);
-      if (leftHanded) fretOrder.reverse();
-
-      const colTemplate = fretOrder.map(f => (f === 0 ? '54px' : 'minmax(48px, 1fr)')).join(' ');
-      bracketRow.style.gridTemplateColumns = colTemplate;
-      numbersRow.style.gridTemplateColumns = colTemplate;
-
-      const isChords = state.appTab === 'chords';
-      const isNotes = state.appTab === 'notes';
-      const isEar = state.appTab === 'ear';
-
-      const { rootPc, typeId, zoneMin, zoneMax } = state.challenge;
-      const activeSol = state.showingSolution && state.challenge.activeSolutionIdx >= 0
-        ? state.challenge.solutions[state.challenge.activeSolutionIdx]
-        : null;
-
-      // Top zone bracket
-      bracketRow.innerHTML = fretOrder.map(f => {
-        if (!isChords) return '<div></div>';
-        const inZone = f >= zoneMin && f <= zoneMax;
-        return `<div class="${inZone ? 'bg-amber-500/80 h-1.5 self-end rounded-full mx-0.5' : ''}"></div>`;
-      }).join('');
-
-      // Fret numbers footer
-      numbersRow.innerHTML = fretOrder.map(f => {
-        const highlight = isChords && f >= zoneMin && f <= zoneMax;
-        return `<div class="${highlight ? 'text-amber-400 font-bold' : INLAY_FRETS.has(f) ? 'text-slate-300' : 'text-slate-600'}">${f === 0 ? 'OPEN' : f}</div>`;
-      }).join('');
-
-      // Build 6 strings
-      const stringHeights = [1.5, 2, 2.5, 3, 3.6, 4.4];
-      let html = '';
-
-      for (let s = 0; s < 6; s++) {
-        const isWound = s >= 3;
-        const isTargetDrillString = isNotes && s === state.noteDrill.targetString;
-
-        html += `<div class="grid relative h-11 sm:h-12 items-center ${isTargetDrillString ? 'bg-amber-500/10' : ''}" style="grid-template-columns: ${colTemplate};">`;
-
-        // Continuous string wire
-        html += `<div class="pointer-events-none absolute left-0 right-0 z-10 ${isWound ? 'guitar-string-wound' : 'guitar-string'}" style="height: ${stringHeights[s]}px; top: 50%; transform: translateY(-50%);"></div>`;
-
-        for (const f of fretOrder) {
-          const pc = getPitchClass(s, f);
-          const noteName = getNoteName(pc);
-          const inZone = isChords && f >= zoneMin && f <= zoneMax;
-          const isDimmed = isChords && !inZone && f > 0;
-          const isNut = f === 0;
-
-          // Fret cell classes
-          let cellBg = '';
-          if (isNut) cellBg = 'bg-studio-950/70';
-          else if (inZone) cellBg = 'zone-highlight';
-          else if (isDimmed) cellBg = 'fret-dimmed';
-
-          // Inlays on middle strings
-          let inlayHtml = '';
-          if (INLAY_FRETS.has(f)) {
-            if (f === 12 && (s === 1 || s === 4)) {
-              inlayHtml = '<span class="pointer-events-none absolute w-3 h-3 rounded-full pearloid-inlay z-0"></span>';
-            } else if (f !== 12 && s === 2) {
-              inlayHtml = '<span class="pointer-events-none absolute w-3.5 h-3.5 rounded-full pearloid-inlay z-0" style="bottom: -7px;"></span>';
-            }
-          }
-
-          // Determine marker badge
-          let markerHtml = '';
-
-          if (isChords) {
-            const isPlaced = state.placedNotes.get(s) === f;
-            const isSolNote = activeSol && activeSol.frets[s] === f;
-            const isRootHint = state.showingRootsHint && inZone && pc === rootPc;
-            const fromMic = state.mic.capturedPlucks.some(p => p.stringIndex === s && p.fret === f);
-
-            if (isPlaced) {
-              const interval = getIntervalLabel(pc, rootPc, typeId);
-              const label = state.settings.noteLabels === 'off'
-                ? ''
-                : (state.settings.showIntervals && interval ? interval : noteName);
-              let badgeCls = 'bg-amber-400 text-studio-950 border-amber-200';
-              if (state.checkedStatus === 'correct') badgeCls = 'bg-emerald-400 text-studio-950 border-emerald-200 celebrate-pulse';
-              else if (state.checkedStatus === 'wrong' && (!interval || !inZone)) badgeCls = 'bg-rose-500 text-white border-rose-300';
-              else if (fromMic) badgeCls = 'bg-cyan-400 text-studio-950 border-cyan-100 mic-note-glow';
-
-              markerHtml = `<span class="z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 font-mono font-extrabold text-xs flex items-center justify-center shadow-lg note-pop ${badgeCls}">${label}</span>`;
-            } else if (isSolNote) {
-              const interval = getIntervalLabel(pc, rootPc, typeId);
-              const label = state.settings.showIntervals && interval ? interval : noteName;
-              markerHtml = `<span class="z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-emerald-300 bg-emerald-500/85 text-studio-950 font-mono font-extrabold text-xs flex items-center justify-center shadow-lg note-pop">${label}</span>`;
-            } else if (isRootHint) {
-              markerHtml = `<span class="z-20 w-7 h-7 rounded-full border-2 border-amber-400 bg-amber-500/20 text-amber-300 font-mono font-bold text-[11px] flex items-center justify-center root-hint-ring">R</span>`;
-            } else if (state.settings.noteLabels === 'all') {
-              markerHtml = `<span class="z-20 text-[10px] font-mono font-semibold text-slate-300/75 bg-studio-950/75 px-1.5 py-0.5 rounded">${noteName}</span>`;
-            } else if (isNut) {
-              markerHtml = `<span class="z-20 text-xs font-mono font-bold text-slate-400">${STRING_LABELS[s]}</span>`;
-            }
-          } else if (isNotes) {
-            const hit = state.noteDrill.lastHitCell;
-            if (hit && hit.stringIndex === s && hit.fret === f) {
-              const cls = hit.status === 'correct'
-                ? 'bg-emerald-400 text-studio-950 border-emerald-200 celebrate-pulse'
-                : 'bg-rose-500 text-white border-rose-300';
-              markerHtml = `<span class="z-20 w-8 h-8 rounded-full border-2 font-mono font-extrabold text-xs flex items-center justify-center shadow-lg note-pop ${cls}">${noteName}</span>`;
-            } else if (isNut) {
-              markerHtml = `<span class="z-20 text-xs font-mono font-bold ${isTargetDrillString ? 'text-amber-400' : 'text-slate-500'}">${STRING_LABELS[s]}</span>`;
-            }
-          } else if (isEar) {
-            if (state.ear.answered) {
-              if (pc === state.ear.targetPc && f <= 12) {
-                markerHtml = `<span class="z-20 w-7 h-7 rounded-full border-2 border-emerald-200 bg-emerald-400 text-studio-950 font-mono font-extrabold text-xs flex items-center justify-center shadow-lg note-pop">${state.ear.targetDegree}</span>`;
-              } else if (pc === state.ear.keyPc && f <= 12) {
-                markerHtml = `<span class="z-20 w-6 h-6 rounded-full border border-amber-300 bg-amber-500/30 text-amber-200 font-mono font-bold text-[11px] flex items-center justify-center">1</span>`;
-              } else if (isNut) {
-                markerHtml = `<span class="z-20 text-xs font-mono font-bold text-slate-400">${STRING_LABELS[s]}</span>`;
-              }
-            } else if (isNut) {
-              markerHtml = `<span class="z-20 text-xs font-mono font-bold text-slate-400">${STRING_LABELS[s]}</span>`;
-            }
-          }
-
-          const rightBorder = isNut
-            ? '<span class="pointer-events-none absolute right-0 top-0 bottom-0 w-2 nut-bar z-10"></span>'
-            : '<span class="pointer-events-none absolute right-0 top-0 bottom-0 w-[2.5px] fret-wire z-10"></span>';
-
-          html += `
-            <button type="button" data-string="${s}" data-fret="${f}" class="relative h-full w-full flex items-center justify-center hover:bg-white/5 active:bg-amber-400/15 transition-colors cursor-pointer ${cellBg}" aria-label="String ${s + 1} Fret ${f} (${noteName})">
-              ${inlayHtml}
-              ${markerHtml}
-              ${rightBorder}
-            </button>
-          `;
-        }
-        html += '</div>';
-      }
-
-      grid.innerHTML = html;
-
-      grid.querySelectorAll('[data-string]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const sIdx = parseInt(btn.dataset.string, 10);
-          const fret = parseInt(btn.dataset.fret, 10);
-          handleFretboardClick(sIdx, fret);
-        });
-      });
-    }
-
-    function handleFretboardClick(sIdx, fret) {
-      if (state.appTab === 'notes') {
-        NoteDrill.handleFretClick(sIdx, fret);
-        return;
-      }
-      if (state.appTab === 'ear') {
-        EarTrainer.handleFretClick(sIdx, fret);
-        return;
-      }
-
-      // Chords tab
-      if (state.placedNotes.get(sIdx) === fret) {
-        state.placedNotes.delete(sIdx);
-      } else {
-        state.placedNotes.set(sIdx, fret);
-        AudioEngine.pluck(sIdx, fret);
-      }
-      state.checkedStatus = null;
-      hideFeedback();
-      renderFretboard();
-    }
-
-    function scrollFretboardToZone(zoneMin, zoneMax) {
-      const scroller = document.getElementById('fretboardScrollContainer');
-      if (!scroller || scroller.scrollWidth <= scroller.clientWidth) return;
-      const midFret = (zoneMin + zoneMax) / 2;
-      const ratio = state.settings.leftHanded ? (1 - midFret / NUM_FRETS) : (midFret / NUM_FRETS);
-      const targetX = Math.max(0, ratio * scroller.scrollWidth - scroller.clientWidth / 2);
-      scroller.scrollTo({ left: targetX, behavior: 'smooth' });
-    }
-
-    function updateStatsUI() {
+    function updateSessionStatsUI() {
       const { score, streak, attempts, correctAttempts } = state.session;
       const acc = attempts > 0 ? `${Math.round((correctAttempts / attempts) * 100)}%` : '—';
       document.getElementById('streakVal').textContent = streak;
@@ -3548,40 +2660,1298 @@
       document.getElementById('mobileScoreVal').textContent = score;
     }
 
+    function checkUserChord(fromMic = false) {
+      if (state.placedNotes.size === 0) {
+        showFeedback('info', '💡', 'Place at least 3 notes on the fretboard (or play via Mic) first.');
+        return;
+      }
+
+      const { rootPc, typeId, zoneMin, zoneMax } = state.challenge;
+      const requiredTones = getChordTones(rootPc, typeId);
+      const placedPcs = new Set();
+      let outsideZone = false;
+      const wrongNotes = [];
+
+      state.placedNotes.forEach((fret, stringIndex) => {
+        if (fret < zoneMin || fret > zoneMax) outsideZone = true;
+        const pc = getPitchClass(stringIndex, fret);
+        placedPcs.add(pc);
+        if (!requiredTones.includes(pc)) wrongNotes.push(getNoteName(pc));
+      });
+
+      const missingTones = requiredTones.filter(pc => !placedPcs.has(pc));
+      state.session.attempts++;
+
+      if (wrongNotes.length === 0 && missingTones.length === 0 && !outsideZone) {
+        state.checkedStatus = 'correct';
+        state.session.score++;
+        state.session.streak++;
+        state.session.correctAttempts++;
+        updateSessionStatsUI();
+        AudioEngine.playSuccessChime();
+        showFeedback(
+          'success',
+          '✅',
+          `Nailed ${getNoteName(rootPc)} ${CHORD_TYPES[typeId].name} in Frets ${zoneMin}–${zoneMax}!`,
+          `${[...placedPcs].map(getNoteName).join(' – ')}`
+        );
+        renderFretboard();
+
+        if (fromMic && state.settings.autoAdvanceMic) {
+          state.mic.autoAdvanceTimer = setTimeout(() => {
+            if (state.appTab === 'chords') generateNewChallenge();
+          }, 1500);
+        }
+      } else {
+        state.checkedStatus = 'wrong';
+        state.session.streak = 0;
+        updateSessionStatsUI();
+        const reasons = [];
+        if (outsideZone) reasons.push(`Keep all notes inside Frets ${zoneMin}–${zoneMax}`);
+        if (wrongNotes.length) reasons.push(`Wrong tone(s): ${[...new Set(wrongNotes)].join(', ')}`);
+        if (missingTones.length) reasons.push(`Missing: ${missingTones.map(getNoteName).join(', ')}`);
+        showFeedback('error', '⚠️', reasons.join(' • '), `Target: ${requiredTones.map(getNoteName).join(' – ')}`);
+        renderFretboard();
+      }
+    }
+
+    function resetHandsFreeTimer() {
+      if (state.handsFreeInterval) {
+        clearInterval(state.handsFreeInterval);
+        state.handsFreeInterval = null;
+      }
+      const sec = state.settings.handsFreeSec;
+      const badge = document.getElementById('handsFreeTimerBadge');
+      const valEl = document.getElementById('handsFreeTimerVal');
+      if (!sec || state.appTab !== 'chords') {
+        if (badge) badge.classList.add('hidden');
+        return;
+      }
+      state.handsFreeRemaining = sec;
+      if (badge) badge.classList.remove('hidden');
+      if (valEl) valEl.textContent = `${sec}s`;
+      state.handsFreeInterval = setInterval(() => {
+        if (state.appTab !== 'chords') return;
+        state.handsFreeRemaining--;
+        if (valEl) valEl.textContent = `${Math.max(0, state.handsFreeRemaining)}s`;
+        if (state.handsFreeRemaining <= 0) {
+          generateNewChallenge();
+        }
+      }, 1000);
+    }
+
+    /**
+     * ============================================================
+     * 6. Note Speed Drill Engine (Endless + 1-Min & 2-Min Blitz)
+     * ============================================================
+     */
+    // Paste your Google Apps Script Web App URL here for cross-device online leaderboard sync
+    const CLOUD_LEADERBOARD_URL = 'https://script.google.com/macros/s/AKfycbx9yJt7T_-OM0blePSsVxwaQ9igbpWEA0sIMc0pnQlXLwZqc6AzOjAUavAPX-RKWpGI/exec';
+
+    const NoteDrill = {
+      lbStorageKey: 'fretzone_blitz_leaderboards_v1',
+
+      init() {
+        this.loadLeaderboards();
+        this.renderStringPills();
+        this.renderLeaderboard();
+        this.updateModeUI();
+        this.updateCloudBadge(CLOUD_LEADERBOARD_URL ? 'syncing' : 'local');
+        if (CLOUD_LEADERBOARD_URL) {
+          this.fetchCloudLeaderboard();
+        }
+      },
+
+      updateCloudBadge(status) {
+        const badge = document.getElementById('leaderboardCloudBadge');
+        const syncBtn = document.getElementById('blitzSyncBtn');
+        if (!badge) return;
+        if (syncBtn) syncBtn.classList.toggle('hidden', !CLOUD_LEADERBOARD_URL);
+
+        if (status === 'online') {
+          badge.textContent = '☁️ Online';
+          badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/40 text-emerald-300';
+        } else if (status === 'syncing') {
+          badge.textContent = '☁️ Syncing...';
+          badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/40 text-cyan-300';
+        } else if (status === 'error') {
+          badge.textContent = '☁️ Offline';
+          badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/40 text-amber-300';
+        } else {
+          badge.textContent = 'Local';
+          badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-md bg-studio-950 border border-slate-800 text-slate-400';
+        }
+      },
+
+      async fetchCloudLeaderboard() {
+        if (!CLOUD_LEADERBOARD_URL) return;
+        this.updateCloudBadge('syncing');
+        try {
+          const res = await fetch(CLOUD_LEADERBOARD_URL);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (data && Array.isArray(data.blitz60)) state.noteDrill.leaderboards.blitz60 = data.blitz60;
+          if (data && Array.isArray(data.blitz120)) state.noteDrill.leaderboards.blitz120 = data.blitz120;
+          this.saveLeaderboards();
+          this.renderLeaderboard();
+          this.updateCloudBadge('online');
+        } catch (err) {
+          console.warn('Cloud leaderboard fetch failed:', err);
+          this.updateCloudBadge('error');
+        }
+      },
+
+      async submitCloudScore(modeKey, entry) {
+        if (!CLOUD_LEADERBOARD_URL) return;
+        this.updateCloudBadge('syncing');
+        try {
+          const res = await fetch(CLOUD_LEADERBOARD_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'add', mode: modeKey, entry })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (data && Array.isArray(data.blitz60)) state.noteDrill.leaderboards.blitz60 = data.blitz60;
+          if (data && Array.isArray(data.blitz120)) state.noteDrill.leaderboards.blitz120 = data.blitz120;
+          this.saveLeaderboards();
+          this.renderLeaderboard();
+          this.updateCloudBadge('online');
+        } catch (err) {
+          console.warn('Cloud score submit failed:', err);
+          this.updateCloudBadge('error');
+        }
+      },
+
+      loadLeaderboards() {
+        try {
+          const raw = localStorage.getItem(this.lbStorageKey);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed.blitz60) state.noteDrill.leaderboards.blitz60 = parsed.blitz60;
+            if (parsed.blitz120) state.noteDrill.leaderboards.blitz120 = parsed.blitz120;
+            if (parsed.playerName) {
+              state.noteDrill.playerName = parsed.playerName;
+              const inp = document.getElementById('blitzPlayerNameInput');
+              if (inp) inp.value = parsed.playerName;
+            }
+          }
+        } catch (_) {}
+      },
+
+      saveLeaderboards() {
+        try {
+          localStorage.setItem(this.lbStorageKey, JSON.stringify({
+            blitz60: state.noteDrill.leaderboards.blitz60,
+            blitz120: state.noteDrill.leaderboards.blitz120,
+            playerName: state.noteDrill.playerName
+          }));
+        } catch (_) {}
+      },
+
+      setMode(mode) {
+        this.stopBlitz(false);
+        state.noteDrill.mode = mode;
+        state.noteDrill.blitzDuration = mode === 'blitz120' ? 120 : 60;
+        state.noteDrill.blitzTimeLeft = state.noteDrill.blitzDuration;
+        state.noteDrill.blitzStatus = 'idle';
+        document.getElementById('blitzSummaryCard').classList.add('hidden');
+        this.updateModeUI();
+        this.renderLeaderboard();
+        if (mode === 'endless') {
+          this.nextPrompt();
+        }
+      },
+
+      updateModeUI() {
+        const mode = state.noteDrill.mode;
+        const isBlitz = mode !== 'endless';
+        const status = state.noteDrill.blitzStatus;
+
+        document.querySelectorAll('.drill-mode-btn').forEach(btn => {
+          const active = btn.dataset.drillMode === mode;
+          btn.className = active
+            ? 'drill-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-amber-500 text-studio-950'
+            : 'drill-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white';
+        });
+
+        document.getElementById('endlessStatsGroup').classList.toggle('hidden', isBlitz);
+        document.getElementById('blitzStatsGroup').classList.toggle('hidden', !isBlitz);
+        document.getElementById('blitzLeaderboardPanel').classList.toggle('hidden', !isBlitz || state.appTab !== 'notes');
+
+        const startBtn = document.getElementById('blitzStartBtn');
+        const stopBtn = document.getElementById('blitzStopBtn');
+        const skipBtn = document.getElementById('drillSkipBtn');
+
+        if (isBlitz) {
+          startBtn.classList.toggle('hidden', status === 'playing' || status === 'countdown');
+          startBtn.textContent = mode === 'blitz120' ? '▶ Start 2-Min Blitz' : '▶ Start 1-Min Blitz';
+          stopBtn.classList.toggle('hidden', status !== 'playing');
+          skipBtn.classList.toggle('hidden', status !== 'playing');
+          document.getElementById('leaderboardTitle').textContent =
+            mode === 'blitz120' ? '2-Min Blitz Leaderboard' : '1-Min Blitz Leaderboard';
+          this.updateBlitzStatsUI();
+        } else {
+          startBtn.classList.add('hidden');
+          stopBtn.classList.add('hidden');
+          skipBtn.classList.remove('hidden');
+        }
+      },
+
+      renderStringPills() {
+        const container = document.getElementById('drillStringPills');
+        if (!container) return;
+        container.innerHTML = STRING_LABELS.map((lbl, idx) => {
+          const active = state.noteDrill.selectedStrings.includes(idx);
+          return `
+            <button type="button" data-drill-str="${idx}" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold border transition ${
+              active
+                ? 'bg-amber-500/20 border-amber-500/60 text-amber-300'
+                : 'bg-studio-950/70 border-slate-800 text-slate-400 hover:text-white'
+            }">
+              ${idx + 1}:${lbl}
+            </button>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-drill-str]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.dataset.drillStr, 10);
+            const list = state.noteDrill.selectedStrings;
+            if (list.includes(idx)) {
+              if (list.length > 1) state.noteDrill.selectedStrings = list.filter(s => s !== idx);
+            } else {
+              state.noteDrill.selectedStrings = [...list, idx].sort();
+            }
+            this.renderStringPills();
+            if (state.noteDrill.mode === 'endless') this.nextPrompt();
+          });
+        });
+      },
+
+      nextPrompt() {
+        const nd = state.noteDrill;
+        const poolPcs = nd.includeSharps ? [...Array(12).keys()] : NATURAL_ROOTS;
+        const strings = nd.selectedStrings.length ? nd.selectedStrings : [2, 3];
+
+        let targetString = strings[Math.floor(Math.random() * strings.length)];
+        let targetPc = poolPcs[Math.floor(Math.random() * poolPcs.length)];
+
+        // Avoid exact duplicate back-to-back
+        for (let i = 0; i < 8; i++) {
+          if (targetString !== nd.targetString || targetPc !== nd.targetPc) break;
+          targetString = strings[Math.floor(Math.random() * strings.length)];
+          targetPc = poolPcs[Math.floor(Math.random() * poolPcs.length)];
+        }
+
+        nd.targetString = targetString;
+        nd.targetPc = targetPc;
+        nd.lastHitCell = null;
+        nd.locked = false;
+        nd.promptStartTime = performance.now();
+
+        document.getElementById('drillTargetNote').textContent = getNoteName(targetPc);
+        document.getElementById('drillTargetString').textContent = STRING_ORDINAL[targetString];
+        document.getElementById('drillFeedbackBanner').classList.add('hidden');
+
+        if (nd.mode === 'endless') {
+          if (nd.timerInterval) clearInterval(nd.timerInterval);
+          nd.timerInterval = setInterval(() => {
+            const elapsed = (performance.now() - nd.promptStartTime) / 1000;
+            const el = document.getElementById('drillTimerDisplay');
+            if (el) el.textContent = `${elapsed.toFixed(1)}s`;
+          }, 100);
+        }
+
+        if (nd.voiceEnabled && state.appTab === 'notes') {
+          VoiceEngine.speakNoteAndString(targetPc, targetString);
+        }
+
+        renderFretboard();
+      },
+
+      startBlitzCountdown() {
+        const nd = state.noteDrill;
+        nd.blitzStatus = 'countdown';
+        document.getElementById('blitzSummaryCard').classList.add('hidden');
+        document.body.classList.add('blitz-focus-active');
+        this.updateModeUI();
+
+        const overlay = document.getElementById('blitzCountdownOverlay');
+        const numEl = document.getElementById('blitzCountdownNumber');
+        overlay.classList.remove('hidden');
+
+        let count = 3;
+        const step = () => {
+          if (nd.blitzStatus !== 'countdown') return;
+          numEl.textContent = count > 0 ? String(count) : 'GO!';
+          numEl.classList.remove('countdown-pop');
+          void numEl.offsetWidth;
+          numEl.classList.add('countdown-pop');
+          AudioEngine.playCountdownBeep(count === 0);
+
+          if (count === 0) {
+            nd.countdownTimeout = setTimeout(() => {
+              overlay.classList.add('hidden');
+              this.beginBlitzPlay();
+            }, 480);
+          } else {
+            count--;
+            nd.countdownTimeout = setTimeout(step, 800);
+          }
+        };
+        step();
+      },
+
+      cancelCountdown() {
+        const nd = state.noteDrill;
+        if (nd.countdownTimeout) clearTimeout(nd.countdownTimeout);
+        nd.blitzStatus = 'idle';
+        document.getElementById('blitzCountdownOverlay').classList.add('hidden');
+        document.body.classList.remove('blitz-focus-active');
+        this.updateModeUI();
+      },
+
+      beginBlitzPlay() {
+        const nd = state.noteDrill;
+        nd.blitzStatus = 'playing';
+        nd.blitzTimeLeft = nd.blitzDuration;
+        nd.blitzScore = 0;
+        nd.blitzHits = 0;
+        nd.blitzCombo = 0;
+        nd.blitzMaxCombo = 0;
+        nd.blitzTimesMs = [];
+        this.updateModeUI();
+        this.nextPrompt();
+        TensionMusicEngine.start();
+
+        if (nd.blitzTickInterval) clearInterval(nd.blitzTickInterval);
+        nd.blitzTickInterval = setInterval(() => {
+          nd.blitzTimeLeft = Math.max(0, nd.blitzTimeLeft - 0.1);
+          this.updateBlitzStatsUI();
+          if (nd.blitzTimeLeft <= 0) {
+            this.finishBlitz();
+          }
+        }, 100);
+      },
+
+      stopBlitz(showSummary = false) {
+        const nd = state.noteDrill;
+        if (nd.countdownTimeout) clearTimeout(nd.countdownTimeout);
+        if (nd.blitzTickInterval) clearInterval(nd.blitzTickInterval);
+        TensionMusicEngine.stop();
+        VoiceEngine.stop();
+        document.getElementById('blitzCountdownOverlay').classList.add('hidden');
+        document.body.classList.remove('blitz-focus-active');
+        nd.blitzStatus = showSummary ? 'finished' : 'idle';
+        this.updateModeUI();
+      },
+
+      finishBlitz() {
+        this.stopBlitz(true);
+        AudioEngine.playFinishFanfare();
+        const nd = state.noteDrill;
+        const key = nd.mode === 'blitz120' ? 'blitz120' : 'blitz60';
+        const board = nd.leaderboards[key];
+        const prevBest = board.length ? board[0].score : 0;
+        const isRecord = nd.blitzScore > 0 && nd.blitzScore > prevBest;
+
+        const avgSec = nd.blitzTimesMs.length
+          ? (nd.blitzTimesMs.reduce((a, b) => a + b, 0) / nd.blitzTimesMs.length / 1000).toFixed(2) + 's'
+          : '—';
+
+        if (nd.blitzScore > 0) {
+          const newEntry = {
+            name: (nd.playerName || 'Guitarist').trim() || 'Guitarist',
+            score: nd.blitzScore,
+            hits: nd.blitzHits,
+            maxCombo: nd.blitzMaxCombo,
+            date: new Date().toLocaleDateString()
+          };
+          board.push(newEntry);
+          board.sort((a, b) => b.score - a.score);
+          nd.leaderboards[key] = board.slice(0, 10);
+          this.saveLeaderboards();
+          this.renderLeaderboard();
+          this.submitCloudScore(key, newEntry);
+        }
+
+        document.getElementById('blitzFinalScore').textContent = nd.blitzScore;
+        document.getElementById('blitzFinalHits').textContent = nd.blitzHits;
+        document.getElementById('blitzFinalCombo').textContent = nd.blitzMaxCombo;
+        document.getElementById('blitzFinalAvg').textContent = avgSec;
+        document.getElementById('blitzNewRecordBadge').classList.toggle('hidden', !isRecord);
+        document.getElementById('blitzSummaryCard').classList.remove('hidden');
+      },
+
+      updateBlitzStatsUI() {
+        const nd = state.noteDrill;
+        const secs = Math.ceil(nd.blitzTimeLeft);
+        const mins = Math.floor(secs / 60);
+        const rem = secs % 60;
+        document.getElementById('blitzTimeDisplay').textContent = `${mins}:${String(rem).padStart(2, '0')}`;
+        document.getElementById('blitzScoreDisplay').textContent = nd.blitzScore;
+        document.getElementById('blitzComboDisplay').textContent = `x${Math.max(1, nd.blitzCombo)}`;
+
+        const timeCard = document.getElementById('blitzTimeCard');
+        const urgent = nd.blitzStatus === 'playing' && nd.blitzTimeLeft <= 10;
+        timeCard.classList.toggle('urgent-pulse', urgent);
+        timeCard.classList.toggle('border-rose-500/70', urgent);
+      },
+
+      renderLeaderboard() {
+        const listEl = document.getElementById('leaderboardList');
+        if (!listEl) return;
+        const key = state.noteDrill.mode === 'blitz120' ? 'blitz120' : 'blitz60';
+        const board = state.noteDrill.leaderboards[key] || [];
+        if (board.length === 0) {
+          listEl.innerHTML = '<div class="text-xs text-slate-500 italic py-2">No scores recorded yet. Hit Start Blitz to set the first record!</div>';
+          return;
+        }
+        listEl.innerHTML = board.map((entry, idx) => `
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-studio-950/70 border border-slate-800/90 text-xs">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono font-bold w-5 ${idx === 0 ? 'text-amber-400' : 'text-slate-500'}">#${idx + 1}</span>
+              <span class="font-semibold text-white">${entry.name}</span>
+            </div>
+            <div class="flex items-center gap-4 font-mono">
+              <span class="text-slate-400">${entry.hits} hits</span>
+              <span class="text-emerald-400 font-extrabold">${entry.score} pts</span>
+            </div>
+          </div>
+        `).join('');
+      },
+
+      handleFretClick(stringIndex, fret) {
+        AudioEngine.pluck(stringIndex, fret);
+        const nd = state.noteDrill;
+        if (nd.locked) return;
+        if (nd.mode !== 'endless' && nd.blitzStatus !== 'playing') return;
+
+        const minFret = nd.fretCap === 7 ? 1 : 0;
+        const maxFret = nd.fretCap;
+        const pc = getPitchClass(stringIndex, fret);
+        const correct = stringIndex === nd.targetString && pc === nd.targetPc && fret >= minFret && fret <= maxFret;
+        this.recordAttempt(correct, stringIndex, fret, pc);
+      },
+
+      handleMicNote(midi, pc) {
+        const nd = state.noteDrill;
+        if (nd.locked) return;
+        if (nd.mode !== 'endless' && nd.blitzStatus !== 'playing') return;
+
+        const minFret = nd.fretCap === 7 ? 1 : 0;
+        const maxFret = nd.fretCap;
+        const expectedFret = midi - STRING_MIDI_OPEN[nd.targetString];
+        if (pc === nd.targetPc && expectedFret >= minFret && expectedFret <= maxFret) {
+          this.recordAttempt(true, nd.targetString, expectedFret, pc);
+        }
+      },
+
+      recordAttempt(correct, stringIndex, fret, pc) {
+        const nd = state.noteDrill;
+        const banner = document.getElementById('drillFeedbackBanner');
+        const txt = document.getElementById('drillFeedbackText');
+        const sub = document.getElementById('drillFeedbackSub');
+
+        if (correct) {
+          nd.locked = true;
+          const elapsedMs = Math.max(80, performance.now() - nd.promptStartTime);
+          nd.lastHitCell = { stringIndex, fret, status: 'correct' };
+
+          if (nd.mode === 'endless') {
+            nd.timesMs.push(elapsedMs);
+            if (nd.bestMs === null || elapsedMs < nd.bestMs) nd.bestMs = elapsedMs;
+            const avg = nd.timesMs.reduce((a, b) => a + b, 0) / nd.timesMs.length;
+            document.getElementById('drillAvgDisplay').textContent = `${(avg / 1000).toFixed(2)}s`;
+            document.getElementById('drillBestDisplay').textContent = `${(nd.bestMs / 1000).toFixed(2)}s`;
+          } else {
+            nd.blitzHits++;
+            nd.blitzCombo++;
+            if (nd.blitzCombo > nd.blitzMaxCombo) nd.blitzMaxCombo = nd.blitzCombo;
+            nd.blitzTimesMs.push(elapsedMs);
+            const speedBonus = elapsedMs < 1500 ? 50 : elapsedMs < 2800 ? 25 : 0;
+            nd.blitzScore += (100 + speedBonus) * Math.min(5, Math.max(1, nd.blitzCombo));
+            this.updateBlitzStatsUI();
+          }
+
+          AudioEngine.playSuccessChime();
+          banner.className = 'rounded-xl px-4 py-2.5 text-sm font-medium flex items-center justify-between border bg-emerald-500/15 border-emerald-500/40 text-emerald-200';
+          txt.textContent = `✓ ${getNoteName(pc)} on Fret ${fret}!`;
+          sub.textContent = `${(elapsedMs / 1000).toFixed(2)}s`;
+          banner.classList.remove('hidden');
+          renderFretboard();
+
+          setTimeout(() => {
+            if (state.appTab === 'notes' && (nd.mode === 'endless' || nd.blitzStatus === 'playing')) {
+              this.nextPrompt();
+            }
+          }, nd.mode === 'endless' ? 620 : 320);
+        } else {
+          nd.lastHitCell = { stringIndex, fret, status: 'wrong' };
+          if (nd.mode !== 'endless') {
+            nd.blitzCombo = 0;
+            this.updateBlitzStatsUI();
+          }
+          banner.className = 'rounded-xl px-4 py-2.5 text-sm font-medium flex items-center justify-between border bg-rose-500/15 border-rose-500/40 text-rose-200';
+          txt.textContent = `✗ Played ${getNoteName(pc)} on ${STRING_ORDINAL[stringIndex]} (Fret ${fret})`;
+          sub.textContent = `Need ${getNoteName(nd.targetPc)} on ${STRING_ORDINAL[nd.targetString]}`;
+          banner.classList.remove('hidden');
+          renderFretboard();
+        }
+      }
+    };
+
+    /**
+     * ============================================================
+     * 7. Ear Training (Nashville Number System 1–7 & Melody Recall)
+     * ============================================================
+     */
+    const EarTrainer = {
+      scales: {
+        major: [0, 2, 4, 5, 7, 9, 11],
+        minor: [0, 2, 3, 5, 7, 8, 10]
+      },
+      degreeNames: {
+        major: ['1 (Root)', '2 (Maj2)', '3 (Maj3)', '4 (P4)', '5 (P5)', '6 (Maj6)', '7 (Maj7)'],
+        minor: ['1 (Root)', '2 (Maj2)', '3 (b3)', '4 (P4)', '5 (P5)', '6 (b6)', '7 (b7)']
+      },
+
+      getActiveDegrees() {
+        if (state.ear.pool === 'triad') return [1, 3, 5];
+        if (state.ear.pool === 'pentatonic') return [1, 2, 3, 5, 6];
+        return [1, 2, 3, 4, 5, 6, 7];
+      },
+
+      setMode(mode) {
+        this.clearMelodyTimer();
+        state.ear.mode = mode;
+        this.updateModeUI();
+        this.startNewRound(true);
+      },
+
+      updateModeUI() {
+        const isMelody = state.ear.mode === 'melody';
+        document.querySelectorAll('.ear-mode-btn').forEach(btn => {
+          const active = btn.dataset.earMode === state.ear.mode;
+          btn.className = active
+            ? 'ear-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-amber-500 text-studio-950'
+            : 'ear-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white';
+        });
+
+        document.getElementById('earMelodyPanel').classList.toggle('hidden', !isMelody);
+        document.getElementById('earMelodyLengthWrap').classList.toggle('hidden', !isMelody);
+        document.getElementById('earMultiOctaveWrap').classList.toggle('hidden', !isMelody);
+
+        const heading = document.getElementById('earHeading');
+        const subtitle = document.getElementById('earSubtitle');
+        if (isMelody) {
+          heading.textContent = 'Play Back the Exact Melody';
+          subtitle.innerHTML = state.ear.multiOctave
+            ? 'Multi-Octave mode: notes can dip below or climb above the tonic octave. Play the exact notes &amp; octave direction in order on guitar or fretboard.'
+            : 'Listen to the phrase, then play the exact notes in order on guitar, fretboard, or buttons. Beat &amp; timing don\'t matter — pausing too long resets to note 1.';
+        } else {
+          heading.textContent = 'Identify the Scale Degree';
+          subtitle.innerHTML = 'Hear the tonic (<span class="font-mono text-amber-300">1</span>) followed by the mystery note. Click a number, press <kbd class="px-1.5 py-0.5 rounded bg-studio-950 border border-slate-800 font-mono text-slate-300">1</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-studio-950 border border-slate-800 font-mono text-slate-300">7</kbd>, or play it on guitar.';
+        }
+      },
+
+      renderButtons() {
+        const container = document.getElementById('earNumberButtons');
+        if (!container) return;
+        const active = this.getActiveDegrees();
+        const intervals = this.scales[state.ear.scaleType];
+        const names = this.degreeNames[state.ear.scaleType];
+
+        container.innerHTML = [1, 2, 3, 4, 5, 6, 7].map(deg => {
+          const enabled = active.includes(deg);
+          const pc = (state.ear.keyPc + intervals[deg - 1]) % 12;
+          return `
+            <button type="button" data-ear-deg="${deg}" ${enabled ? '' : 'disabled'}
+              class="ear-deg-btn flex flex-col items-center justify-center py-3 px-2 rounded-2xl border transition active:scale-95 ${
+                enabled
+                  ? 'bg-studio-950/90 hover:bg-amber-500/15 border-slate-700 hover:border-amber-500/60 text-white cursor-pointer'
+                  : 'bg-studio-950/30 border-slate-800/50 text-slate-600 cursor-not-allowed opacity-45'
+              }">
+              <span class="text-2xl font-mono font-extrabold leading-none">${deg}</span>
+              <span class="text-[11px] font-mono text-amber-400/90 mt-1">${getNoteName(pc)}</span>
+              <span class="text-[10px] text-slate-500 hidden sm:inline">${names[deg - 1].split(' ')[1] || ''}</span>
+            </button>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.ear-deg-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const deg = parseInt(btn.dataset.earDeg, 10);
+            this.submitGuess(deg, null);
+          });
+        });
+      },
+
+      renderMelodySlots() {
+        const container = document.getElementById('earMelodySlots');
+        const statusEl = document.getElementById('earMelodyStatusText');
+        if (!container) return;
+
+        const { melody, melodyProgress, answered } = state.ear;
+        if (statusEl) {
+          statusEl.textContent = answered
+            ? `Completed all ${melody.length} notes!`
+            : `Note ${Math.min(melodyProgress + 1, melody.length)} of ${melody.length}`;
+        }
+
+        container.innerHTML = melody.map((note, idx) => {
+          const isDone = idx < melodyProgress || answered;
+          const isCurrent = idx === melodyProgress && !answered;
+          const octArrow = note.octOffset < 0 ? '↓' : note.octOffset > 0 ? '↑' : '';
+          if (isDone) {
+            return `
+              <div class="min-w-[54px] px-2.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/60 text-center note-pop">
+                <div class="font-mono font-extrabold text-base text-emerald-300 leading-tight">${note.deg}${octArrow}</div>
+                <div class="font-mono text-[10px] text-emerald-200/80">${getNoteName(note.pc)}</div>
+              </div>
+            `;
+          }
+          if (isCurrent) {
+            return `
+              <div class="min-w-[54px] px-2.5 py-2 rounded-xl bg-amber-500/15 border-2 border-amber-400 text-center">
+                <div class="font-mono font-extrabold text-base text-amber-300 leading-tight">?</div>
+                <div class="font-mono text-[10px] text-amber-200/70">#${idx + 1}</div>
+              </div>
+            `;
+          }
+          return `
+            <div class="min-w-[54px] px-2.5 py-2 rounded-xl bg-studio-900 border border-slate-800 text-center opacity-60">
+              <div class="font-mono font-bold text-base text-slate-500 leading-tight">•</div>
+              <div class="font-mono text-[10px] text-slate-600">#${idx + 1}</div>
+            </div>
+          `;
+        }).join('');
+      },
+
+      clearMelodyTimer() {
+        if (state.ear.melodyResetTimer) {
+          clearTimeout(state.ear.melodyResetTimer);
+          state.ear.melodyResetTimer = null;
+        }
+        if (state.ear.melodyResetTick) {
+          clearInterval(state.ear.melodyResetTick);
+          state.ear.melodyResetTick = null;
+        }
+        const wrap = document.getElementById('earMelodyTimerWrap');
+        if (wrap) wrap.classList.add('hidden');
+      },
+
+      armMelodyInactivityTimer() {
+        this.clearMelodyTimer();
+        const duration = state.ear.melodyTimeoutMs;
+        state.ear.melodyResetDeadline = performance.now() + duration;
+
+        const wrap = document.getElementById('earMelodyTimerWrap');
+        const bar = document.getElementById('earMelodyTimerBar');
+        const txt = document.getElementById('earMelodyTimerText');
+        if (wrap) wrap.classList.remove('hidden');
+        if (bar) bar.style.width = '100%';
+        if (txt) txt.textContent = `${(duration / 1000).toFixed(1)}s`;
+
+        state.ear.melodyResetTick = setInterval(() => {
+          const left = Math.max(0, state.ear.melodyResetDeadline - performance.now());
+          const pct = Math.round((left / duration) * 100);
+          if (bar) bar.style.width = `${pct}%`;
+          if (txt) txt.textContent = `${(left / 1000).toFixed(1)}s`;
+        }, 60);
+
+        state.ear.melodyResetTimer = setTimeout(() => {
+          this.clearMelodyTimer();
+          if (state.ear.mode === 'melody' && !state.ear.answered && state.ear.melodyProgress > 0) {
+            state.ear.melodyProgress = 0;
+            state.ear.melodyOctaveShift = 0;
+            this.renderMelodySlots();
+            this.showFeedback('info', 'Paused too long — start the melody from note 1 again.', 'Press R to replay the melody');
+            renderFretboard();
+          }
+        }, duration);
+      },
+
+      generateMelody(tonicMidi) {
+        const active = this.getActiveDegrees();
+        const intervals = this.scales[state.ear.scaleType];
+        const len = Math.max(2, Math.min(12, state.ear.melodyLength || 4));
+        const melody = [];
+
+        if (!state.ear.multiOctave) {
+          for (let i = 0; i < len; i++) {
+            let deg;
+            if (i === 0) {
+              const anchorPool = active.filter(d => d === 1 || d === 3 || d === 5);
+              const startPool = anchorPool.length && Math.random() < 0.7 ? anchorPool : active;
+              deg = startPool[Math.floor(Math.random() * startPool.length)];
+            } else {
+              const prevIdx = active.indexOf(melody[i - 1].deg);
+              const prev2Deg = i >= 2 ? melody[i - 2].deg : null;
+              const candidates = active.filter(d => !(d === melody[i - 1].deg && d === prev2Deg));
+              if (Math.random() < 0.72 && prevIdx !== -1) {
+                const nearby = candidates.filter(d => Math.abs(active.indexOf(d) - prevIdx) <= 2);
+                deg = nearby.length ? nearby[Math.floor(Math.random() * nearby.length)] : candidates[Math.floor(Math.random() * candidates.length)];
+              } else {
+                deg = candidates[Math.floor(Math.random() * candidates.length)];
+              }
+            }
+            const semitones = intervals[deg - 1];
+            melody.push({
+              deg,
+              pc: (state.ear.keyPc + semitones) % 12,
+              midi: tonicMidi + semitones,
+              octOffset: 0
+            });
+          }
+          return melody;
+        }
+
+        // Multi-Octave mode: build playable guitar pool spanning lower, middle, and upper octaves
+        const minMidi = Math.max(40, tonicMidi - 8);
+        const maxMidi = Math.min(76, tonicMidi + 16);
+        const pool = [];
+        for (const octOffset of [-1, 0, 1]) {
+          for (const deg of active) {
+            const semitones = intervals[deg - 1];
+            const midi = tonicMidi + semitones + octOffset * 12;
+            if (midi >= minMidi && midi <= maxMidi) {
+              pool.push({
+                deg,
+                pc: (state.ear.keyPc + semitones) % 12,
+                midi,
+                octOffset
+              });
+            }
+          }
+        }
+
+        const midPool = pool.filter(n => n.octOffset === 0);
+        for (let i = 0; i < len; i++) {
+          let pick;
+          if (i === 0) {
+            const anchors = midPool.filter(n => n.deg === 1 || n.deg === 3 || n.deg === 5);
+            const startPool = anchors.length && Math.random() < 0.7 ? anchors : (midPool.length ? midPool : pool);
+            pick = startPool[Math.floor(Math.random() * startPool.length)];
+          } else {
+            const prev = melody[i - 1];
+            const prev2 = i >= 2 ? melody[i - 2] : null;
+            const candidates = pool.filter(n => !(n.midi === prev.midi && prev2 && n.midi === prev2.midi));
+            const nearby = candidates.filter(n => Math.abs(n.midi - prev.midi) >= 1 && Math.abs(n.midi - prev.midi) <= 7);
+            if (nearby.length && Math.random() < 0.76) {
+              pick = nearby[Math.floor(Math.random() * nearby.length)];
+            } else {
+              const medium = candidates.filter(n => Math.abs(n.midi - prev.midi) <= 12);
+              const src = medium.length ? medium : candidates;
+              pick = src[Math.floor(Math.random() * src.length)];
+            }
+          }
+          melody.push({ ...pick });
+        }
+
+        // Guarantee at least one note crosses into another octave when Multi-Octave is enabled
+        if (len >= 2 && melody.every(n => n.octOffset === 0)) {
+          const crossPool = pool.filter(n => n.octOffset !== 0);
+          if (crossPool.length) {
+            const idx = 1 + Math.floor(Math.random() * (len - 1));
+            const prevMidi = melody[idx - 1].midi;
+            const sorted = [...crossPool].sort((a, b) => Math.abs(a.midi - prevMidi) - Math.abs(b.midi - prevMidi));
+            const topChoices = sorted.slice(0, Math.min(3, sorted.length));
+            melody[idx] = { ...topChoices[Math.floor(Math.random() * topChoices.length)] };
+          }
+        }
+
+        return melody;
+      },
+
+      startNewRound(playAudio = true) {
+        this.clearMelodyTimer();
+
+        if (state.ear.keySetting === 'random') {
+          let nextKey = Math.floor(Math.random() * 12);
+          if (nextKey === state.ear.keyPc) nextKey = (nextKey + 1 + Math.floor(Math.random() * 11)) % 12;
+          state.ear.keyPc = nextKey;
+        } else {
+          state.ear.keyPc = parseInt(state.ear.keySetting, 10) || 0;
+        }
+
+        const tonicMidi = 52 + ((state.ear.keyPc - 4 + 12) % 12);
+        state.ear.answered = false;
+        state.ear.melodyProgress = 0;
+        state.ear.melodyOctaveShift = 0;
+
+        if (state.ear.mode === 'melody') {
+          state.ear.melody = this.generateMelody(tonicMidi);
+          state.ear.targetDegree = state.ear.melody[0].deg;
+          state.ear.targetPc = state.ear.melody[0].pc;
+          state.ear.targetMidi = state.ear.melody[0].midi;
+          this.renderMelodySlots();
+        } else {
+          const active = this.getActiveDegrees();
+          const intervals = this.scales[state.ear.scaleType];
+          const deg = active[Math.floor(Math.random() * active.length)];
+          const semitones = intervals[deg - 1];
+          state.ear.targetDegree = deg;
+          state.ear.targetPc = (state.ear.keyPc + semitones) % 12;
+          state.ear.targetMidi = tonicMidi + semitones;
+        }
+
+        const keyBadge = document.getElementById('earKeyBadge');
+        if (keyBadge) {
+          const prefix = state.ear.keySetting === 'random' ? '🎲 ' : '';
+          const scaleLabel = state.ear.scaleType === 'minor' ? 'Minor' : 'Major';
+          keyBadge.textContent = `${prefix}Key of ${getNoteName(state.ear.keyPc)} ${scaleLabel}`;
+        }
+
+        document.getElementById('earFeedbackBanner').classList.add('hidden');
+        this.renderButtons();
+        renderFretboard();
+        if (playAudio) this.playPrompt();
+      },
+
+      playPrompt() {
+        const tonicMidi = 52 + ((state.ear.keyPc - 4 + 12) % 12);
+        if (state.ear.mode === 'melody') {
+          if (!state.ear.answered && state.ear.melodyProgress > 0) {
+            state.ear.melodyProgress = 0;
+            state.ear.melodyOctaveShift = 0;
+            this.clearMelodyTimer();
+            this.renderMelodySlots();
+          }
+          const stepSec = 0.44;
+          const totalDurationMs = Math.round((0.55 + state.ear.melody.length * stepSec + 0.65) * 1000);
+          MicEngine.muteFor(totalDurationMs);
+
+          // Reference tonic first, then the melody notes
+          AudioEngine.playMidiNote(tonicMidi, 0, 0.45, 0.16);
+          state.ear.melody.forEach((n, idx) => {
+            AudioEngine.playMidiNote(n.midi, 0.55 + idx * stepSec, 0.48, 0.24);
+          });
+        } else {
+          MicEngine.muteFor(1750);
+          AudioEngine.playMidiNote(tonicMidi, 0, 0.55, 0.2);
+          AudioEngine.playMidiNote(state.ear.targetMidi, 0.62, 1.0, 0.24);
+        }
+      },
+
+      showFeedback(type, text, sub = '') {
+        const banner = document.getElementById('earFeedbackBanner');
+        banner.classList.remove('hidden');
+        banner.className = 'rounded-xl px-4 py-2.5 text-sm font-medium flex flex-col sm:flex-row sm:items-center justify-between gap-2 border ' + (
+          type === 'success'
+            ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200'
+            : type === 'error'
+              ? 'bg-rose-500/15 border-rose-500/40 text-rose-200'
+              : 'bg-amber-500/15 border-amber-500/40 text-amber-200'
+        );
+        document.getElementById('earFeedbackText').textContent = text;
+        document.getElementById('earFeedbackSub').textContent = sub;
+      },
+
+      submitGuess(deg, midi = null) {
+        if (state.ear.answered) return;
+
+        if (state.ear.mode === 'melody') {
+          const expected = state.ear.melody[state.ear.melodyProgress];
+          if (!expected) return;
+
+          if (deg === expected.deg) {
+            if (state.ear.multiOctave && midi !== null) {
+              if (state.ear.melodyProgress === 0) {
+                state.ear.melodyOctaveShift = midi - expected.midi;
+              } else {
+                const expectedMidi = expected.midi + state.ear.melodyOctaveShift;
+                if (midi !== expectedMidi) {
+                  this.clearMelodyTimer();
+                  state.ear.attempts++;
+                  state.ear.streak = 0;
+                  const failedStep = state.ear.melodyProgress + 1;
+                  const dir = midi > expectedMidi ? 'lower' : 'higher';
+                  state.ear.melodyProgress = 0;
+                  state.ear.melodyOctaveShift = 0;
+                  this.renderMelodySlots();
+                  this.showFeedback('error', `Right note (${getNoteName(expected.pc)}), wrong octave at step #${failedStep} — play it ${dir}! Start from note 1.`, 'Press R to replay the melody');
+                  this.updateStats();
+                  renderFretboard();
+                  return;
+                }
+              }
+            }
+
+            state.ear.melodyProgress++;
+            this.renderMelodySlots();
+            renderFretboard();
+
+            if (state.ear.melodyProgress >= state.ear.melody.length) {
+              this.clearMelodyTimer();
+              state.ear.answered = true;
+              state.ear.attempts++;
+              state.ear.correct++;
+              state.ear.streak++;
+              MicEngine.muteFor(700);
+              AudioEngine.playSuccessChime();
+              const seqStr = state.ear.melody.map(n => {
+                const arrow = n.octOffset < 0 ? '↓' : n.octOffset > 0 ? '↑' : '';
+                return `${n.deg}${arrow}(${getNoteName(n.pc)})`;
+              }).join(' – ');
+              this.showFeedback('success', `✓ Exact melody nailed in ${getNoteName(state.ear.keyPc)} ${state.ear.scaleType}!`, seqStr);
+              this.updateStats();
+              renderFretboard();
+              setTimeout(() => {
+                if (state.appTab === 'ear' && state.ear.answered) this.startNewRound(true);
+              }, 1900);
+            } else {
+              this.armMelodyInactivityTimer();
+              document.getElementById('earFeedbackBanner').classList.add('hidden');
+            }
+          } else {
+            this.clearMelodyTimer();
+            state.ear.attempts++;
+            state.ear.streak = 0;
+            const failedStep = state.ear.melodyProgress + 1;
+            state.ear.melodyProgress = 0;
+            state.ear.melodyOctaveShift = 0;
+            this.renderMelodySlots();
+            this.showFeedback('error', `Wrong note at step #${failedStep} (played degree ${deg}) — start from note 1 again!`, 'Press R to replay the melody');
+            this.updateStats();
+            renderFretboard();
+          }
+          return;
+        }
+
+        // Single Note Mode
+        state.ear.attempts++;
+        if (deg === state.ear.targetDegree) {
+          state.ear.answered = true;
+          state.ear.correct++;
+          state.ear.streak++;
+          MicEngine.muteFor(650);
+          AudioEngine.playSuccessChime();
+          this.showFeedback('success', `✓ Correct! Degree ${deg} (${getNoteName(state.ear.targetPc)})`, `${this.degreeNames[state.ear.scaleType][deg - 1]}`);
+          this.updateStats();
+          renderFretboard();
+          setTimeout(() => {
+            if (state.appTab === 'ear' && state.ear.answered) this.startNewRound(true);
+          }, 1250);
+        } else {
+          state.ear.streak = 0;
+          this.showFeedback('error', `Not quite — you guessed ${deg}. Listen again and try once more!`, 'Press R to replay');
+          this.updateStats();
+        }
+      },
+
+      handleMicNote(pc, midi = null) {
+        if (state.ear.answered) return;
+        const intervals = this.scales[state.ear.scaleType];
+        const rel = ((pc - state.ear.keyPc) % 12 + 12) % 12;
+        const degIdx = intervals.indexOf(rel);
+        if (degIdx !== -1) {
+          this.submitGuess(degIdx + 1, midi);
+        } else if (state.ear.mode === 'melody' && state.ear.melodyProgress > 0) {
+          this.clearMelodyTimer();
+          state.ear.attempts++;
+          state.ear.streak = 0;
+          state.ear.melodyProgress = 0;
+          state.ear.melodyOctaveShift = 0;
+          this.renderMelodySlots();
+          this.showFeedback('error', `Out-of-key note (${getNoteName(pc)}) — start from note 1 again!`, 'Press R to replay the melody');
+          this.updateStats();
+          renderFretboard();
+        }
+      },
+
+      handleFretClick(stringIndex, fret) {
+        AudioEngine.pluck(stringIndex, fret);
+        if (state.ear.answered) return;
+        const midi = STRING_MIDI_OPEN[stringIndex] + fret;
+        const pc = getPitchClass(stringIndex, fret);
+        this.handleMicNote(pc, midi);
+      },
+
+      updateStats() {
+        document.getElementById('earStreakVal').textContent = state.ear.streak;
+        const acc = state.ear.attempts > 0 ? `${Math.round((state.ear.correct / state.ear.attempts) * 100)}%` : '—';
+        document.getElementById('earAccVal').textContent = acc;
+      }
+    };
+
+    /**
+     * ============================================================
+     * 8. Interactive Rosewood Fretboard Renderer
+     * ============================================================
+     */
+    function renderFretboard() {
+      const grid = document.getElementById('fretboardGrid');
+      const numbersRow = document.getElementById('fretNumbersRow');
+      const bracketRow = document.getElementById('zoneBracketRow');
+      if (!grid || !numbersRow || !bracketRow) return;
+
+      const fretsOrder = [];
+      for (let f = 0; f <= NUM_FRETS; f++) fretsOrder.push(f);
+      if (state.settings.leftHanded) fretsOrder.reverse();
+
+      const colTemplate = fretsOrder.map(f => (f === 0 ? '54px' : 'minmax(44px, 1fr)')).join(' ');
+      numbersRow.style.gridTemplateColumns = colTemplate;
+      bracketRow.style.gridTemplateColumns = colTemplate;
+
+      const isChords = state.appTab === 'chords';
+      const isNotes = state.appTab === 'notes';
+      const isEar = state.appTab === 'ear';
+      const { zoneMin, zoneMax, rootPc, typeId } = state.challenge;
+      const activeSol = state.showingSolution && state.challenge.activeSolutionIdx >= 0
+        ? state.challenge.solutions[state.challenge.activeSolutionIdx]
+        : null;
+
+      // Zone Bracket Row
+      bracketRow.innerHTML = fretsOrder.map(f => {
+        if (!isChords || f < zoneMin || f > zoneMax) return '<div></div>';
+        const isStart = f === (state.settings.leftHanded ? zoneMax : zoneMin);
+        const isEnd = f === (state.settings.leftHanded ? zoneMin : zoneMax);
+        return `
+          <div class="flex items-end px-0.5">
+            <div class="w-full h-1.5 bg-amber-400/80 ${isStart ? 'rounded-l-full' : ''} ${isEnd ? 'rounded-r-full' : ''}"></div>
+          </div>
+        `;
+      }).join('');
+
+      // Fret Numbers Footer
+      const inlayFrets = [3, 5, 7, 9, 12, 15];
+      numbersRow.innerHTML = fretsOrder.map(f => {
+        const inZone = isChords && f >= zoneMin && f <= zoneMax;
+        return `
+          <div class="${inZone ? 'text-amber-400 font-bold' : inlayFrets.includes(f) ? 'text-slate-300 font-semibold' : 'text-slate-600'}">
+            ${f === 0 ? 'OPEN' : f}
+          </div>
+        `;
+      }).join('');
+
+      // 6 Strings Grid
+      const stringThickness = [1.5, 2, 2.5, 3, 3.8, 4.6];
+      let html = '';
+
+      for (let s = 0; s < 6; s++) {
+        const isTargetDrillString = isNotes && s === state.noteDrill.targetString;
+        html += `<div class="grid relative h-11 sm:h-12 ${isTargetDrillString ? 'bg-amber-500/10' : ''}" style="grid-template-columns: ${colTemplate};">`;
+
+        for (const f of fretsOrder) {
+          const pc = getPitchClass(s, f);
+          const noteName = getNoteName(pc);
+          const inZone = isChords && f >= zoneMin && f <= zoneMax;
+          const isPlaced = isChords && state.placedNotes.get(s) === f;
+          const isSolutionNote = isChords && activeSol && activeSol.frets[s] === f;
+          const isRootHint = isChords && state.showingRootsHint && inZone && pc === rootPc;
+
+          const isDrillHit = isNotes && state.noteDrill.lastHitCell &&
+            state.noteDrill.lastHitCell.stringIndex === s && state.noteDrill.lastHitCell.fret === f;
+
+          const isEarTonic = isEar && pc === state.ear.keyPc;
+          const isEarRevealedTarget = isEar && state.ear.answered && pc === state.ear.targetPc;
+
+          // Inlay Dots
+          let inlayHtml = '';
+          if (f > 0 && [3, 5, 7, 9, 15].includes(f) && s === 2) {
+            inlayHtml = '<div class="pearloid-inlay w-3 h-3 rounded-full absolute -bottom-1.5 left-1/2 -translate-x-1/2 pointer-events-none z-0"></div>';
+          } else if (f === 12 && (s === 1 || s === 4)) {
+            inlayHtml = '<div class="pearloid-inlay w-3 h-3 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0"></div>';
+          }
+
+          // Fret Wire / Bone Nut
+          let wireHtml = '';
+          if (f === 0) {
+            wireHtml = `<div class="nut-bar w-2 h-full absolute ${state.settings.leftHanded ? 'left-0' : 'right-0'} top-0 z-10 pointer-events-none"></div>`;
+          } else {
+            wireHtml = `<div class="fret-wire w-[2px] h-full absolute ${state.settings.leftHanded ? 'left-0' : 'right-0'} top-0 z-10 pointer-events-none"></div>`;
+          }
+
+          // String Line
+          const woundClass = s >= 3 ? 'guitar-string-wound' : 'guitar-string';
+          const stringHtml = `<div class="${woundClass} w-full absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none z-10" style="height:${stringThickness[s]}px;"></div>`;
+
+          // Note Marker Logic
+          let markerHtml = '';
+          if (isChords) {
+            if (isPlaced) {
+              const interval = getIntervalLabel(pc, rootPc, typeId);
+              const label = state.settings.noteLabels === 'off'
+                ? ''
+                : (state.settings.showIntervals && interval ? interval : noteName);
+              const colorCls = state.checkedStatus === 'correct'
+                ? 'bg-emerald-500 text-studio-950 border-emerald-200 celebrate-pulse'
+                : state.checkedStatus === 'wrong' && !interval
+                  ? 'bg-rose-500 text-white border-rose-200'
+                  : 'bg-cyan-400 text-studio-950 border-white mic-note-glow';
+              markerHtml = `<div class="note-pop w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 flex items-center justify-center font-mono text-[11px] font-extrabold shadow-lg z-20 ${colorCls}">${label}</div>`;
+            } else if (isSolutionNote) {
+              const interval = getIntervalLabel(pc, rootPc, typeId);
+              const label = state.settings.showIntervals && interval ? interval : noteName;
+              markerHtml = `<div class="note-pop w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-emerald-300 bg-emerald-500/85 text-studio-950 flex items-center justify-center font-mono text-[11px] font-extrabold shadow-lg z-20">${label}</div>`;
+            } else if (isRootHint) {
+              markerHtml = `<div class="root-hint-ring w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-amber-400 bg-amber-500/25 text-amber-200 flex items-center justify-center font-mono text-[11px] font-extrabold z-20">R</div>`;
+            } else if (state.settings.noteLabels === 'all') {
+              markerHtml = `<div class="w-5 h-5 rounded-full bg-studio-950/75 text-slate-300 flex items-center justify-center font-mono text-[9px] font-semibold z-20 opacity-75">${noteName}</div>`;
+            }
+          } else if (isNotes) {
+            if (isDrillHit) {
+              const ok = state.noteDrill.lastHitCell.status === 'correct';
+              markerHtml = `<div class="note-pop w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 flex items-center justify-center font-mono text-[11px] font-extrabold shadow-lg z-20 ${
+                ok ? 'bg-emerald-500 text-studio-950 border-emerald-200 celebrate-pulse' : 'bg-rose-500 text-white border-rose-200'
+              }">${noteName}</div>`;
+            } else if (state.settings.noteLabels === 'all') {
+              markerHtml = `<div class="w-5 h-5 rounded-full bg-studio-950/75 text-slate-300 flex items-center justify-center font-mono text-[9px] font-semibold z-20 opacity-70">${noteName}</div>`;
+            }
+          } else if (isEar) {
+            if (isEarRevealedTarget) {
+              markerHtml = `<div class="note-pop w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-emerald-200 bg-emerald-500 text-studio-950 flex items-center justify-center font-mono text-[11px] font-extrabold shadow-lg z-20">${noteName}</div>`;
+            } else if (isEarTonic) {
+              markerHtml = `<div class="w-6 h-6 rounded-full border border-amber-400/70 bg-amber-500/20 text-amber-200 flex items-center justify-center font-mono text-[10px] font-bold z-20">1</div>`;
+            } else if (state.settings.noteLabels === 'all') {
+              markerHtml = `<div class="w-5 h-5 rounded-full bg-studio-950/75 text-slate-300 flex items-center justify-center font-mono text-[9px] font-semibold z-20 opacity-60">${noteName}</div>`;
+            }
+          }
+
+          // Open string label badge
+          const openBadge = f === 0 && !markerHtml
+            ? `<span class="font-mono text-[11px] font-bold text-slate-400 bg-studio-950/80 px-1.5 py-0.5 rounded z-20">${STRING_LABELS[s]}</span>`
+            : '';
+
+          const cellBg = isChords
+            ? (inZone ? 'zone-highlight' : 'fret-dimmed')
+            : '';
+
+          html += `
+            <button type="button" data-string="${s}" data-fret="${f}"
+              class="fret-cell relative flex items-center justify-center cursor-pointer hover:bg-white/5 transition-colors ${cellBg}">
+              ${inlayHtml}
+              ${wireHtml}
+              ${stringHtml}
+              ${markerHtml || openBadge}
+            </button>
+          `;
+        }
+
+        html += '</div>';
+      }
+
+      grid.innerHTML = html;
+
+      grid.querySelectorAll('.fret-cell').forEach(cell => {
+        cell.addEventListener('click', () => {
+          const s = parseInt(cell.dataset.string, 10);
+          const f = parseInt(cell.dataset.fret, 10);
+          handleFretboardClick(s, f);
+        });
+      });
+    }
+
+    function handleFretboardClick(stringIndex, fret) {
+      if (state.appTab === 'notes') {
+        NoteDrill.handleFretClick(stringIndex, fret);
+        return;
+      }
+      if (state.appTab === 'ear') {
+        EarTrainer.handleFretClick(stringIndex, fret);
+        return;
+      }
+
+      AudioEngine.pluck(stringIndex, fret);
+      state.checkedStatus = null;
+      hideFeedback();
+
+      if (state.placedNotes.get(stringIndex) === fret) {
+        state.placedNotes.delete(stringIndex);
+      } else {
+        state.placedNotes.set(stringIndex, fret);
+      }
+      renderFretboard();
+    }
+
+    /**
+     * ============================================================
+     * 9. UI Controls, Tab Switching & Event Bindings
+     * ============================================================
+     */
+    function switchAppTab(tabId) {
+      if (state.appTab === 'notes' && tabId !== 'notes') {
+        NoteDrill.stopBlitz(false);
+        if (state.noteDrill.timerInterval) clearInterval(state.noteDrill.timerInterval);
+      }
+      if (state.appTab === 'ear' && tabId !== 'ear') {
+        EarTrainer.clearMelodyTimer();
+      }
+
+      state.appTab = tabId;
+
+      document.querySelectorAll('.app-tab-btn').forEach(btn => {
+        const active = btn.dataset.appTab === tabId;
+        btn.className = active
+          ? 'app-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-amber-500 text-studio-950 shadow-md shadow-amber-500/15'
+          : 'app-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-400 hover:text-white hover:bg-studio-800';
+      });
+
+      const isChords = tabId === 'chords';
+      const isNotes = tabId === 'notes';
+      const isEar = tabId === 'ear';
+
+      document.getElementById('chordQuickModeSection').classList.toggle('hidden', !isChords);
+      document.getElementById('chordChallengeCard').classList.toggle('hidden', !isChords);
+      document.getElementById('chordActionsBar').classList.toggle('hidden', !isChords);
+      document.getElementById('noteDrillSection').classList.toggle('hidden', !isNotes);
+      document.getElementById('earTrainingSection').classList.toggle('hidden', !isEar);
+
+      MicEngine.updateMicUI();
+
+      if (isChords) {
+        resetHandsFreeTimer();
+        renderFretboard();
+      } else if (isNotes) {
+        NoteDrill.updateModeUI();
+        if (state.noteDrill.mode === 'endless') NoteDrill.nextPrompt();
+        else renderFretboard();
+      } else if (isEar) {
+        EarTrainer.updateModeUI();
+        EarTrainer.startNewRound(true);
+      }
+    }
+
     function renderQuickModePills() {
       const container = document.getElementById('quickModePills');
+      if (!container) return;
       container.innerHTML = PRACTICE_MODES.map(m => {
         const active = state.settings.practiceMode === m.id;
         return `
-          <button type="button" data-quick-mode="${m.id}" title="${m.desc}" class="px-3 py-1.5 rounded-xl text-xs font-bold transition border shrink-0 active:scale-95 ${
-            active
-              ? 'bg-amber-500 text-studio-950 border-amber-400 shadow-sm shadow-amber-500/20'
-              : 'bg-studio-900 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-slate-200'
-          }">
+          <button type="button" data-practice-mode="${m.id}" title="${m.desc}"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap ${
+              active
+                ? 'bg-amber-500/20 border-amber-500/60 text-amber-300'
+                : 'bg-studio-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'
+            }">
             ${m.label}
           </button>
         `;
       }).join('');
 
-      container.querySelectorAll('[data-quick-mode]').forEach(btn => {
+      container.querySelectorAll('[data-practice-mode]').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.settings.practiceMode = btn.dataset.quickMode;
+          state.settings.practiceMode = btn.dataset.practiceMode;
           renderQuickModePills();
           generateNewChallenge();
         });
       });
     }
 
-    function renderSettingsChordTypePills() {
+    function renderChordTypePills() {
       const container = document.getElementById('chordTypePills');
+      if (!container) return;
       container.innerHTML = Object.values(CHORD_TYPES).map(ct => {
         const active = state.settings.chordTypes.includes(ct.id);
         return `
-          <button type="button" data-chord-type="${ct.id}" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
-            active
-              ? 'bg-amber-500 text-studio-950 border-amber-400'
-              : 'bg-studio-950 text-slate-400 border-slate-800 hover:text-white'
-          }">
+          <button type="button" data-chord-type="${ct.id}"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+              active
+                ? 'bg-amber-500/20 border-amber-500/60 text-amber-300'
+                : 'bg-studio-950 border-slate-800 text-slate-400 hover:text-white'
+            }">
             ${ct.name}
           </button>
         `;
@@ -3590,83 +3960,52 @@
       container.querySelectorAll('[data-chord-type]').forEach(btn => {
         btn.addEventListener('click', () => {
           const id = btn.dataset.chordType;
-          if (state.settings.chordTypes.includes(id)) {
-            if (state.settings.chordTypes.length > 1) {
-              state.settings.chordTypes = state.settings.chordTypes.filter(x => x !== id);
-            }
+          const list = state.settings.chordTypes;
+          if (list.includes(id)) {
+            if (list.length > 1) state.settings.chordTypes = list.filter(x => x !== id);
           } else {
-            state.settings.chordTypes.push(id);
+            state.settings.chordTypes = [...list, id];
           }
-          renderSettingsChordTypePills();
+          renderChordTypePills();
           generateNewChallenge();
         });
       });
     }
 
-    function switchAppTab(tab) {
-      if (state.appTab === 'notes' && tab !== 'notes') {
-        NoteDrill.abortBlitz(true);
-      }
-      state.appTab = tab;
-
-      document.querySelectorAll('.app-tab-btn').forEach(btn => {
-        const active = btn.dataset.appTab === tab;
-        btn.className = active
-          ? 'app-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-amber-500 text-studio-950 shadow-md shadow-amber-500/15'
-          : 'app-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-400 hover:text-white hover:bg-studio-800';
-      });
-
-      document.getElementById('chordQuickModeSection').classList.toggle('hidden', tab !== 'chords');
-      document.getElementById('chordChallengeCard').classList.toggle('hidden', tab !== 'chords');
-      document.getElementById('chordActionsBar').classList.toggle('hidden', tab !== 'chords');
-      document.getElementById('noteDrillSection').classList.toggle('hidden', tab !== 'notes');
-      document.getElementById('earTrainingSection').classList.toggle('hidden', tab !== 'ear');
-
-      const showLeaderboard = tab === 'notes' && state.noteDrill.mode !== 'endless';
-      document.getElementById('blitzLeaderboardPanel').classList.toggle('hidden', !showLeaderboard);
-
-      MicEngine.updateMicUI();
-      resetHandsFreeTimer();
-
-      if (tab === 'notes') {
-        NoteDrill.updateModeUI();
-        if (state.noteDrill.mode === 'endless') NoteDrill.startNewPrompt();
-      } else if (tab === 'ear') {
-        EarTrainer.startNewRound(false);
+    function toggleSettingsDrawer(open) {
+      const drawer = document.getElementById('settingsDrawer');
+      const backdrop = document.getElementById('settingsBackdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
       } else {
-        renderFretboard();
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
       }
     }
 
-    /**
-     * ============================================================
-     * 9. Event Listeners & Initialization
-     * ============================================================
-     */
     function bindEvents() {
-      // Top-level App Tabs
+      // Top-level Tabs
       document.querySelectorAll('.app-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => switchAppTab(btn.dataset.appTab));
       });
 
-      // Global Mic & Settings buttons
+      // Header Mic & Settings
       document.getElementById('micToggleBtn').addEventListener('click', () => MicEngine.toggle());
-      document.getElementById('drillMicBtn').addEventListener('click', () => MicEngine.toggle());
-      document.getElementById('earMicBtn').addEventListener('click', () => MicEngine.toggle());
+      document.getElementById('openSettingsBtn').addEventListener('click', () => toggleSettingsDrawer(true));
+      document.getElementById('closeSettingsBtn').addEventListener('click', () => toggleSettingsDrawer(false));
+      document.getElementById('settingsBackdrop').addEventListener('click', () => toggleSettingsDrawer(false));
 
-      const openDrawer = () => {
-        document.getElementById('settingsBackdrop').classList.remove('hidden');
-        document.getElementById('settingsDrawer').classList.remove('translate-x-full');
-      };
-      const closeDrawer = () => {
-        document.getElementById('settingsBackdrop').classList.add('hidden');
-        document.getElementById('settingsDrawer').classList.add('translate-x-full');
-      };
-      document.getElementById('openSettingsBtn').addEventListener('click', openDrawer);
-      document.getElementById('closeSettingsBtn').addEventListener('click', closeDrawer);
-      document.getElementById('settingsBackdrop').addEventListener('click', closeDrawer);
+      // Mic HUD Controls
+      document.querySelectorAll('.mic-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => MicEngine.setMode(btn.dataset.micMode));
+      });
+      document.getElementById('hudMicSensitivity').addEventListener('input', e => {
+        state.mic.sensitivity = parseInt(e.target.value, 10) || 4;
+      });
+      document.getElementById('clearPlucksBtn').addEventListener('click', () => MicEngine.clearPlucks());
 
-      // Chord Tab Controls
+      // Chord Challenge Controls
       document.getElementById('playTargetBtn').addEventListener('click', () => {
         const sol = state.challenge.solutions[Math.max(0, state.challenge.activeSolutionIdx)];
         if (sol) AudioEngine.strumVoicing(sol.frets);
@@ -3675,10 +4014,8 @@
       document.getElementById('nextChallengeBtn').addEventListener('click', () => generateNewChallenge());
       document.getElementById('clearNotesBtn').addEventListener('click', () => {
         state.placedNotes.clear();
-        state.mic.capturedPlucks = [];
         state.checkedStatus = null;
         hideFeedback();
-        MicEngine.renderCapturedPills();
         renderFretboard();
       });
       document.getElementById('hintRootsBtn').addEventListener('click', () => {
@@ -3686,128 +4023,62 @@
         renderFretboard();
       });
       document.getElementById('showSolutionBtn').addEventListener('click', () => {
-        if (!state.challenge.solutions.length) return;
-        state.showingSolution = true;
-        state.challenge.activeSolutionIdx = 0;
-        const sol = state.challenge.solutions[0];
-        AudioEngine.strumVoicing(sol.frets);
-        updateChallengeUI();
-        showFeedback('info', `Solution: ${sol.name}`, 'Click "Next Voicing" to see other shapes in this zone');
+        if (state.challenge.solutions.length === 0) return;
+        state.showingSolution = !state.showingSolution;
+        state.challenge.activeSolutionIdx = state.showingSolution ? 0 : -1;
+        updateChallengeHeader();
         renderFretboard();
+        if (state.showingSolution) AudioEngine.strumVoicing(state.challenge.solutions[0].frets);
       });
       document.getElementById('nextVoicingBtn').addEventListener('click', () => {
-        if (!state.challenge.solutions.length) return;
+        if (!state.showingSolution || state.challenge.solutions.length < 2) return;
         state.challenge.activeSolutionIdx = (state.challenge.activeSolutionIdx + 1) % state.challenge.solutions.length;
-        const sol = state.challenge.solutions[state.challenge.activeSolutionIdx];
-        AudioEngine.strumVoicing(sol.frets);
-        updateChallengeUI();
-        showFeedback('info', `Solution: ${sol.name}`, `Voicing ${state.challenge.activeSolutionIdx + 1} of ${state.challenge.solutions.length}`);
+        updateChallengeHeader();
         renderFretboard();
+        AudioEngine.strumVoicing(state.challenge.solutions[state.challenge.activeSolutionIdx].frets);
       });
 
-      // Mic HUD Controls
-      document.querySelectorAll('.mic-mode-btn').forEach(btn => {
-        btn.addEventListener('click', () => MicEngine.setMode(btn.dataset.micMode));
-      });
-      document.getElementById('hudMicSensitivity').addEventListener('input', e => {
-        state.mic.sensitivity = parseInt(e.target.value, 10);
-      });
-      document.getElementById('clearPlucksBtn').addEventListener('click', () => MicEngine.clearPlucks());
-
-      // Note Speed Drill & Timed Blitz Controls
+      // Note Speed Drill Controls
       document.querySelectorAll('.drill-mode-btn').forEach(btn => {
         btn.addEventListener('click', () => NoteDrill.setMode(btn.dataset.drillMode));
       });
-      document.getElementById('blitzStartBtn').addEventListener('click', () => NoteDrill.startBlitzCountdown());
-      document.getElementById('blitzPlayAgainBtn').addEventListener('click', () => NoteDrill.startBlitzCountdown());
-      document.getElementById('blitzStopBtn').addEventListener('click', () => NoteDrill.abortBlitz(true));
-      document.getElementById('blitzCancelCountdownBtn').addEventListener('click', () => NoteDrill.abortBlitz(true));
-      document.getElementById('drillSkipBtn').addEventListener('click', () => NoteDrill.startNewPrompt());
-
       document.getElementById('drillMusicToggle').addEventListener('click', () => {
         state.noteDrill.musicEnabled = !state.noteDrill.musicEnabled;
-        const lbl = document.getElementById('drillMusicLabel');
-        const btn = document.getElementById('drillMusicToggle');
-        lbl.textContent = state.noteDrill.musicEnabled ? 'Music: On' : 'Music: Off';
-        btn.classList.toggle('text-amber-300', state.noteDrill.musicEnabled);
-        btn.classList.toggle('text-slate-400', !state.noteDrill.musicEnabled);
-        if (!state.noteDrill.musicEnabled) {
-          TensionMusicEngine.stop();
-        } else if (state.noteDrill.blitzStatus === 'playing') {
-          TensionMusicEngine.start();
-        }
+        document.getElementById('drillMusicLabel').textContent = state.noteDrill.musicEnabled ? 'Music: On' : 'Music: Off';
+        if (!state.noteDrill.musicEnabled) TensionMusicEngine.stop();
+        else if (state.noteDrill.blitzStatus === 'playing') TensionMusicEngine.start();
       });
-
       document.getElementById('drillVoiceToggle').addEventListener('click', () => {
         state.noteDrill.voiceEnabled = !state.noteDrill.voiceEnabled;
-        const btn = document.getElementById('drillVoiceToggle');
-        btn.classList.toggle('text-amber-300', state.noteDrill.voiceEnabled);
-        btn.classList.toggle('text-slate-300', !state.noteDrill.voiceEnabled);
         VoiceEngine.updateUI();
         if (state.noteDrill.voiceEnabled) {
-          if (VoiceEngine.rawStore.size < 18) {
-            VoiceEngine.openModal();
-          } else {
-            VoiceEngine.speakNoteAndString(state.noteDrill.targetPc, state.noteDrill.targetString);
-          }
+          VoiceEngine.speakNoteAndString(state.noteDrill.targetPc, state.noteDrill.targetString);
         } else {
           VoiceEngine.stop();
         }
       });
-
-      document.getElementById('openVoicePackBtn').addEventListener('click', () => VoiceEngine.openModal());
-      document.getElementById('closeVoicePackBtn').addEventListener('click', () => VoiceEngine.closeModal());
-      document.getElementById('voicePackModal').addEventListener('click', e => {
-        if (e.target.id === 'voicePackModal') VoiceEngine.closeModal();
-      });
-      document.getElementById('buildVoicePackBtn').addEventListener('click', () => VoiceEngine.buildFullPack(false));
-      document.getElementById('regenAllVoicePackBtn').addEventListener('click', () => VoiceEngine.buildFullPack(true));
-      document.getElementById('voiceModelSelect').addEventListener('change', e => VoiceEngine.setVoiceModel(e.target.value));
-      document.getElementById('exportStandaloneHtmlBtn').addEventListener('click', () => VoiceEngine.exportStandaloneHtml());
-      document.getElementById('exportVoicePackBtn').addEventListener('click', () => VoiceEngine.exportPack());
-      document.getElementById('importVoicePackInput').addEventListener('change', e => {
-        if (e.target.files && e.target.files[0]) {
-          VoiceEngine.importPack(e.target.files[0]);
-          e.target.value = '';
-        }
-      });
-      document.getElementById('clearVoicePackBtn').addEventListener('click', () => {
-        const btn = document.getElementById('clearVoicePackBtn');
-        if (!VoiceEngine.confirmClear) {
-          VoiceEngine.confirmClear = true;
-          btn.textContent = 'Confirm?';
-          setTimeout(() => {
-            VoiceEngine.confirmClear = false;
-            btn.textContent = 'Clear';
-          }, 3000);
-        } else {
-          VoiceEngine.confirmClear = false;
-          btn.textContent = 'Clear';
-          VoiceEngine.clearAllFromDB();
-        }
-      });
-
+      document.getElementById('drillMicBtn').addEventListener('click', () => MicEngine.toggle());
       document.getElementById('drillSharpsToggle').addEventListener('change', e => {
         state.noteDrill.includeSharps = e.target.checked;
-        if (state.noteDrill.mode === 'endless' || state.noteDrill.blitzStatus === 'playing') {
-          NoteDrill.startNewPrompt();
-        }
+        if (state.noteDrill.mode === 'endless') NoteDrill.nextPrompt();
       });
-
       document.getElementById('drillFretCapSelect').addEventListener('change', e => {
-        state.noteDrill.fretCap = parseInt(e.target.value, 10);
-        if (state.noteDrill.mode === 'endless' || state.noteDrill.blitzStatus === 'playing') {
-          NoteDrill.startNewPrompt();
-        }
+        state.noteDrill.fretCap = parseInt(e.target.value, 10) || 12;
       });
-
+      document.getElementById('drillSkipBtn').addEventListener('click', () => NoteDrill.nextPrompt());
+      document.getElementById('blitzStartBtn').addEventListener('click', () => NoteDrill.startBlitzCountdown());
+      document.getElementById('blitzStopBtn').addEventListener('click', () => NoteDrill.stopBlitz(false));
+      document.getElementById('blitzPlayAgainBtn').addEventListener('click', () => NoteDrill.startBlitzCountdown());
+      document.getElementById('blitzCancelCountdownBtn').addEventListener('click', () => NoteDrill.cancelCountdown());
       document.getElementById('blitzPlayerNameInput').addEventListener('input', e => {
-        state.noteDrill.playerName = e.target.value || 'Guitarist';
+        state.noteDrill.playerName = e.target.value;
         NoteDrill.saveLeaderboards();
       });
-
-      document.getElementById('blitzClearLeaderboardBtn').addEventListener('click', () => {
-        const btn = document.getElementById('blitzClearLeaderboardBtn');
+      document.getElementById('blitzSyncBtn').addEventListener('click', () => {
+        NoteDrill.fetchCloudLeaderboard();
+      });
+      document.getElementById('blitzClearLeaderboardBtn').addEventListener('click', e => {
+        const btn = e.currentTarget;
         if (!state.noteDrill.confirmClearLb) {
           state.noteDrill.confirmClearLb = true;
           btn.textContent = 'Confirm?';
@@ -3815,24 +4086,56 @@
             state.noteDrill.confirmClearLb = false;
             btn.textContent = 'Clear';
           }, 3000);
-        } else {
-          const boardKey = state.noteDrill.mode === 'blitz120' ? 'blitz120' : 'blitz60';
-          state.noteDrill.leaderboards[boardKey] = [];
-          state.noteDrill.confirmClearLb = false;
-          btn.textContent = 'Clear';
-          NoteDrill.saveLeaderboards();
-          NoteDrill.renderLeaderboard();
+          return;
         }
+        state.noteDrill.confirmClearLb = false;
+        btn.textContent = 'Clear';
+        const key = state.noteDrill.mode === 'blitz120' ? 'blitz120' : 'blitz60';
+        state.noteDrill.leaderboards[key] = [];
+        NoteDrill.saveLeaderboards();
+        NoteDrill.renderLeaderboard();
+      });
+
+      // Voice Pack Modal Controls
+      document.getElementById('openVoicePackBtn').addEventListener('click', () => VoiceEngine.openModal());
+      document.getElementById('closeVoicePackBtn').addEventListener('click', () => VoiceEngine.closeModal());
+      document.getElementById('voiceModelSelect').addEventListener('change', e => VoiceEngine.setVoiceModel(e.target.value));
+      document.getElementById('buildVoicePackBtn').addEventListener('click', () => VoiceEngine.buildFullPack(false));
+      document.getElementById('regenAllVoicePackBtn').addEventListener('click', () => VoiceEngine.buildFullPack(true));
+      document.getElementById('exportStandaloneHtmlBtn').addEventListener('click', () => VoiceEngine.exportStandaloneHtml());
+      document.getElementById('exportVoicePackBtn').addEventListener('click', () => VoiceEngine.exportPack());
+      document.getElementById('importVoicePackInput').addEventListener('change', e => {
+        if (e.target.files && e.target.files[0]) VoiceEngine.importPack(e.target.files[0]);
+        e.target.value = '';
+      });
+      document.getElementById('clearVoicePackBtn').addEventListener('click', e => {
+        const btn = e.currentTarget;
+        if (!VoiceEngine.confirmClear) {
+          VoiceEngine.confirmClear = true;
+          btn.textContent = 'Confirm?';
+          setTimeout(() => {
+            VoiceEngine.confirmClear = false;
+            btn.textContent = 'Clear';
+          }, 3000);
+          return;
+        }
+        VoiceEngine.confirmClear = false;
+        btn.textContent = 'Clear';
+        VoiceEngine.clearAllFromDB();
       });
 
       // Ear Training Controls
+      document.querySelectorAll('.ear-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => EarTrainer.setMode(btn.dataset.earMode));
+      });
       document.getElementById('earPlayCadenceBtn').addEventListener('click', () => {
         AudioEngine.playCadence(state.ear.keyPc, state.ear.scaleType);
       });
       document.getElementById('earReplayBtn').addEventListener('click', () => EarTrainer.playPrompt());
+      document.getElementById('earMicBtn').addEventListener('click', () => MicEngine.toggle());
       document.getElementById('earNextBtn').addEventListener('click', () => EarTrainer.startNewRound(true));
       document.getElementById('earKeySelect').addEventListener('change', e => {
-        state.ear.keyPc = parseInt(e.target.value, 10);
+        state.ear.keySetting = e.target.value;
         EarTrainer.startNewRound(true);
       });
       document.getElementById('earScaleSelect').addEventListener('change', e => {
@@ -3841,6 +4144,17 @@
       });
       document.getElementById('earPoolSelect').addEventListener('change', e => {
         state.ear.pool = e.target.value;
+        EarTrainer.startNewRound(true);
+      });
+      document.getElementById('earMelodyLengthInput').addEventListener('change', e => {
+        const val = Math.max(2, Math.min(12, parseInt(e.target.value, 10) || 4));
+        e.target.value = val;
+        state.ear.melodyLength = val;
+        EarTrainer.startNewRound(true);
+      });
+      document.getElementById('earMultiOctaveToggle').addEventListener('change', e => {
+        state.ear.multiOctave = e.target.checked;
+        EarTrainer.updateModeUI();
         EarTrainer.startNewRound(true);
       });
 
@@ -3890,49 +4204,51 @@
         if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
         const key = e.key.toLowerCase();
 
-        if (key === 'escape' && state.appTab === 'notes' && (state.noteDrill.blitzStatus === 'playing' || state.noteDrill.blitzStatus === 'countdown')) {
-          e.preventDefault();
-          NoteDrill.abortBlitz(true);
-          return;
-        }
-
         if (key === 'm') {
           e.preventDefault();
           MicEngine.toggle();
           return;
         }
-
         if (state.appTab === 'chords') {
-          if (key === ' ') {
+          if (key === 'n') generateNewChallenge();
+          else if (key === ' ') {
             e.preventDefault();
-            if (state.mic.active) MicEngine.clearPlucks();
-            else checkUserChord(false);
-          } else if (key === 'n') {
-            e.preventDefault();
-            generateNewChallenge();
+            if (state.placedNotes.size >= 3 && state.checkedStatus !== 'correct') checkUserChord(false);
+            else {
+              state.placedNotes.clear();
+              state.checkedStatus = null;
+              hideFeedback();
+              renderFretboard();
+            }
           }
         } else if (state.appTab === 'ear') {
-          if (key === 'r') {
-            e.preventDefault();
-            EarTrainer.playPrompt();
-          } else if (/^[1-7]$/.test(key)) {
-            e.preventDefault();
+          if (key === 'r') EarTrainer.playPrompt();
+          else if (key === 'n') EarTrainer.startNewRound(true);
+          else if (key >= '1' && key <= '7') {
             const deg = parseInt(key, 10);
-            if (EarTrainer.getActiveDegrees().includes(deg)) {
-              EarTrainer.submitGuess(deg);
-            }
+            if (EarTrainer.getActiveDegrees().includes(deg)) EarTrainer.submitGuess(deg, null);
+          }
+        } else if (state.appTab === 'notes') {
+          if (key === 'n' && (state.noteDrill.mode === 'endless' || state.noteDrill.blitzStatus === 'playing')) {
+            NoteDrill.nextPrompt();
           }
         }
       });
     }
 
-    function init() {
+    /**
+     * ============================================================
+     * 10. Bootstrap
+     * ============================================================
+     */
+    async function init() {
       renderQuickModePills();
-      renderSettingsChordTypePills();
-      NoteDrill.init();
-      VoiceEngine.init();
-      EarTrainer.renderButtons();
+      renderChordTypePills();
       bindEvents();
+      NoteDrill.init();
+      EarTrainer.updateModeUI();
+      MicEngine.updateMicUI();
+      await VoiceEngine.init();
       switchAppTab('chords');
       generateNewChallenge();
     }
