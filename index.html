@@ -154,6 +154,7 @@
     }
     body.blitz-focus-active #appHeader,
     body.blitz-focus-active #appModeNav,
+    body.blitz-focus-active #metronomeBar,
     body.blitz-focus-active #drillModeBar,
     body.blitz-focus-active #drillOptionsBar,
     body.blitz-focus-active #blitzLeaderboardPanel {
@@ -232,6 +233,20 @@
           </div>
         </div>
 
+        <button id="headerTuningBadge" class="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/35 text-amber-300 text-[11px] font-mono font-bold transition active:scale-95" title="Active Tuning & Capo (Click to change)">
+          <span id="headerTuningText">Standard</span>
+        </button>
+
+        <button id="metronomeToggleBtn" class="px-2.5 sm:px-3 py-2 rounded-xl bg-studio-900 hover:bg-studio-800 border border-slate-800 text-slate-300 hover:text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 active:scale-95" title="Toggle Built-in Metronome">
+          <span>🥁</span>
+          <span class="hidden sm:inline" id="metronomeBtnLabel">Metro</span>
+        </button>
+
+        <button id="openTunerBtn" class="px-2.5 sm:px-3 py-2 rounded-xl bg-studio-900 hover:bg-studio-800 border border-slate-800 text-slate-300 hover:text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 active:scale-95" title="Open Built-in Guitar Tuner">
+          <span>🎯</span>
+          <span class="hidden sm:inline">Tuner</span>
+        </button>
+
         <button id="micToggleBtn" class="px-3 sm:px-3.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-xs sm:text-sm font-bold transition flex items-center gap-1.5 sm:gap-2 active:scale-95" title="Toggle Microphone Pitch & Strum Detection (Shortcut: M)">
           <span>🎙️</span>
           <span id="micToggleLabel">Mic</span>
@@ -249,6 +264,34 @@
 
   <!-- Main Workspace -->
   <main id="appMain" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 flex flex-col gap-5">
+
+    <!-- Built-in Metronome Bar -->
+    <section id="metronomeBar" class="hidden bg-studio-900/95 border border-amber-500/35 rounded-2xl px-4 py-3 shadow-lg flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="metroPlayBtn" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-studio-950 font-extrabold text-xs transition active:scale-95">
+          ▶ Start
+        </button>
+        <div class="flex items-center gap-1.5 bg-studio-950 border border-slate-800 rounded-xl px-2.5 py-1">
+          <button id="metroBpmDown" class="w-6 h-6 rounded-lg bg-studio-800 hover:bg-studio-700 text-slate-200 font-bold text-xs">−</button>
+          <span id="metroBpmVal" class="font-mono font-extrabold text-sm text-amber-400 min-w-[60px] text-center">100 BPM</span>
+          <button id="metroBpmUp" class="w-6 h-6 rounded-lg bg-studio-800 hover:bg-studio-700 text-slate-200 font-bold text-xs">+</button>
+        </div>
+        <input id="metroBpmSlider" type="range" min="40" max="220" value="100" class="w-28 sm:w-36 accent-amber-400 cursor-pointer" />
+        <button id="metroTapBtn" class="px-3 py-1.5 rounded-xl bg-studio-800 hover:bg-studio-700 border border-slate-700 text-xs font-bold text-slate-200 transition active:scale-95">
+          Tap
+        </button>
+        <select id="metroTimeSig" class="bg-studio-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs font-mono font-bold text-amber-300 focus:outline-none cursor-pointer">
+          <option value="4" class="bg-studio-900">4/4</option>
+          <option value="3" class="bg-studio-900">3/4</option>
+          <option value="6" class="bg-studio-900">6/8</option>
+          <option value="2" class="bg-studio-900">2/4</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-3">
+        <div id="metroBeatDots" class="flex items-center gap-1.5"></div>
+        <button id="metroCloseBtn" class="p-1.5 rounded-lg bg-studio-800 hover:bg-studio-700 text-slate-400 hover:text-white text-xs transition" title="Hide Metronome">✕</button>
+      </div>
+    </section>
 
     <!-- Top-Level Studio Mode Tabs -->
     <nav id="appModeNav" class="flex flex-wrap items-center gap-2 bg-studio-900/90 border border-slate-800 p-1.5 rounded-2xl w-fit">
@@ -350,6 +393,9 @@
           <button type="button" data-drill-mode="blitz120" class="drill-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">
             ⏱️ 2 Min Blitz
           </button>
+          <button type="button" data-drill-mode="survival" class="drill-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">
+            💀 Survival
+          </button>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -393,6 +439,17 @@
               <option value="7" class="bg-studio-900 text-slate-200">1 – 7</option>
             </select>
           </div>
+          <label class="flex items-center gap-1.5 bg-studio-950/70 border border-slate-800 rounded-xl px-3 py-1.5 cursor-pointer" title="Prioritize notes with slow reaction times or misses">
+            <input id="drillWeakSpotsToggle" type="checkbox" class="w-3.5 h-3.5 accent-rose-500 rounded cursor-pointer" />
+            <span class="text-slate-300 font-medium">🎯 Weak Spots</span>
+          </label>
+          <button id="drillHeatmapToggle" type="button" class="px-3 py-1.5 rounded-xl bg-studio-950/70 hover:bg-studio-800 border border-slate-800 text-slate-300 font-semibold transition flex items-center gap-1.5" title="Overlay reaction-speed & accuracy heatmap on the fretboard">
+            <span>🔥</span>
+            <span id="drillHeatmapLabel">Heatmap: Off</span>
+          </button>
+          <button id="drillResetHeatmapBtn" type="button" class="hidden px-2.5 py-1.5 rounded-xl bg-studio-950 hover:bg-rose-500/20 border border-slate-800 hover:border-rose-500/40 text-slate-400 hover:text-rose-300 font-semibold transition" title="Clear saved weak-spot stats">
+            Reset
+          </button>
         </div>
       </div>
 
@@ -447,6 +504,22 @@
               <div id="blitzComboDisplay" class="font-mono font-extrabold text-lg text-amber-400">x1</div>
             </div>
           </div>
+
+          <!-- Survival (Sudden Death) Live Stats -->
+          <div id="survivalStatsGroup" class="hidden flex items-center gap-2.5">
+            <div class="bg-studio-950/80 border border-rose-500/35 rounded-xl px-3.5 py-2 text-center min-w-[92px]">
+              <div class="text-[10px] uppercase tracking-wider text-rose-300/80">Lives</div>
+              <div id="survivalLivesDisplay" class="text-base leading-6">❤️❤️❤️</div>
+            </div>
+            <div class="bg-studio-950/80 border border-slate-800 rounded-xl px-3.5 py-2 text-center min-w-[84px]">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400">Score</div>
+              <div id="survivalScoreDisplay" class="font-mono font-extrabold text-lg text-emerald-400">0</div>
+            </div>
+            <div class="bg-studio-950/80 border border-slate-800 rounded-xl px-3.5 py-2 text-center min-w-[78px]">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400">Limit</div>
+              <div id="survivalLimitDisplay" class="font-mono font-extrabold text-lg text-amber-400">4.5s</div>
+            </div>
+          </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
@@ -477,6 +550,17 @@
         </div>
         <div class="w-full h-2 bg-studio-900 rounded-full overflow-hidden border border-slate-800/90">
           <div id="endlessPaceBar" class="h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-400 transition-all duration-75" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <!-- Survival Shrinking Deadline Bar -->
+      <div id="survivalTimerWrap" class="hidden rounded-xl bg-studio-950/80 border border-rose-500/35 px-3.5 py-2.5 space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span class="text-rose-300 font-bold">💀 Sudden Death Timer</span>
+          <span id="survivalTimerText" class="text-amber-300 font-extrabold">4.5s</span>
+        </div>
+        <div class="w-full h-2.5 bg-studio-900 rounded-full overflow-hidden border border-slate-800">
+          <div id="survivalTimerBar" class="h-full bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-400 transition-all duration-75" style="width: 100%;"></div>
         </div>
       </div>
 
@@ -793,6 +877,35 @@
     </div>
 
     <div class="flex-1 overflow-y-auto p-5 space-y-6 text-sm">
+      <!-- Tuning & Capo -->
+      <div class="space-y-3 pb-4 border-b border-slate-800">
+        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Tuning &amp; Virtual Capo</label>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-slate-300">Guitar Tuning</span>
+          <select id="settingTuning" class="bg-studio-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs font-semibold text-amber-300">
+            <option value="standard">Standard (E A D G B e)</option>
+            <option value="drop_d">Drop D (D A D G B e)</option>
+            <option value="eb">Eb Standard (Half-Step Down)</option>
+            <option value="d_std">D Standard (Whole-Step Down)</option>
+            <option value="open_g">Open G (D G D G B d)</option>
+            <option value="dadgad">DADGAD (D A D G A d)</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-slate-300">Virtual Capo</span>
+          <select id="settingCapo" class="bg-studio-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs font-semibold text-amber-300">
+            <option value="0">None (Open)</option>
+            <option value="1">Capo Fret 1</option>
+            <option value="2">Capo Fret 2</option>
+            <option value="3">Capo Fret 3</option>
+            <option value="4">Capo Fret 4</option>
+            <option value="5">Capo Fret 5</option>
+            <option value="6">Capo Fret 6</option>
+            <option value="7">Capo Fret 7</option>
+          </select>
+        </div>
+      </div>
+
       <!-- Chord Qualities -->
       <div>
         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Chord Qualities</label>
@@ -940,6 +1053,54 @@
     </div>
   </div>
 
+  <!-- Built-in Guitar Tuner Modal -->
+  <div id="tunerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-studio-900 border border-slate-700/80 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
+        <div>
+          <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+            <span>🎯</span>
+            <span>Guitar Tuner</span>
+          </h3>
+          <p id="tunerTuningSubtitle" class="text-xs font-mono text-amber-400 mt-0.5">Standard (E A D G B e)</p>
+        </div>
+        <button id="closeTunerBtn" class="p-2 rounded-xl bg-studio-800 hover:bg-studio-700 text-slate-300 hover:text-white transition">✕</button>
+      </div>
+
+      <div class="p-5 space-y-5">
+        <div class="text-center space-y-1">
+          <div id="tunerStatusPill" class="inline-block px-3 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-studio-950 border border-slate-800 text-slate-400">
+            Pluck a string...
+          </div>
+          <div id="tunerNoteDisplay" class="text-6xl font-mono font-extrabold text-white tracking-tight">—</div>
+          <div class="flex items-center justify-center gap-3 text-xs font-mono text-slate-400">
+            <span id="tunerFreqDisplay">0.0 Hz</span>
+            <span class="text-slate-700">|</span>
+            <span id="tunerCentsDisplay">±0¢</span>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="relative h-8 bg-studio-950 border border-slate-800 rounded-xl overflow-hidden flex items-center">
+            <div class="absolute left-1/2 -translate-x-1/2 w-8 h-full bg-emerald-500/15 border-x border-emerald-500/30"></div>
+            <div class="absolute left-1/2 -translate-x-1/2 w-0.5 h-full bg-emerald-400/70"></div>
+            <div id="tunerNeedle" class="absolute top-1 bottom-1 w-2 -ml-1 rounded-full bg-cyan-400 shadow-lg transition-all duration-75" style="left: 50%;"></div>
+          </div>
+          <div class="flex justify-between text-[10px] font-mono text-slate-500 px-1">
+            <span>−50¢ Flat</span>
+            <span class="text-emerald-400 font-bold">0¢</span>
+            <span>+50¢ Sharp</span>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 text-center">Click any string for reference tone</div>
+          <div id="tunerStringButtons" class="grid grid-cols-6 gap-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     /**
      * ============================================================
@@ -948,9 +1109,18 @@
      */
     const NUM_FRETS = 15;
     // Standard tuning from String 0 (high e) to String 5 (low E)
-    const STRING_LABELS = ['e', 'B', 'G', 'D', 'A', 'E'];
-    const STRING_ORDINAL = ['1st String (e)', '2nd String (B)', '3rd String (G)', '4th String (D)', '5th String (A)', '6th String (E)'];
-    const STRING_MIDI_OPEN = [64, 59, 55, 50, 45, 40];
+    const TUNING_PRESETS = {
+      standard: { id: 'standard', name: 'Standard',    midi: [64, 59, 55, 50, 45, 40] },
+      drop_d:   { id: 'drop_d',   name: 'Drop D',      midi: [64, 59, 55, 50, 45, 38] },
+      eb:       { id: 'eb',       name: 'Eb Standard', midi: [63, 58, 54, 49, 44, 39] },
+      d_std:    { id: 'd_std',    name: 'D Standard',  midi: [62, 57, 53, 48, 43, 38] },
+      open_g:   { id: 'open_g',   name: 'Open G',      midi: [62, 59, 55, 50, 43, 38] },
+      dadgad:   { id: 'dadgad',   name: 'DADGAD',      midi: [62, 57, 55, 50, 45, 38] }
+    };
+    const ORDINALS = ['1st', '2nd', '3rd', '4th', '5th', '6th'];
+    let STRING_LABELS = ['e', 'B', 'G', 'D', 'A', 'E'];
+    let STRING_ORDINAL = ['1st String (e)', '2nd String (B)', '3rd String (G)', '4th String (D)', '5th String (A)', '6th String (E)'];
+    let STRING_MIDI_OPEN = [64, 59, 55, 50, 45, 40];
     const NOTE_NAMES_DISPLAY = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
     const NATURAL_ROOTS = [0, 2, 4, 5, 7, 9, 11]; // C D E F G A B
 
@@ -1956,6 +2126,8 @@
         correctAttempts: 0
       },
       settings: {
+        tuning: 'standard',
+        capo: 0,
         practiceMode: 'ead',
         chordTypes: ['major', 'minor'],
         noteLabels: 'placed',
@@ -2009,8 +2181,20 @@
         endlessStreak: 0,
         endlessMaxStreak: 0,
         endlessTierIdx: 0,
+        survivalLives: 3,
+        survivalScore: 0,
+        survivalHits: 0,
+        survivalCombo: 0,
+        survivalMaxCombo: 0,
+        survivalLimitMs: 4500,
+        survivalTickInterval: null,
+        survivalTimesMs: [],
+        weakSpotsOnly: false,
+        showHeatmap: false,
+        weakSpotStats: {},
+        confirmResetHeatmap: false,
         playerName: 'Guitarist',
-        leaderboards: { endless: [], blitz60: [], blitz120: [] },
+        leaderboards: { endless: [], blitz60: [], blitz120: [], survival: [] },
         confirmClearLb: false
       },
       ear: {
@@ -2397,6 +2581,9 @@
           if (noteEl) noteEl.textContent = noteStr;
           if (freqEl) freqEl.textContent = `${Math.round(res.freq)} Hz`;
           if (centsEl) centsEl.textContent = `${cents >= 0 ? '+' : ''}${cents}¢`;
+          if (typeof TunerUI !== 'undefined' && TunerUI.isOpen) {
+            TunerUI.update(res.freq, midi, cents, noteStr);
+          }
 
           const isOnset = res.rms > this.prevRms * 1.45 + 0.005;
           if (midi === this.candidateMidi) {
@@ -2793,6 +2980,249 @@
     // Paste your Google Apps Script Web App URL here for cross-device online leaderboard sync
     const CLOUD_LEADERBOARD_URL = 'https://script.google.com/macros/s/AKfycbxxwx1MB02Yrq4zDHp4JRYDnIfwklVvV_QBKgoJqnW4mICZHkf88F5lVGM4x-lihuXH/exec';
 
+    function applyTuningAndCapo(regenerate = true) {
+      const preset = TUNING_PRESETS[state.settings.tuning] || TUNING_PRESETS.standard;
+      const capo = Math.max(0, Math.min(7, Number(state.settings.capo) || 0));
+      STRING_MIDI_OPEN = preset.midi.map(m => m + capo);
+      STRING_LABELS = STRING_MIDI_OPEN.map((midi, idx) => {
+        const name = getNoteName(midi % 12);
+        if (idx === 0 && name === getNoteName(STRING_MIDI_OPEN[5] % 12)) return name.toLowerCase();
+        return name;
+      });
+      STRING_ORDINAL = STRING_LABELS.map((lbl, idx) => `${ORDINALS[idx]} String (${lbl})`);
+
+      const badge = document.getElementById('headerTuningBadge');
+      const txt = document.getElementById('headerTuningText');
+      if (badge && txt) {
+        const isDefault = preset.id === 'standard' && capo === 0;
+        txt.textContent = capo > 0 ? `${preset.name} • Capo ${capo}` : preset.name;
+        badge.classList.toggle('border-amber-500/60', !isDefault);
+        badge.classList.toggle('bg-amber-500/20', !isDefault);
+      }
+
+      if (typeof TunerUI !== 'undefined') TunerUI.renderStrings();
+      if (typeof NoteDrill !== 'undefined' && NoteDrill.renderStringPills) {
+        NoteDrill.renderStringPills();
+        NoteDrill.renderLeaderboard();
+      }
+      if (regenerate) {
+        if (state.appTab === 'chords') generateNewChallenge();
+        else renderFretboard();
+      }
+    }
+
+    const MetronomeEngine = {
+      running: false,
+      bpm: 100,
+      beatsPerBar: 4,
+      currentBeat: 0,
+      timerId: null,
+      tapTimes: [],
+
+      toggleBar(force) {
+        const bar = document.getElementById('metronomeBar');
+        if (!bar) return;
+        const show = typeof force === 'boolean' ? force : bar.classList.contains('hidden');
+        bar.classList.toggle('hidden', !show);
+        if (show) this.renderBeatDots();
+      },
+
+      renderBeatDots() {
+        const wrap = document.getElementById('metroBeatDots');
+        if (!wrap) return;
+        wrap.innerHTML = Array.from({ length: this.beatsPerBar }, (_, i) => {
+          const active = this.running && this.currentBeat === i;
+          const cls = active
+            ? (i === 0 ? 'bg-amber-400 scale-125 shadow-md shadow-amber-400/50' : 'bg-cyan-400 scale-110')
+            : 'bg-studio-950 border border-slate-700';
+          return `<span class="w-3 h-3 rounded-full transition-all duration-75 ${cls}"></span>`;
+        }).join('');
+      },
+
+      setBpm(val) {
+        this.bpm = Math.max(40, Math.min(220, Math.round(val) || 100));
+        const valEl = document.getElementById('metroBpmVal');
+        const slider = document.getElementById('metroBpmSlider');
+        if (valEl) valEl.textContent = `${this.bpm} BPM`;
+        if (slider) slider.value = this.bpm;
+      },
+
+      tap() {
+        const now = performance.now();
+        this.tapTimes = this.tapTimes.filter(t => now - t < 2200);
+        this.tapTimes.push(now);
+        if (this.tapTimes.length >= 2) {
+          let sum = 0;
+          for (let i = 1; i < this.tapTimes.length; i++) sum += this.tapTimes[i] - this.tapTimes[i - 1];
+          const avgMs = sum / (this.tapTimes.length - 1);
+          this.setBpm(60000 / avgMs);
+        }
+      },
+
+      playClick(isAccent) {
+        AudioEngine.init();
+        const ctx = AudioEngine.ctx;
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(isAccent ? 1200 : 820, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(isAccent ? 0.24 : 0.14, now + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.045);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.05);
+      },
+
+      togglePlay() {
+        if (this.running) this.stop();
+        else this.start();
+      },
+
+      start() {
+        this.stop();
+        AudioEngine.init();
+        this.running = true;
+        this.currentBeat = 0;
+        const playBtn = document.getElementById('metroPlayBtn');
+        const hdrLbl = document.getElementById('metronomeBtnLabel');
+        if (playBtn) {
+          playBtn.textContent = '■ Stop';
+          playBtn.className = 'px-3.5 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 font-extrabold text-xs transition active:scale-95';
+        }
+        if (hdrLbl) hdrLbl.textContent = `${this.bpm}`;
+        const tick = () => {
+          if (!this.running) return;
+          this.playClick(this.currentBeat === 0);
+          this.renderBeatDots();
+          this.currentBeat = (this.currentBeat + 1) % this.beatsPerBar;
+          this.timerId = setTimeout(tick, 60000 / this.bpm);
+        };
+        tick();
+      },
+
+      stop() {
+        this.running = false;
+        if (this.timerId) {
+          clearTimeout(this.timerId);
+          this.timerId = null;
+        }
+        const playBtn = document.getElementById('metroPlayBtn');
+        const hdrLbl = document.getElementById('metronomeBtnLabel');
+        if (playBtn) {
+          playBtn.textContent = '▶ Start';
+          playBtn.className = 'px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-studio-950 font-extrabold text-xs transition active:scale-95';
+        }
+        if (hdrLbl) hdrLbl.textContent = 'Metro';
+        this.renderBeatDots();
+      }
+    };
+
+    const TunerUI = {
+      isOpen: false,
+
+      open() {
+        this.isOpen = true;
+        this.renderStrings();
+        document.getElementById('tunerModal').classList.remove('hidden');
+        if (!state.mic.active) {
+          MicEngine.start();
+        }
+      },
+
+      close() {
+        this.isOpen = false;
+        document.getElementById('tunerModal').classList.add('hidden');
+      },
+
+      renderStrings() {
+        const sub = document.getElementById('tunerTuningSubtitle');
+        const wrap = document.getElementById('tunerStringButtons');
+        const preset = TUNING_PRESETS[state.settings.tuning] || TUNING_PRESETS.standard;
+        const capo = Number(state.settings.capo) || 0;
+        if (sub) {
+          const notes = [...STRING_LABELS].reverse().join(' ');
+          sub.textContent = `${preset.name}${capo > 0 ? ` • Capo ${capo}` : ''} (${notes})`;
+        }
+        if (!wrap) return;
+        const order = [5, 4, 3, 2, 1, 0];
+        wrap.innerHTML = order.map(sIdx => {
+          const midi = STRING_MIDI_OPEN[sIdx];
+          const lbl = STRING_LABELS[sIdx];
+          return `
+            <button type="button" data-tuner-str="${sIdx}" class="tuner-str-btn py-2 rounded-xl bg-studio-950 hover:bg-amber-500/15 border border-slate-800 hover:border-amber-500/50 text-center transition active:scale-95">
+              <div class="font-mono font-extrabold text-sm text-white">${lbl}</div>
+              <div class="font-mono text-[10px] text-slate-500">${Math.round(AudioEngine.midiToFreq(midi))}Hz</div>
+            </button>
+          `;
+        }).join('');
+
+        wrap.querySelectorAll('.tuner-str-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const sIdx = parseInt(btn.dataset.tunerStr, 10);
+            MicEngine.muteFor(1200);
+            AudioEngine.playMidiNote(STRING_MIDI_OPEN[sIdx], 0, 1.25, 0.25);
+          });
+        });
+      },
+
+      update(freq, midi, cents, noteStr) {
+        const noteEl = document.getElementById('tunerNoteDisplay');
+        const freqEl = document.getElementById('tunerFreqDisplay');
+        const centsEl = document.getElementById('tunerCentsDisplay');
+        const needle = document.getElementById('tunerNeedle');
+        const pill = document.getElementById('tunerStatusPill');
+
+        if (noteEl) noteEl.textContent = noteStr;
+        if (freqEl) freqEl.textContent = `${freq.toFixed(1)} Hz`;
+        if (centsEl) centsEl.textContent = `${cents >= 0 ? '+' : ''}${cents}¢`;
+
+        const clamped = Math.max(-50, Math.min(50, cents));
+        const pct = 50 + clamped;
+        if (needle) {
+          needle.style.left = `${pct}%`;
+          if (Math.abs(cents) <= 5) {
+            needle.className = 'absolute top-1 bottom-1 w-2.5 -ml-1.25 rounded-full bg-emerald-400 shadow-lg shadow-emerald-400/60 transition-all duration-75';
+          } else if (Math.abs(cents) <= 15) {
+            needle.className = 'absolute top-1 bottom-1 w-2 -ml-1 rounded-full bg-amber-400 shadow-lg transition-all duration-75';
+          } else {
+            needle.className = 'absolute top-1 bottom-1 w-2 -ml-1 rounded-full bg-rose-400 shadow-lg transition-all duration-75';
+          }
+        }
+
+        let closestIdx = -1;
+        let minDiff = Infinity;
+        STRING_MIDI_OPEN.forEach((m, idx) => {
+          const d = Math.abs(m - midi);
+          if (d < minDiff) { minDiff = d; closestIdx = idx; }
+        });
+
+        document.querySelectorAll('.tuner-str-btn').forEach(btn => {
+          const idx = parseInt(btn.dataset.tunerStr, 10);
+          const isMatch = idx === closestIdx && minDiff <= 2;
+          btn.classList.toggle('border-emerald-400', isMatch && Math.abs(cents) <= 5);
+          btn.classList.toggle('border-cyan-400', isMatch && Math.abs(cents) > 5);
+          btn.classList.toggle('bg-emerald-500/15', isMatch && Math.abs(cents) <= 5);
+        });
+
+        if (pill) {
+          if (Math.abs(cents) <= 5) {
+            pill.textContent = '✓ IN TUNE';
+            pill.className = 'inline-block px-3 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/20 border border-emerald-400/60 text-emerald-300';
+          } else if (cents < 0) {
+            pill.textContent = '▲ Tune Up (Flat)';
+            pill.className = 'inline-block px-3 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-500/15 border border-amber-500/40 text-amber-300';
+          } else {
+            pill.textContent = '▼ Tune Down (Sharp)';
+            pill.className = 'inline-block px-3 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-rose-500/15 border border-rose-500/40 text-rose-300';
+          }
+        }
+      }
+    };
+
     const NoteDrill = {
       lbStorageKey: 'fretzone_blitz_leaderboards_v2',
 
@@ -2804,15 +3234,59 @@
         { minStreak: 15, mult: 5, label: '👑 Fretboard God (x5)',  cls: 'bg-purple-500/25 border-purple-400/70 text-purple-200', cardCls: 'fever-tier-god' }
       ],
 
+      weakSpotStorageKey: 'fretzone_weakspot_stats_v1',
+
+      loadWeakSpotStats() {
+        try {
+          const raw = localStorage.getItem(this.weakSpotStorageKey);
+          if (raw) state.noteDrill.weakSpotStats = JSON.parse(raw) || {};
+        } catch (_) {}
+      },
+
+      saveWeakSpotStats() {
+        try {
+          localStorage.setItem(this.weakSpotStorageKey, JSON.stringify(state.noteDrill.weakSpotStats));
+        } catch (_) {}
+      },
+
+      recordCellStat(stringIndex, fret, correct, elapsedMs) {
+        const k = `${stringIndex}_${fret}`;
+        const cur = state.noteDrill.weakSpotStats[k] || { hits: 0, misses: 0, totalMs: 0 };
+        if (correct) {
+          cur.hits++;
+          cur.totalMs += elapsedMs;
+        } else {
+          cur.misses++;
+        }
+        state.noteDrill.weakSpotStats[k] = cur;
+        this.saveWeakSpotStats();
+      },
+
+      getCellHeatInfo(stringIndex, fret) {
+        const st = state.noteDrill.weakSpotStats[`${stringIndex}_${fret}`];
+        if (!st || (st.hits + st.misses) === 0) return null;
+        const avgMs = st.hits > 0 ? st.totalMs / st.hits : 4500;
+        const missRate = st.misses / (st.hits + st.misses);
+        if (missRate >= 0.35 || avgMs > 2800) return { level: 'weak', avgMs, missRate, bg: 'bg-rose-500/35 border border-rose-400/60' };
+        if (missRate >= 0.15 || avgMs > 1500) return { level: 'mid', avgMs, missRate, bg: 'bg-amber-500/30 border border-amber-400/50' };
+        return { level: 'fast', avgMs, missRate, bg: 'bg-emerald-500/25 border border-emerald-400/50' };
+      },
+
       getCurrentSettingsMeta() {
         const nd = state.noteDrill;
         const strings = [...nd.selectedStrings].map(Number).sort((a, b) => a - b);
         const sharps = !!nd.includeSharps;
         const fretCap = Number(nd.fretCap) || 12;
-        const key = `s=${strings.join(',')}|sh=${sharps ? 1 : 0}|f=${fretCap}`;
+        const tuning = state.settings.tuning || 'standard';
+        const capo = Number(state.settings.capo) || 0;
+        const tuningSuffix = (tuning !== 'standard' || capo > 0) ? `|t=${tuning}|c=${capo}` : '';
+        const key = `s=${strings.join(',')}|sh=${sharps ? 1 : 0}|f=${fretCap}${tuningSuffix}`;
         const stringsLabel = strings.map(i => `${i + 1}:${STRING_LABELS[i]}`).join(',');
         const fretLabel = fretCap === 7 ? '1–7' : `0–${fretCap}`;
-        const label = `${stringsLabel} • ${sharps ? '♯/♭' : 'Natural'} • Frets ${fretLabel}`;
+        const tuningTag = (tuning !== 'standard' || capo > 0)
+          ? ` • ${(TUNING_PRESETS[tuning] || TUNING_PRESETS.standard).name}${capo > 0 ? ` C${capo}` : ''}`
+          : '';
+        const label = `${stringsLabel} • ${sharps ? '♯/♭' : 'Natural'} • Frets ${fretLabel}${tuningTag}`;
         return { key, strings, sharps, fretCap, label };
       },
 
@@ -2820,6 +3294,7 @@
         const mode = state.noteDrill.mode;
         if (mode === 'blitz120') return 'blitz120';
         if (mode === 'blitz60') return 'blitz60';
+        if (mode === 'survival') return 'survival';
         return 'endless';
       },
 
@@ -2858,6 +3333,7 @@
 
       init() {
         this.loadLeaderboards();
+        this.loadWeakSpotStats();
         this.renderStringPills();
         this.updateModeUI();
         this.renderLeaderboard();
@@ -2890,7 +3366,7 @@
 
       applyCloudData(data) {
         if (!data || typeof data !== 'object') return;
-        ['endless', 'blitz60', 'blitz120'].forEach(key => {
+        ['endless', 'blitz60', 'blitz120', 'survival'].forEach(key => {
           if (Array.isArray(data[key])) {
             state.noteDrill.leaderboards[key] = data[key]
               .map(e => this.normalizeEntry(e))
@@ -2940,7 +3416,7 @@
           const raw = localStorage.getItem(this.lbStorageKey) || localStorage.getItem('fretzone_blitz_leaderboards_v1');
           if (raw) {
             const parsed = JSON.parse(raw);
-            ['endless', 'blitz60', 'blitz120'].forEach(key => {
+            ['endless', 'blitz60', 'blitz120', 'survival'].forEach(key => {
               if (Array.isArray(parsed[key])) {
                 state.noteDrill.leaderboards[key] = parsed[key]
                   .map(e => this.normalizeEntry(e))
@@ -2962,6 +3438,7 @@
             endless: state.noteDrill.leaderboards.endless,
             blitz60: state.noteDrill.leaderboards.blitz60,
             blitz120: state.noteDrill.leaderboards.blitz120,
+            survival: state.noteDrill.leaderboards.survival,
             playerName: state.noteDrill.playerName
           }));
         } catch (_) {}
@@ -2981,7 +3458,9 @@
 
       updateModeUI() {
         const mode = state.noteDrill.mode;
-        const isBlitz = mode !== 'endless';
+        const isEndless = mode === 'endless';
+        const isSurvival = mode === 'survival';
+        const isBlitz = mode === 'blitz60' || mode === 'blitz120';
         const status = state.noteDrill.blitzStatus;
         const isPlaying = status === 'playing';
         const isCountdown = status === 'countdown';
@@ -2993,9 +3472,11 @@
             : 'drill-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white';
         });
 
-        document.getElementById('endlessStatsGroup').classList.toggle('hidden', isBlitz);
+        document.getElementById('endlessStatsGroup').classList.toggle('hidden', !isEndless);
         document.getElementById('blitzStatsGroup').classList.toggle('hidden', !isBlitz);
-        document.getElementById('endlessPaceWrap').classList.toggle('hidden', isBlitz || !isPlaying);
+        document.getElementById('survivalStatsGroup').classList.toggle('hidden', !isSurvival);
+        document.getElementById('endlessPaceWrap').classList.toggle('hidden', !isEndless || !isPlaying);
+        document.getElementById('survivalTimerWrap').classList.toggle('hidden', !isSurvival || !isPlaying);
         document.getElementById('blitzLeaderboardPanel').classList.toggle('hidden', state.appTab !== 'notes');
 
         const startBtn = document.getElementById('blitzStartBtn');
@@ -3007,11 +3488,13 @@
           ? '▶ Start 2-Min Blitz'
           : mode === 'blitz60'
             ? '▶ Start 1-Min Blitz'
-            : '▶ Start Endless';
+            : isSurvival
+              ? '▶ Start Survival'
+              : '▶ Start Endless';
 
         stopBtn.classList.toggle('hidden', !isPlaying);
-        stopBtn.textContent = isBlitz ? '■ Stop' : '■ Finish';
-        skipBtn.classList.toggle('hidden', !isPlaying);
+        stopBtn.textContent = isEndless ? '■ Finish' : '■ Stop';
+        skipBtn.classList.toggle('hidden', !isPlaying || isSurvival);
 
         const lbTitle = document.getElementById('leaderboardTitle');
         if (lbTitle) {
@@ -3019,18 +3502,22 @@
             ? '2-Min Blitz Leaderboard'
             : mode === 'blitz60'
               ? '1-Min Blitz Leaderboard'
-              : 'Endless Mode Leaderboard';
+              : isSurvival
+                ? 'Survival Mode Leaderboard'
+                : 'Endless Mode Leaderboard';
         }
 
         const promptLabel = document.getElementById('drillPromptLabel');
         if (promptLabel) {
           promptLabel.textContent = isPlaying
             ? 'Find This Note'
-            : (isBlitz ? 'Press Start to Begin Blitz' : 'Press Start to Enter Focus Mode');
+            : (isSurvival ? '3 Lives • Shrinking Timer — Press Start' : isBlitz ? 'Press Start to Begin Blitz' : 'Press Start to Enter Focus Mode');
         }
 
         if (isBlitz) {
           this.updateBlitzStatsUI();
+        } else if (isSurvival) {
+          this.updateSurvivalStatsUI();
         } else {
           this.updateEndlessStatsUI();
         }
@@ -3078,15 +3565,47 @@
 
         const poolPcs = nd.includeSharps ? [...Array(12).keys()] : NATURAL_ROOTS;
         const strings = nd.selectedStrings.length ? nd.selectedStrings : [2, 3];
+        const minFret = nd.fretCap === 7 ? 1 : 0;
+        const maxFret = nd.fretCap;
 
-        let targetString = strings[Math.floor(Math.random() * strings.length)];
-        let targetPc = poolPcs[Math.floor(Math.random() * poolPcs.length)];
+        let targetString = strings[0];
+        let targetPc = poolPcs[0];
 
-        // Avoid exact duplicate back-to-back
-        for (let i = 0; i < 8; i++) {
-          if (targetString !== nd.targetString || targetPc !== nd.targetPc) break;
+        if (nd.weakSpotsOnly) {
+          const candidates = [];
+          for (const s of strings) {
+            for (const pc of poolPcs) {
+              if (s === nd.targetString && pc === nd.targetPc && (strings.length > 1 || poolPcs.length > 1)) continue;
+              let weight = 1.0;
+              for (let f = minFret; f <= maxFret; f++) {
+                if (getPitchClass(s, f) === pc) {
+                  const st = nd.weakSpotStats[`${s}_${f}`];
+                  if (st && (st.hits + st.misses) > 0) {
+                    const avgMs = st.hits > 0 ? st.totalMs / st.hits : 4000;
+                    const missRate = st.misses / (st.hits + st.misses);
+                    weight = Math.max(weight, 0.5 + (avgMs / 900) + missRate * 6);
+                  } else {
+                    weight = Math.max(weight, 1.8);
+                  }
+                }
+              }
+              candidates.push({ s, pc, weight });
+            }
+          }
+          const totalW = candidates.reduce((a, c) => a + c.weight, 0);
+          let r = Math.random() * totalW;
+          for (const c of candidates) {
+            r -= c.weight;
+            if (r <= 0) { targetString = c.s; targetPc = c.pc; break; }
+          }
+        } else {
           targetString = strings[Math.floor(Math.random() * strings.length)];
           targetPc = poolPcs[Math.floor(Math.random() * poolPcs.length)];
+          for (let i = 0; i < 8; i++) {
+            if (targetString !== nd.targetString || targetPc !== nd.targetPc) break;
+            targetString = strings[Math.floor(Math.random() * strings.length)];
+            targetPc = poolPcs[Math.floor(Math.random() * poolPcs.length)];
+          }
         }
 
         nd.targetString = targetString;
@@ -3125,6 +3644,10 @@
           }, 60);
         }
 
+        if (nd.mode === 'survival' && nd.blitzStatus === 'playing') {
+          this.armSurvivalNoteTimer();
+        }
+
         if (nd.voiceEnabled && state.appTab === 'notes' && nd.blitzStatus === 'playing') {
           VoiceEngine.speakNoteAndString(targetPc, targetString);
         }
@@ -3157,6 +3680,7 @@
             nd.countdownTimeout = setTimeout(() => {
               overlay.classList.add('hidden');
               if (nd.mode === 'endless') this.beginEndlessPlay();
+              else if (nd.mode === 'survival') this.beginSurvivalPlay();
               else this.beginBlitzPlay();
             }, 480);
           } else {
@@ -3215,11 +3739,106 @@
         }, 100);
       },
 
+      beginSurvivalPlay() {
+        const nd = state.noteDrill;
+        nd.blitzStatus = 'playing';
+        nd.survivalLives = 3;
+        nd.survivalScore = 0;
+        nd.survivalHits = 0;
+        nd.survivalCombo = 0;
+        nd.survivalMaxCombo = 0;
+        nd.survivalLimitMs = 4500;
+        nd.survivalTimesMs = [];
+        this.updateModeUI();
+        this.nextPrompt();
+      },
+
+      armSurvivalNoteTimer() {
+        const nd = state.noteDrill;
+        if (nd.survivalTickInterval) clearInterval(nd.survivalTickInterval);
+        const deadline = performance.now() + nd.survivalLimitMs;
+        const bar = document.getElementById('survivalTimerBar');
+        const txt = document.getElementById('survivalTimerText');
+
+        nd.survivalTickInterval = setInterval(() => {
+          if (nd.blitzStatus !== 'playing' || nd.mode !== 'survival' || nd.locked) return;
+          const left = Math.max(0, deadline - performance.now());
+          const pct = Math.round((left / nd.survivalLimitMs) * 100);
+          if (bar) bar.style.width = `${pct}%`;
+          if (txt) txt.textContent = `${(left / 1000).toFixed(1)}s`;
+          if (left <= 0) {
+            clearInterval(nd.survivalTickInterval);
+            nd.survivalTickInterval = null;
+            this.loseSurvivalLife('Time ran out!');
+          }
+        }, 50);
+      },
+
+      loseSurvivalLife(reason) {
+        const nd = state.noteDrill;
+        if (nd.locked || nd.blitzStatus !== 'playing') return;
+        nd.locked = true;
+        if (nd.survivalTickInterval) {
+          clearInterval(nd.survivalTickInterval);
+          nd.survivalTickInterval = null;
+        }
+        nd.survivalLives = Math.max(0, nd.survivalLives - 1);
+        nd.survivalCombo = 0;
+        this.updateSurvivalStatsUI();
+
+        const banner = document.getElementById('drillFeedbackBanner');
+        const txt = document.getElementById('drillFeedbackText');
+        const sub = document.getElementById('drillFeedbackSub');
+        banner.className = 'rounded-xl px-4 py-2.5 text-sm font-medium flex items-center justify-between border bg-rose-500/15 border-rose-500/40 text-rose-200';
+        txt.textContent = `💔 ${reason}`;
+        sub.textContent = `${nd.survivalLives} ${nd.survivalLives === 1 ? 'life' : 'lives'} left`;
+        banner.classList.remove('hidden');
+
+        if (nd.survivalLives <= 0) {
+          setTimeout(() => this.finishSurvival(), 550);
+        } else {
+          setTimeout(() => {
+            if (state.appTab === 'notes' && nd.blitzStatus === 'playing') this.nextPrompt();
+          }, 650);
+        }
+      },
+
+      finishSurvival() {
+        const nd = state.noteDrill;
+        this.stopDrill(true);
+        AudioEngine.playFinishFanfare();
+        const isRecord = this.recordScoreEntry('survival', nd.survivalScore, nd.survivalHits, nd.survivalMaxCombo);
+        const avgSec = nd.survivalTimesMs.length
+          ? (nd.survivalTimesMs.reduce((a, b) => a + b, 0) / nd.survivalTimesMs.length / 1000).toFixed(2) + 's'
+          : '—';
+
+        document.getElementById('blitzSummaryHeading').textContent = '💀 Survival Run Over!';
+        document.getElementById('blitzFinalScore').textContent = nd.survivalScore;
+        document.getElementById('blitzFinalHits').textContent = nd.survivalHits;
+        document.getElementById('blitzFinalCombo').textContent = nd.survivalMaxCombo;
+        document.getElementById('blitzFinalAvg').textContent = avgSec;
+        document.getElementById('blitzNewRecordBadge').classList.toggle('hidden', !isRecord);
+        document.getElementById('blitzSummaryCard').classList.remove('hidden');
+      },
+
+      updateSurvivalStatsUI() {
+        const nd = state.noteDrill;
+        const livesEl = document.getElementById('survivalLivesDisplay');
+        const scoreEl = document.getElementById('survivalScoreDisplay');
+        const limitEl = document.getElementById('survivalLimitDisplay');
+        if (livesEl) {
+          livesEl.textContent = '❤️'.repeat(nd.survivalLives) + '🖤'.repeat(Math.max(0, 3 - nd.survivalLives));
+        }
+        if (scoreEl) scoreEl.textContent = nd.survivalScore;
+        if (limitEl) limitEl.textContent = `${(nd.survivalLimitMs / 1000).toFixed(2)}s`;
+      },
+
       stopDrill(showSummary = false) {
         const nd = state.noteDrill;
         if (nd.countdownTimeout) clearTimeout(nd.countdownTimeout);
         if (nd.blitzTickInterval) clearInterval(nd.blitzTickInterval);
         if (nd.timerInterval) clearInterval(nd.timerInterval);
+        if (nd.survivalTickInterval) clearInterval(nd.survivalTickInterval);
         TensionMusicEngine.stop();
         VoiceEngine.stop();
         document.getElementById('blitzCountdownOverlay').classList.add('hidden');
@@ -3416,8 +4035,13 @@
 
         if (correct) {
           nd.locked = true;
+          if (nd.survivalTickInterval) {
+            clearInterval(nd.survivalTickInterval);
+            nd.survivalTickInterval = null;
+          }
           const elapsedMs = Math.max(80, performance.now() - nd.promptStartTime);
           nd.lastHitCell = { stringIndex, fret, status: 'correct' };
+          this.recordCellStat(stringIndex, fret, true, elapsedMs);
 
           let speedCallout = '';
           let ptsEarned = 0;
@@ -3459,6 +4083,17 @@
             } else {
               AudioEngine.playSuccessChime();
             }
+          } else if (nd.mode === 'survival') {
+            nd.survivalHits++;
+            nd.survivalCombo++;
+            if (nd.survivalCombo > nd.survivalMaxCombo) nd.survivalMaxCombo = nd.survivalCombo;
+            nd.survivalTimesMs.push(elapsedMs);
+            const speedBonus = elapsedMs < 1200 ? 80 : elapsedMs < 2200 ? 40 : 0;
+            ptsEarned = (100 + speedBonus) * Math.min(5, Math.max(1, nd.survivalCombo));
+            nd.survivalScore += ptsEarned;
+            nd.survivalLimitMs = Math.max(1350, Math.round(nd.survivalLimitMs * 0.94));
+            this.updateSurvivalStatsUI();
+            AudioEngine.playSuccessChime();
           } else {
             nd.blitzHits++;
             nd.blitzCombo++;
@@ -3484,6 +4119,17 @@
           }, nd.mode === 'endless' ? 460 : 320);
         } else {
           nd.lastHitCell = { stringIndex, fret, status: 'wrong' };
+          const minF = nd.fretCap === 7 ? 1 : 0;
+          for (let f = minF; f <= nd.fretCap; f++) {
+            if (getPitchClass(nd.targetString, f) === nd.targetPc) {
+              this.recordCellStat(nd.targetString, f, false, 0);
+            }
+          }
+          if (nd.mode === 'survival') {
+            renderFretboard();
+            this.loseSurvivalLife(`Played ${getNoteName(pc)} (Fret ${fret}) instead of ${getNoteName(nd.targetPc)}`);
+            return;
+          }
           if (nd.mode === 'endless') {
             nd.endlessStreak = 0;
             nd.endlessTierIdx = 0;
@@ -4114,9 +4760,13 @@
             ? `<span class="font-mono text-[11px] font-bold text-slate-400 bg-studio-950/80 px-1.5 py-0.5 rounded z-20">${STRING_LABELS[s]}</span>`
             : '';
 
-          const cellBg = isChords
+          let cellBg = isChords
             ? (inZone ? 'zone-highlight' : 'fret-dimmed')
             : '';
+          if (isNotes && state.noteDrill.showHeatmap) {
+            const heat = NoteDrill.getCellHeatInfo(s, f);
+            if (heat) cellBg = heat.bg;
+          }
 
           html += `
             <button type="button" data-string="${s}" data-fret="${f}"
@@ -4288,7 +4938,27 @@
         btn.addEventListener('click', () => switchAppTab(btn.dataset.appTab));
       });
 
-      // Header Mic & Settings
+      // Header Mic, Metronome, Tuner, Tuning Badge & Settings
+      document.getElementById('headerTuningBadge').addEventListener('click', () => toggleSettingsDrawer(true));
+      document.getElementById('metronomeToggleBtn').addEventListener('click', () => MetronomeEngine.toggleBar());
+      document.getElementById('metroPlayBtn').addEventListener('click', () => MetronomeEngine.togglePlay());
+      document.getElementById('metroBpmDown').addEventListener('click', () => MetronomeEngine.setBpm(MetronomeEngine.bpm - 5));
+      document.getElementById('metroBpmUp').addEventListener('click', () => MetronomeEngine.setBpm(MetronomeEngine.bpm + 5));
+      document.getElementById('metroBpmSlider').addEventListener('input', e => MetronomeEngine.setBpm(parseInt(e.target.value, 10)));
+      document.getElementById('metroTapBtn').addEventListener('click', () => MetronomeEngine.tap());
+      document.getElementById('metroTimeSig').addEventListener('change', e => {
+        MetronomeEngine.beatsPerBar = parseInt(e.target.value, 10) || 4;
+        MetronomeEngine.currentBeat = 0;
+        MetronomeEngine.renderBeatDots();
+      });
+      document.getElementById('metroCloseBtn').addEventListener('click', () => {
+        MetronomeEngine.stop();
+        MetronomeEngine.toggleBar(false);
+      });
+
+      document.getElementById('openTunerBtn').addEventListener('click', () => TunerUI.open());
+      document.getElementById('closeTunerBtn').addEventListener('click', () => TunerUI.close());
+
       document.getElementById('micToggleBtn').addEventListener('click', () => MicEngine.toggle());
       document.getElementById('openSettingsBtn').addEventListener('click', () => toggleSettingsDrawer(true));
       document.getElementById('closeSettingsBtn').addEventListener('click', () => toggleSettingsDrawer(false));
@@ -4365,6 +5035,35 @@
         state.noteDrill.fretCap = parseInt(e.target.value, 10) || 12;
         NoteDrill.renderLeaderboard();
         if (state.noteDrill.blitzStatus === 'playing') NoteDrill.nextPrompt();
+      });
+      document.getElementById('drillWeakSpotsToggle').addEventListener('change', e => {
+        state.noteDrill.weakSpotsOnly = e.target.checked;
+        if (state.noteDrill.blitzStatus === 'playing') NoteDrill.nextPrompt();
+      });
+      document.getElementById('drillHeatmapToggle').addEventListener('click', () => {
+        state.noteDrill.showHeatmap = !state.noteDrill.showHeatmap;
+        const on = state.noteDrill.showHeatmap;
+        document.getElementById('drillHeatmapLabel').textContent = on ? 'Heatmap: On' : 'Heatmap: Off';
+        document.getElementById('drillResetHeatmapBtn').classList.toggle('hidden', !on);
+        renderFretboard();
+      });
+      document.getElementById('drillResetHeatmapBtn').addEventListener('click', e => {
+        const btn = e.currentTarget;
+        if (!state.noteDrill.confirmResetHeatmap) {
+          state.noteDrill.confirmResetHeatmap = true;
+          btn.textContent = 'Confirm?';
+          setTimeout(() => {
+            state.noteDrill.confirmResetHeatmap = false;
+            btn.textContent = 'Reset';
+          }, 3000);
+          return;
+        }
+        state.noteDrill.confirmResetHeatmap = false;
+        btn.textContent = 'Reset';
+        state.noteDrill.weakSpotStats = {};
+        NoteDrill.saveWeakSpotStats();
+        renderFretboard();
+        showToast('Weak-spot heatmap stats cleared.', 'info');
       });
       document.getElementById('drillSkipBtn').addEventListener('click', () => NoteDrill.nextPrompt(true));
       document.getElementById('blitzStartBtn').addEventListener('click', () => NoteDrill.startDrillCountdown());
@@ -4464,6 +5163,14 @@
       });
 
       // Settings Drawer Inputs
+      document.getElementById('settingTuning').addEventListener('change', e => {
+        state.settings.tuning = e.target.value;
+        applyTuningAndCapo(true);
+      });
+      document.getElementById('settingCapo').addEventListener('change', e => {
+        state.settings.capo = parseInt(e.target.value, 10) || 0;
+        applyTuningAndCapo(true);
+      });
       document.getElementById('settingNoteNames').addEventListener('change', e => {
         state.settings.noteLabels = e.target.value;
         renderFretboard();
@@ -4547,6 +5254,7 @@
      * ============================================================
      */
     async function init() {
+      applyTuningAndCapo(false);
       renderQuickModePills();
       renderChordTypePills();
       bindEvents();
